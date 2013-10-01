@@ -6,4 +6,4 @@ Welcome to the OpenContent wiki!
 
 [[Creating a new OC Project]]
 
-[[Importing Your Project to Eclipse]]
+[[Importing an OC Project to Eclipse]]
