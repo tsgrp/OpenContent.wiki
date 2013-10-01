@@ -1,4 +1,6 @@
 Welcome to the OpenContent wiki!
+# Basics
+[[OC Source Folder Structure]]
 
 [[Building OpenContent]]
 
