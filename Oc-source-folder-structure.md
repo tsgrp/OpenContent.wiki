@@ -26,7 +26,12 @@ Core OC Modules:
 Client specific modules.  All client specific modules are at level 5.
 
 ## /OpenContent/projects
+The projects folder is where the root Gradle projects are for each specific build.  Out of the box core projects are stored in the 'tsg' folder.  Unsurprisingly, client-specific projects are in the 'clients' project.  The project folder is where you decide which implementations to use in your project.  For example, some projects will use 2.dctm while others will use 2.alfrecoEmb.  Some notes:
 
+1. The Gradle build for all projects always **builds all modules**.  We enforce this since it prevents someone from defining a new method or changing a method signature in a core interface, and then forgetting to update the implementations that are not used on that project.
+1. Each project can define which modules to include in the final OpenContent.war.  This way, even though all modules are built, they're not all included in the final deployment.
+
+Check out more pages in the wiki for information on how to build an OpenContent project, create a new project and import a project to eclipse.
 
 # /SOAPWebServices
 This folder contains the SOAP wrappers around OpenContent services.  This folder is deprecated, no longer maintained and may be removed once SOAP is no longer supported by TSG.
