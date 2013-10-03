@@ -1,6 +1,6 @@
 Welcome to the OpenContent wiki!
 # Basics
-[[OC Source Folder Structure]]
+[[OpenContent Source Folder Structure]]
 
 [[Creating a new OC Project]]
 
