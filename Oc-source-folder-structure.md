@@ -1,4 +1,4 @@
-Since OpenContent's folder structure contains many different modules across ECM platforms as well as client customizations, it's very important to understand OC's folder structure.  To start, pull down the OpenContent Source from TSG's SVN server:
+Since OpenContent's folder structure contains many different modules across ECM platforms as well as client customizations, it's very important to understand it.   To start, pull down the OpenContent Source from TSG's SVN server:
 
 http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode
 
@@ -21,6 +21,13 @@ Core OC Modules:
 * 2.x modules relate to the underlying repository or implementation
 * 3.x modules build upon specific implementations of level 1 and 2 modules.
 * 4.x modules build upon specific implementations of level 3 modules (ex: transformation implementations) or act as application specific implementations (ex: Active Wizard functionality).
+
+Some quick notes on some modules folders:
+
+1. 2.filesystem - used when there is no repository to use.  The repo is just a filesystem location and a database
+1. 2.transformation - used by OpenAnnotate to transform PDFs to images.
+1. 3.universal - this module name is often confusing.  It was originally called 'universal' to denote that the module contained code that didn't need a repository.  For example, the email functionality doesn't need Documentum or Alfresco.
+1. Deprecated Modules: 2.alfresco, 2.alfrescoCommon (use or move code to 2.alfrescoEmb)
 
 ## /OpenContent/modules/client
 Client specific modules.  All client specific modules are at level 5.
