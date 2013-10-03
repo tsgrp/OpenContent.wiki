@@ -17,4 +17,7 @@ Set the root project name by changing the rootProject.name setting.  This will c
 
 **Do not change any other lines in this file without bringing the change to the weekly OC meeting.**
 
+## classes/project-bean-config.xml
+Update this file to pull in the spring bean configs for the modules you are using in OpenContent.  
+
 Now that you've created your project, check out how you can get started [[Building OpenContent]].
