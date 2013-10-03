@@ -4,18 +4,18 @@ http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode
 
 Under here, you fill find the full OpenContent source.  The most important folder paths are discussed below:
 
-# /OpenContent
+## /OpenContent
 The main source folder for OC.
 
-## /OpenContent/build-files
+### /OpenContent/build-files
 Contains the master gradle build file for OC as well as some sample build scripts and jetty config file.
 
-## /OpenContent/modules
+### /OpenContent/modules
 Modules are split up into two categories: 'client' and 'tsg'.  All code under the 'tsg' folder must be completely core.  Client specific modules should be defined under the 'client' folder.
 
 All modules are prefixed with a number.  The number is an easy reference for the build structure of OpenContent.  For example, the 1.core module is built before the 2.dctm module.  Any 2.x module is built before a 3.x module, and so on.  In this way, it's impossible for a developer to put Documentum specific code into a core module class.
 
-## /OpenContent/modules/tsg
+### /OpenContent/modules/tsg
 Core OC Modules:
 * 1.x modules should be completely repository and implementation agnostic
 * 2.x modules relate to the underlying repository or implementation
@@ -29,10 +29,10 @@ Some quick notes on some modules folders:
 1. 3.universal - this module name is often confusing.  It was originally called 'universal' to denote that the module contained code that didn't need a repository.  For example, the email functionality doesn't need Documentum or Alfresco.
 1. Deprecated Modules: 2.alfresco, 2.alfrescoCommon (use or move code to 2.alfrescoEmb)
 
-## /OpenContent/modules/client
+### /OpenContent/modules/client
 Client specific modules.  All client specific modules are at level 5.
 
-## /OpenContent/projects
+### /OpenContent/projects
 The projects folder is where the root Gradle projects are for each specific build.  Out of the box core projects are stored in the 'tsg' folder.  Unsurprisingly, client-specific projects are in the 'clients' project.  The project folder is where you decide which implementations to use in your project.  For example, some projects will use 2.dctm while others will use 2.alfrecoEmb.  Some notes:
 
 1. The Gradle build for all projects always **builds all modules**.  We enforce this since it prevents someone from defining a new method or changing a method signature in a core interface, and then forgetting to update the implementations that are not used on that project.
@@ -40,5 +40,5 @@ The projects folder is where the root Gradle projects are for each specific buil
 
 Check out more pages in the wiki for information on how to build an OpenContent project, create a new project and import a project to eclipse.
 
-# /SOAPWebServices
+## /SOAPWebServices
 This folder contains the SOAP wrappers around OpenContent services.  This folder is deprecated, no longer maintained and may be removed once SOAP is no longer supported by TSG.
