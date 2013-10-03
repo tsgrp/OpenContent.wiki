@@ -16,3 +16,5 @@ Tweak the following settings to setup your project:
 Set the root project name by changing the rootProject.name setting.  This will change the names of the generated jar files as well as the project name in your IDE.  
 
 **Do not change any other lines in this file without bringing the change to the weekly OC meeting.**
+
+Now that you've created your project, check out how you can get started [[Building OpenContent]].
