@@ -20,4 +20,7 @@ Set the root project name by changing the rootProject.name setting.  This will c
 ## classes/project-bean-config.xml
 Update this file to pull in the spring bean configs for the modules you are using in OpenContent.  
 
+# REST or SOAP?
+Depending on your project, you will either be building a REST-only OpenContent.war, or a version that has the SOAP wrapper included.  As of this writing, only the ActiveWizard requires SOAP.  All other projects should be REST-only.  Once you decide, create build bat file to make building easier.  Template build scripts can be found in the $OC_ROOT/build-files folder.  The applicable files are build-OC.bat and build-OC-with-soap.bat.
+
 Now that you've created your project, check out how you can get started [[Building OpenContent]].
