@@ -19,9 +19,11 @@ Before starting any development, be sure you understand the types of changes tha
     * Fill out the following form: https://docs.google.com/a/tsgrp.com/forms/d/1p_jcM3k1HKAOWBO12DxS7ojQd8CthT66GlDHDvEJNQQ/viewform
 
 ## SVN Branching of Client Projects
-* A client UAT branch should optionally be made when a client goes into their UAT (not before). When bugs are identified during the testing, the bug fixes should be made to both the UAT branch AND the trunk as SOON AS THE BUG IS FIXED. Once you have made your fix, you must perform the following BEFORE committing your code:
+* A client UAT branch should optionally be made when a client goes into their UAT (not before). When bugs are identified during the testing, the bug fixes should be made to both the UAT branch AND the trunk AS SOON AS THE BUG IS FIXED. Once you have made your fix, you must perform the following BEFORE committing your code back to trunk:
     * write a unit test script (for HPI, you cannot commit code that brings down the coverage percentage)
     * have your code reviewed by an analyst or tech arch (even if you are an analyst or tech arch)
     * have an inline high level javadoc/docco describing what your update was and why it was made
 * Once the client has completed their testing and is releasing, a TAG should be made from their UAT branch with the client name and a version of the release. No code should ever be commit to this tag.
+
+
 ![merge](https://trello-attachments.s3.amazonaws.com/508eacfa281083421f01140b/527a6b8c2591d47046005136/84b6418c1b4932d6c33d952ac0491559/upload_2013-11-06_at_1.43.32_pm.png)
