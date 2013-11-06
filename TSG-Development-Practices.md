@@ -1,0 +1,27 @@
+## README
+Before starting development, read this quick page to be up to date on the process for starting and finishing a project using any of TSG's products.
+
+## Feature Branches
+Before starting any development, be sure you understand the types of changes that are being made to a product.   
+
+####If you are making the following types of changes/updates, you can make them directly in the trunk:
+* Configuration only code - ex: starting a client project and creating a project folder/overlays for them
+* Small Bug Fix - one or two files that are limited in scope and have a low risk of breaking anything you are unfamiliar with. Once you have made your fix, you must perform the following BEFORE committing your code:
+    * write a unit test script (for HPI, you cannot commit code that brings down the coverage percentage)
+    * have your code reviewed by an analyst or tech arch (even if you are an analyst or tech arch)
+    * have an inline high level javadoc/docco describing what your update was and why it was made
+
+####If the updates you are making do not fit the criteria above:
+* You will need to create or participate in a "feature branch" off of the trunk and do your development in the branch. This should be brought up in the weekly product meeting to determine if there is already a feature branch in process that should be used instead of a new branch. Once development is finished for this "feature" the following MUST be completed BEFORE merging the feature branch back to the trunk:
+    * write unit test scripts for each of the new features being added
+    * have your feature reviewed by an analyst or tech arch (even if you are an analyst or tech arch)
+    * have an high level javadoc/docco describing what the new feature is and its basic functions/methods work
+    * Fill out the following form: https://docs.google.com/a/tsgrp.com/forms/d/1p_jcM3k1HKAOWBO12DxS7ojQd8CthT66GlDHDvEJNQQ/viewform
+
+## SVN Branching of Client Projects (in pictures)
+* A client UAT branch should be made when a client goes into their UAT. When bugs are identified during the testing, the bug fixes should be made to both the UAT branch AND the trunk as SOON AS THE BUG IS FIXED. Once you have made your fix, you must perform the following BEFORE committing your code:
+    * write a unit test script (for HPI, you cannot commit code that brings down the coverage percentage)
+    * have your code reviewed by an analyst or tech arch (even if you are an analyst or tech arch)
+    * have an inline high level javadoc/docco describing what your update was and why it was made
+
+![merge](https://trello-attachments.s3.amazonaws.com/508eacfa281083421f01140b/527a6b8c2591d47046005136/84b6418c1b4932d6c33d952ac0491559/upload_2013-11-06_at_1.43.32_pm.png)
