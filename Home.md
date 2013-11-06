@@ -1,7 +1,9 @@
 Welcome to the OpenContent wiki!
-## Basics
-[[TSG Development Practices]]
 
+## TSG Development Practices
+[README before starting development] (TSG Development Practices)
+
+## Basics
 [[OpenContent Source Folder Structure]]
 
 [[Creating a new OC Project]]
