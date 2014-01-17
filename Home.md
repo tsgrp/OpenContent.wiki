@@ -14,3 +14,7 @@ Welcome to the OpenContent wiki!
 [[Building OpenContent]]
 
 [[Importing an OC Project to Eclipse]]
+
+## Configuration
+
+[[Grouped Condition Evaluator]]
