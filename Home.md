@@ -15,7 +15,7 @@ Welcome to the OpenContent wiki!
 
 [[Importing an OC Project to Eclipse]]
 
-[[OC Properties Files]]
+[[OC Configuration Files]]
 
 ## Configuration
 
