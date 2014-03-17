@@ -1,12 +1,3 @@
-TODO - Installation Guide Needed.  Thoughts/Notes:
-
-1. Installation should be based on what we include on our downloads page
-1. Include instructions on deploying OpenContent for Standalone Tomcat (for Dctm or Solr) and Alfresco
-1. Eventually, we'll need instructions for configuring Activiti when users need to use:
-    - Active Wizard
-    - HPI Notifications
-
-
 ## Download
 If you are installing a TSG product that utilizes OpenContent (for example, HPI), you already have the OpenContent download necessary.  However, OpenContent can also be downloaded from our downloads page here: http://www.tsgrp.com/misc/SourceCode.jsp
 
