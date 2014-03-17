@@ -45,3 +45,22 @@ Note that these extra tasks only make sense when building for REST only.  If you
 To see all tasks, simply run:
 
     gradle tasks
+
+
+
+
+
+**Pull down OpenContent and SOAP from SVN:**
+* Repo: http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode  - can be placed in C:\Projects\OC\trunk\SourceCode for instance. This will make your SourceCode folder contain both OpenContent and SOAPWebServices folders.
+
+**Pull down HPI from SVN:**
+* Repo: http://svn.tsgrp.com/repos/hpi/trunk/code – can be placed in C:\Projects\HPI\trunk\code for instance
+
+* Required resources: Java JDK (min version 1.6), Apache Ant, Axis2 version 1.4.1 (exact version required), Apache Tomcat 6.x, Gradle
+* Go to \SourceCode\OpenContent\projects\tsg\wizardDctm
+* Using WAVELAND’s files as an example, write your own build-{computername}.properties and setenv-{computername}.bat files using your computer’s given name (e.g., CLIFTON, NEWPORT, OHARE).
+Don’t worry, the files are short
+* For the .properties file, simply change the name to your computer’s name. Use this properties file to specify which overlay you intend to use (see the overlay folder for examples. overlays are usually responsible for specifying which Dctm docbase to connect to, as well as any computer-specific files, such as a rebel.xml for jRebel, or any other files that you want overridden only on your personal build).
+* For the .bat file, alter the paths to fit the appropriate directories on your machine
+* Once the .properties and .bat files are set up, open a command prompt in the wizardDctm folder and run "build-OC.bat". If everything has been set up appropriately, and if GRADLE_HOME/bin is on your path, the OpenContent.war will build and deploy to the TOMCAT_HOME/webapps folder specified in your .bat file.
+* In your TOMCAT_HOME/bin folder, open a command prompt and enter the following two commands: "set JAVA_OPTS=-XX:PermSize=128m", then run "catalina start". If you wish to debug OpenContent remotely (using Eclipse or another IDE), instead run "catalina jpda start".
