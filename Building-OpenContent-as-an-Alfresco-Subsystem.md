@@ -23,8 +23,6 @@ We are going to install OC as a Subsystem of Alfresco:
     * Open OC/Trunk/war/WEB-INF/web.xml
     * Copy the ```<servlet>``` and ```<servlet-mapping>``` xml groups from the source code web.xml to Alfresco's web.xml
 
-* Start Alfresco and verify that you can hit REST endpoints (or just try to log in to HPI)
+* Start Alfresco and verify that you can hit REST endpoints (or just try to log in using HPI or whatever you're using to access the repository)
 
-
-
-- what about SOAP stubs (For flex / AW Admin?)
+**TODO: what about SOAP stubs (For flex / AW Admin?)**
