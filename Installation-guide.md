@@ -7,8 +7,13 @@ TODO - Installation Guide Needed.  Thoughts/Notes:
     - HPI Notifications
 
 
-Property files explanation - link to page
+## Download
+If you are installing a TSG product that utilizes OpenContent (for example, HPI), you already have the OpenContent download necessary.  However, OpenContent can also be downloaded from our downloads page here: http://www.tsgrp.com/misc/SourceCode.jsp
 
+## Understand Configuration Files
+Before installing, it's important that you understand how OC is configured.  Please see read the OpenContent Configuration guide [here](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files).
+
+## Install
 
 Update before install:
 - WEB-INF/classes/dfc.properties
