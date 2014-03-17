@@ -1,3 +1,5 @@
+This guide overviews how to build OpenContent from source into an OpenContent.war.  Note that for Alfresco, you do not build an OpenContent.war file - OpenContent is deployed as an Alfresco subsystem.
+
 ## Configure Your Build Environment
 To configure your build environment, follow these steps:
 
