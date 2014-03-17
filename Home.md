@@ -13,6 +13,8 @@ Welcome to the OpenContent wiki!
 
 [[Building OpenContent]]
 
+[[Building OpenContent as an Alfresco Subsystem]]
+
 [[Importing an OC Project to Eclipse]]
 
 [[OC Configuration Files]]
