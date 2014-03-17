@@ -15,7 +15,7 @@ We are going to install OC as a Subsystem of Alfresco:
 
 * Run the following from cmd line while inside the project directory in OC: ```gradle installAmp```
     * The ```gradle installAmp``` command will attempt to delete your ALFRESCO_HOME/webapps/alfresco directory. Gradle does not do this quickly, so feel free to delete alfresco directory yourself to save build time.
-    * **NOTE: You must be building with at least Java 6 - otherwise the gradle command will fail. If you are building with Alfresco 4.1.+, you must use Java 7.**
+    * **NOTE: You must build with at least Java 7 for Alfresco 4.1+ - otherwise the gradle command will fail. If you are building with Alfresco 4.0.x, you must use Java 6.**
 * You can also run the following command to deploy files directly into your exploded webapp: ```gradle installDevelopmentAmp```
 * Add servlet mappings to OC's REST API (web.xml):
 
