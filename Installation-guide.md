@@ -4,7 +4,7 @@ If you are installing a TSG product that utilizes OpenContent (for example, HPI)
 ## Understand Configuration Files
 Before installing, it's important that you understand how OC is configured.  Please see read the OpenContent Configuration guide [here](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files).
 
-## Install
+## Documentum Install
 
 Update before install:
 - WEB-INF/classes/dfc.properties
