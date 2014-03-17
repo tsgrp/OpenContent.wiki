@@ -1,6 +1,6 @@
 Welcome to the OpenContent wiki!
 
-## Documentation
+## Official Documentation
 [[Installation Guide]]
 
 ## TSG Development Practices
@@ -14,6 +14,8 @@ Welcome to the OpenContent wiki!
 [[Building OpenContent]]
 
 [[Importing an OC Project to Eclipse]]
+
+[[OC Properties Files]]
 
 ## Configuration
 
