@@ -7,10 +7,7 @@ TODO - Installation Guide Needed.  Thoughts/Notes:
     - HPI Notifications
 
 
-Property files explanation
-- defaults properties - defaults, shouldn't be modified
-- project-placeholders - settings for your project (values should not change per environment)
-- override-placeholders - settings that may change per environment.  Properties here always win.
+Property files explanation - link to page
 
 
 Update before install:
