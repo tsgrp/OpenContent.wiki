@@ -14,4 +14,4 @@ Therefore, if you you want to override a property in one of the defaults, you sh
 
 
 ### Apache Commons Hierarchical Config Files
-These files commonly start with 'oc-config'.  The actual hierarchical config files are XML, with the settings provided in a .properties file.  We are slowly deprecating these files in lieu of the Spring properties files described above.  Many of the properties in these files are no longer set, but if you run into some older code that uses these properties files, you may need to make updates.
+These files start with 'oc-config-'.  The actual hierarchical config files are XML, with the settings provided in a .properties file.  We are slowly deprecating these files in lieu of the Spring properties files described above.  Many of the properties in these files are no longer set, but if you run into some older code that uses these properties files, you may need to make updates.
