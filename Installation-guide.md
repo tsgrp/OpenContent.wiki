@@ -1,3 +1,5 @@
+**NOTE** - this guide is in development and not complete
+
 ## Download
 If you are installing a TSG product that utilizes OpenContent (for example, HPI), you already have the OpenContent download necessary.  However, OpenContent can also be downloaded from our downloads page here: http://www.tsgrp.com/misc/SourceCode.jsp
 
