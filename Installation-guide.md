@@ -27,4 +27,8 @@ Inspect other properties files.  Ensure that defaults not overridden in your pro
 5. Navigate to the {ALFRESCO_HOME} directory. If using Windows, open a command prompt at this location.
 6. Run the command: `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
 7. Verify the original alfresco.war was backed up to a file named alfresco.war-1234567890123.bak and a file called alfresco.war exists with a date modified of today.
-8. Start the server.
+8. Add servlet mappings to OC's REST API (web.xml):
+    * Open alfresco/tomcat/webapps/alfresco/WEB-INF/web.xml
+    * Open OC/Trunk/war/WEB-INF/web.xml
+    * Copy the `<servlet>` and `<servlet-mapping>` xml groups from the source code web.xml to Alfresco's web.xml
+9. Start the server.
