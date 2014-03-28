@@ -30,7 +30,25 @@ Inspect other properties files.  Ensure that defaults not overridden in your pro
 8. Start the server.
 9. Stop the server.
 10. Add servlet mappings to OC's REST API:
-    * Open the downloaded web.xml.
     * Open {ALFRESCO_HOME}/tomcat/webapps/alfresco/WEB-INF/web.xml.
+    * After the other `<servlets>`, add the following:
+
+    <!-- TSG OpenContent -->
+    <servlet>
+        <servlet-name>rest</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+            <init-param>
+                <param-name>contextConfigLocation</param-name>
+                <param-value>/WEB-INF/classes/oc-rest-spring.xml</param-value>
+            </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    
+    <servlet-mapping>
+        <servlet-name>rest</servlet-name>
+        <url-pattern>/rest/*</url-pattern>
+    </servlet-mapping>
+    <!-- End TSG OpenContent -->
+
     * Copy the `<servlet>` and `<servlet-mapping>` xml nodes from the source code web.xml to Alfresco's web.xml and save.
 11. Start the server.
