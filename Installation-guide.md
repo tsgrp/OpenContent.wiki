@@ -16,3 +16,5 @@ Update before install:
   - dctm dictionary user name / password encrypted with the tsgrp.jar (must be a superuser)
 
 Inspect other properties files.  Ensure that defaults not overridden in your project-placeholders.properties file are valid.  If any are not valid, override the property.
+
+## Alfresco Install
