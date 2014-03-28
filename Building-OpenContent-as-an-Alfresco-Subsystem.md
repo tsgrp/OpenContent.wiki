@@ -1,11 +1,11 @@
 OpenContent is deployed as an Alfresco Subsystem, so building it is different than building an OpenContent.war file. We will install it using Gradle.
 
-### Downloading Alfresco and OpenContent
+## Downloading Alfresco and OpenContent
 * Install Alfresco using the installer for your OS.
 * Once Alfresco is installed, pull down OpenContent:     
     * Repo: http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode/OpenContent
 
-### Installing OC as a Subsystem of Alfresco:
+## Installing OC as a Subsystem of Alfresco
 **IMPORTANT: You must build with at least Java 7 for Alfresco 4.1+ or the build will fail. If you are building with Alfresco 4.0.x, you must use Java 6.**
 * Start up Alfresco normally to allow it to initialize and create the database. Log in to verify a successful installation.
 * Shutdown Alfresco.
