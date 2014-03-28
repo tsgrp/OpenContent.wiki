@@ -1,7 +1,7 @@
 When installing and setting up OpenContent, it's important to understand how configuration settings work.
 
 ### Spring Properties Files
-Spring loads properties files into the system in a specific order to allow overriding.  In general, properties are loaded in the following order (last wins):
+Spring loads properties files into the system in a specific order to allow overriding.  Properties are loaded in the following order (last wins):
 
 1. *-defaults.properties
 1. project-placeholders.properties
