@@ -32,5 +32,5 @@ Inspect other properties files.  Ensure that defaults not overridden in your pro
 10. Add servlet mappings to OC's REST API:
     * Open the downloaded web.xml.
     * Open {ALFRESCO_HOME}/tomcat/webapps/alfresco/WEB-INF/web.xml.
-    * Copy the `<servlet>` and `<servlet-mapping>` xml nodes from the source code web.xml to Alfresco's web.xml.
+    * Copy the `<servlet>` and `<servlet-mapping>` xml nodes from the source code web.xml to Alfresco's web.xml and save.
 11. Start the server.
