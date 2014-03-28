@@ -51,6 +51,4 @@ Inspect other properties files.  Ensure that defaults not overridden in your pro
         </servlet-mapping>
         <!-- End TSG OpenContent -->
         ```
-
-    * Copy the `<servlet>` and `<servlet-mapping>` xml nodes from the source code web.xml to Alfresco's web.xml and save.
 11. Start the server.
