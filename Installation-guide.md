@@ -24,7 +24,7 @@ Before installing OpenContent, you must update configurations based on your envi
     - Email server information: smtpServer, emailUser, emailPassword
     - dctm.dictionary.*
 
-Note that Documentum passwords must be encrypted with the TsgEncrypter.  [Click here]() for instructions.
+Note that Documentum passwords must be encrypted with the TsgEncrypter.  [Click here](https://github.com/tsgrp/OpenContent/wiki/Encrypting-a-Password) for instructions.
 
 Inspect other properties files.  Ensure that defaults not overridden in your project-placeholders.properties file are valid.  If any are not valid, override the property.
 
