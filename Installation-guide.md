@@ -24,10 +24,9 @@ Before installing OpenContent, you must update configurations based on your envi
     - Email server information: smtpServer, emailUser, emailPassword
     - dctm.dictionary.*
 
-Note that Documentum passwords must be encrypted with the TsgEncrypter.  [Click here](https://github.com/tsgrp/OpenContent/wiki/Encrypting-a-Password) for instructions.
+[Click here](https://github.com/tsgrp/OpenContent/wiki/Encrypting-a-Password) for instructions on how to encrypt passwords.
 
 Inspect other properties files.  Ensure that defaults not overridden in your project-placeholders.properties file are valid.  If any are not valid, override the property.
-
 
 To install OpenContent for Documentum, simply deploy the OpenContent.war file to your Java application server of choice.  Using Apache Tomcat as an example:
 
