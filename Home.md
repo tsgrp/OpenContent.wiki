@@ -2,6 +2,7 @@ Welcome to the OpenContent wiki!
 
 ## Official Documentation
 [[Installation Guide]]
+[[Encrypting a Password]]
 
 ## TSG Development Practices
 [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
