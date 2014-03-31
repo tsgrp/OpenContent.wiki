@@ -27,5 +27,3 @@ OpenContent is deployed as an Alfresco Subsystem, so building it is different th
     * Copy the <servlet> and <servlet-mapping> xml nodes from the source code web.xml to Alfresco's web.xml and save.
 
 * Start Alfresco and verify that you can hit REST endpoints (or try to logging in to HPI).
-
-**TODO: what about SOAP stubs (For flex / AW Admin?)**
