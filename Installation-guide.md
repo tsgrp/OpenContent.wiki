@@ -15,17 +15,25 @@ If you are installing a TSG product that utilizes OpenContent (for example, HPI)
 Before installing, it's important that you understand how OC is configured.  Please see read the OpenContent Configuration guide [here](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files).
 
 ## Documentum Install
+Before installing OpenContent, you must update configurations based on your environment.  Open the OpenContent.war file using a Zip viewer such as 7-zip and edit the following files.  Alternatively, you can explode the war file, edit the configuration files, and then re-create the war file.
 
-Update before install:
 - WEB-INF/classes/dfc.properties
-  - docbroker and global registry information
-- WEB-INF/classes/dctm-defaults.properties ? or tell users to put in project-placeholders.properties?
-  - smtp information
+  - Update the docbroker and global registry information
 - WEB-INF/classes/project-placeholders.properties
-  - smtp information
-  - dctm dictionary user name / password encrypted with the tsgrp.jar (must be a superuser)
+  - Inspect the dctm-defaults.properties file.  Override any values that are not consistent with your environment in the project-placeholders.properties.  You must override the following properties:
+    - Email server information: smtpServer, emailUser, emailPassword
+    - dctm.dictionary.*
+
+Note that Documentum passwords must be encrypted with the TsgEncrypter.  [Click here]() for instructions.
 
 Inspect other properties files.  Ensure that defaults not overridden in your project-placeholders.properties file are valid.  If any are not valid, override the property.
+
+
+To install OpenContent for Documentum, simply deploy the OpenContent.war file to your Java application server of choice.  Using Apache Tomcat as an example:
+
+1. Stop Tomcat
+1. Place the OpenContent.war file in the ${tomcat.home}/webapps folder
+1. Start Tomcat
 
 ## Alfresco Install
 1. Download the tsgrp-opencontent.amp.
