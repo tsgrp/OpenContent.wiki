@@ -6,7 +6,8 @@ OpenContent is deployed as an Alfresco Subsystem, so building it is different th
     * Repo: http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode/OpenContent
 
 ## Installing OC as a Subsystem of Alfresco
-**IMPORTANT: You must build with at least Java 7 for Alfresco 4.1+ or the build will fail. If you are building with Alfresco 4.0.x, you must use Java 6.**
+**IMPORTANT: You must build with at least Java 7 for Alfresco 4.2+ or the build will fail. If you are building with Alfresco 4.0.x or 4.1.x, you must use Java 6.**
+
 * Start up Alfresco normally to allow it to initialize and create the database. Log in to verify a successful installation.
 * Shutdown Alfresco.
 * Navigate to the project directory you want to install: e.g. OC/projects/clients/cmhr or OC/projects/tsg/hpiAlfresco
