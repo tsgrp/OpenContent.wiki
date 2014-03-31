@@ -1,12 +1,16 @@
 **NOTE** - this guide is in development and not complete
 
-## Repository Support
+## Supported Versions
+### ECM Respository
 OpenContent is supported on the following ECM platforms:
 
 ECM Platform | Minimum Version
 --- | ---
 EMC Documentum | 5.3 SP6.5 and above
 Alfresco | 4.0.2.9 and above
+
+### Java
+OpenContent requires Java 1.5 or above.  Consult your repository of choice for more detailed requirements.  For example, Alfresco 4.2 requires Java 1.7.
 
 ## Download
 If you are installing a TSG product that utilizes OpenContent (for example, HPI), you already have the OpenContent download necessary.  However, OpenContent can also be downloaded from our downloads page here: http://www.tsgrp.com/misc/SourceCode.jsp
