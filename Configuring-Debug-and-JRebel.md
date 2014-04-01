@@ -35,7 +35,7 @@ After saving your changes, restart your Alfresco Tomcat and you should be good t
 ## OC for Anything Else
 
 ### Configuring Debug
-The TSG wiki has a nice article on how to configure debug in Eclipse.  Check it out [here](http://wiki.tsgrp.com/index.php/Debugging_a_Tomcat_runtime_in_Eclipse).  It's for an older version of Tomcat and Eclipse, but the process hasn't changed.
+The TSG wiki has a nice article on how to configure debug in Eclipse.  [Check it out here](http://wiki.tsgrp.com/index.php/Debugging_a_Tomcat_runtime_in_Eclipse).  It's for an older version of Tomcat and Eclipse, but the process hasn't changed.
 
 ### Configuring JRebel
 Ensure JRebel is installed and you have a %REBEL_HOME% environment variable.  Edit your ${tomcat.home}/bin/catalina.bat file and add the following lines below the big comment at the top:
