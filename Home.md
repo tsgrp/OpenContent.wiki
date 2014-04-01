@@ -8,8 +8,6 @@ Welcome to the OpenContent wiki!
 ## TSG Development Practices
 [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
 
-[[Configuring Debug and JRebel]]
-
 ## Basics
 [[OpenContent Source Folder Structure]]
 
@@ -22,6 +20,8 @@ Welcome to the OpenContent wiki!
 [[Importing an OC Project to Eclipse]]
 
 [[OC Configuration Files]]
+
+[[Configuring Debug and JRebel]]
 
 ## Configuration
 
