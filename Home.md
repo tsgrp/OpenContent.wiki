@@ -7,6 +7,7 @@ Welcome to the OpenContent wiki!
 
 ## TSG Development Practices
 [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
+[[Configuring Debug and JRebel]]
 
 ## Basics
 [[OpenContent Source Folder Structure]]
