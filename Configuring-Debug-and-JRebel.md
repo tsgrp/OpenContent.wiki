@@ -1,3 +1,7 @@
+Why do either of these things?
+- Debug allows you to step through your code as it's running.  It's immensely helpful.
+- [JRebel](http://zeroturnaround.com/software/jrebel/) allows you to save your file in Eclispe/IDEA and see changes *right away*.  No more stop server/ build / start server cycle.
+
 ## OC for Alfresco
 Since Alfresco's tomcat instance is installed as a service, configuring it to debug and recognize JRebel can be a pain.  Follow the steps below to setup one or both:
 
