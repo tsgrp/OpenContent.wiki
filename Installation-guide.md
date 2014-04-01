@@ -40,16 +40,16 @@ To install OpenContent for Documentum, simply deploy the OpenContent.war file to
 
 ## Alfresco Install
 1. Download the tsgrp-opencontent.amp.
-2. Copy tsgrp-opencontent.amp to {ALFRESCO_HOME}/amps folder.
-3. Shutdown Alfresco server.
-4. Delete the {ALFRESCO_HOME}/tomcat/webapps/alfresco directory.
-5. Navigate to the {ALFRESCO_HOME} directory. If using Windows, open a command prompt at this location.
-6. Run the command: `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
-7. Verify the original alfresco.war was backed up to a file named alfresco.war-1234567890123.bak and a file called alfresco.war exists with a date modified of today.
-8. Start the server.
-9. Stop the server.
-10. Add servlet mappings to OC's REST API:
-    * Open {ALFRESCO_HOME}/tomcat/webapps/alfresco/WEB-INF/web.xml.
+1. Copy tsgrp-opencontent.amp to ${alfresco.home}/amps folder.
+1. Shutdown Alfresco server.
+1. Delete the ${alfresco.home}/tomcat/webapps/alfresco directory.
+1. Navigate to the ${alfresco.home} directory. If using Windows, open a command prompt at this location.
+1. Run the command: `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
+1. Verify the original alfresco.war was backed up to a file named alfresco.war-1234567890123.bak and a file called alfresco.war exists with a date modified of today.
+1. Start the server.
+1. Stop the server.
+1. Add servlet mappings to OC's REST API:
+    * Open ${alfresco.home}/tomcat/webapps/alfresco/WEB-INF/web.xml.
     * After the other `<servlets>`, add the following:
 
         ```html
@@ -70,4 +70,9 @@ To install OpenContent for Documentum, simply deploy the OpenContent.war file to
         </servlet-mapping>
         <!-- End TSG OpenContent -->
         ```
-11. Start the server.
+1. Navigate to the ${alfresco.home}/tomcat/webapps/alfresco/WEB-INF/classes folder
+  - Update the properties files as described in the Documentum install above, with the following updates:
+    - There is no dfc.properties
+    - There are no dctm.* properties to override
+    - If the AMP does not include a project-placeholders.properties.  Create one, or use the override-placeholders.properties file
+1. Start the server.
