@@ -19,8 +19,9 @@ OpenContent is deployed as an Alfresco Subsystem, so building it is different th
   * `gradle amp` - Packages the amp into the build/distributions folder. You can manually install the amp using the [instructions found here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide#alfresco-install).
 1. Startup Alfresco to explode your war if it is not already exploded.  Make sure there are no errors in the alfresco.log during startup.
 1. Add servlet mappings to OC's REST API:
-    * Shutdown Alfresco.
-    * Open ALFRESCO_HOME/tomcat/webapps/alfresco/WEB-INF/web.xml
-    * Open OC_TRUNK/war/WEB-INF/web.xml.
-    * Copy the <servlet> and <servlet-mapping> xml nodes from the source code web.xml to Alfresco's web.xml and save.
+  * Shutdown Alfresco.
+  * Open ALFRESCO_HOME/tomcat/webapps/alfresco/WEB-INF/web.xml
+  * Open OC_TRUNK/war/WEB-INF/web.xml.
+  * Copy the <servlet> and <servlet-mapping> xml nodes from the source code web.xml to Alfresco's web.xml and save.
+  * Alternatively, copy the <servlet> and <servlet-mapping> nodes from [here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide#alfresco-install).
 1. Start Alfresco and verify that you can hit REST endpoints (or try to logging in to HPI).
