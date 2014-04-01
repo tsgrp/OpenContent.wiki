@@ -8,22 +8,19 @@ OpenContent is deployed as an Alfresco Subsystem, so building it is different th
 ## Installing OC as a Subsystem of Alfresco
 **IMPORTANT: You must build with at least Java 7 for Alfresco 4.2+ or the build will fail. If you are building with Alfresco 4.0.x or 4.1.x, you must use Java 6.**
 
-* Start up Alfresco normally to allow it to initialize and create the database. Log in to verify a successful installation.
-* Shutdown Alfresco.
-* Navigate to the project directory you want to install: e.g. OC/projects/clients/cmhr or OC/projects/tsg/hpiAlfresco
-* Create a build-{YOURCOMPUTERNAME}.properties file and create the alfrescoHome property:
-    * `alfrescoHome`: points to the root alfresco directory (where tomcat and alf_data are contained, e.g. C:/Alfresco/alfresco-enterprise-4.2.1) 
-
-* Run any of the following gradle tasks from cmd line while inside your project directory:
-    * `gradle installAmp` - Builds the Alfresco amp and installs it into alfresco.war, creating a backup of the old war. Deletes your ALFRESCO_HOME/webapps/alfresco directory. Gradle does not delete quickly, so feel free to delete alfresco directory yourself to save build time.
-    * `gradle installDevelopmentAmp` - Deploys files directly into your exploded webapp. Does **not** backup the old webapp or war. Use only for development.
-    * `gradle amp` - Packages the amp into the build/distributions folder. You can manually install the amp using the [instructions found here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide#alfresco-install).
-
-* Startup Alfresco to explode your war if it is not already exploded.
-* Then add servlet mappings to OC's REST API:
+1. Start up Alfresco normally to allow it to initialize and create the database. Log in to verify a successful installation.
+1. Shutdown Alfresco.
+1. Navigate to the project directory you want to install: e.g. OC/projects/clients/cmhr or OC/projects/tsg/hpiAlfresco
+1.Create a build-{YOURCOMPUTERNAME}.properties file and create the alfrescoHome property:
+  * `alfrescoHome`: points to the root alfresco directory (where tomcat and alf_data are contained, e.g. C:/Alfresco/alfresco-enterprise-4.2.1) 
+1. Run any of the following gradle tasks from cmd line while inside your project directory:
+  * `gradle installAmp` - Builds the Alfresco amp and installs it into alfresco.war, creating a backup of the old war. Deletes your ALFRESCO_HOME/webapps/alfresco directory. Gradle does not delete quickly, so feel free to delete alfresco directory yourself to save build time.
+  * `gradle installDevelopmentAmp` - Deploys files directly into your exploded webapp. Does **not** backup the old webapp or war. Use only for development.
+  * `gradle amp` - Packages the amp into the build/distributions folder. You can manually install the amp using the [instructions found here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide#alfresco-install).
+1. Startup Alfresco to explode your war if it is not already exploded.  Make sure there are no errors in the alfresco.log during startup.
+1. Add servlet mappings to OC's REST API:
     * Shutdown Alfresco.
     * Open ALFRESCO_HOME/tomcat/webapps/alfresco/WEB-INF/web.xml
     * Open OC_TRUNK/war/WEB-INF/web.xml.
     * Copy the <servlet> and <servlet-mapping> xml nodes from the source code web.xml to Alfresco's web.xml and save.
-
-* Start Alfresco and verify that you can hit REST endpoints (or try to logging in to HPI).
+1. Start Alfresco and verify that you can hit REST endpoints (or try to logging in to HPI).
