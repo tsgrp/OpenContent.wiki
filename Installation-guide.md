@@ -19,7 +19,7 @@ If you are installing a TSG product that utilizes OpenContent (for example, HPI)
 Before installing, it's important that you understand how OC is configured.  Please see read the OpenContent Configuration guide [here](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files).
 
 ## Documentum Install
-Before installing OpenContent, you must update configurations based on your environment.  Open the OpenContent.war file using a Zip viewer such as 7-zip and edit the following files.  Alternatively, you can explode the war file, edit the configuration files, and then re-create the war file.
+Before installing OpenContent, you must update configurations based on your environment.  Open the OpenContent.war file using a Zip viewer such as 7-zip and edit the following files.  Alternatively, you can explode the war file, edit the configuration files, and then re-create the war file.  Here are the files you must update:
 
 - WEB-INF/classes/dfc.properties
   - Update the docbroker and global registry information
