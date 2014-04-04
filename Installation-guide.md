@@ -16,7 +16,7 @@ OpenContent requires Java 1.5 or above.  Consult your repository of choice for m
 If you are installing a TSG product that utilizes OpenContent (for example, HPI), you already have the OpenContent download necessary.  However, OpenContent can also be downloaded from our downloads page here: http://www.tsgrp.com/misc/SourceCode.jsp
 
 ## Understand Configuration Files
-Before installing, it's important that you understand how OC is configured.  Please see read the OpenContent Configuration guide [here](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files).
+Before installing, it's important that you understand how OC is configured.  Please see read the [OpenContent Configuration Guide](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files).
 
 ## Documentum Install
 Before installing OpenContent, you must update configurations based on your environment.  Open the OpenContent.war file using a Zip viewer such as 7-zip and edit the following files.  Alternatively, you can explode the war file, edit the configuration files, and then re-create the war file.  Here are the files you must update:
