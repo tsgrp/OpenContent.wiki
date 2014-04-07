@@ -1,5 +1,3 @@
-**NOTE** - this guide is in development and not complete
-
 ## Supported Versions
 ### ECM Respository
 OpenContent is supported on the following ECM platforms:
