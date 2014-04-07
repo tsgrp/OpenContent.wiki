@@ -18,6 +18,19 @@ If you are installing a TSG product that utilizes OpenContent (for example, HPI)
 ## Understand Configuration Files
 Before installing, it's important that you understand how OC is configured.  Please see read the [OpenContent Configuration Guide](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files).
 
+## Memory Requirements
+JVM tuning can be a balancing act and ultimately depends on the expected server load and the number of running applications.  One thing to keep in mind when tuning the JVM running OpenContent is that OC typically needs a higher PermGen space in the JVM due to the number of loaded classes.  We typically recommend that 256 MB are set aside for PermGen space, and at least 1GB of total heap space.  2GB is preferable based on server load.  Some example settings from Tomcat:
+
+**1 GB max heap with 256mb of PermGen**
+
+    set CATALINA_OPTS=-Xms256m -Xmx1024m -XX:MaxPermSize=256m
+
+**2 GB max heap with 256mb of PermGen**
+
+    set CATALINA_OPTS=-Xms512m -Xmx2048m -XX:MaxPermSize=256m
+
+Note that in the second option above, we did not up the MaxPermSize.  This is because the PermGen space only needs to be large enough to hold the loaded classes.
+
 ## Documentum Install
 Before installing OpenContent, you must update configurations based on your environment.  Open the OpenContent.war file using a Zip viewer such as 7-zip and edit the following files.  Alternatively, you can explode the war file, edit the configuration files, and then re-create the war file.  Here are the files you must update:
 
