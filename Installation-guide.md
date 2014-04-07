@@ -19,7 +19,7 @@ If you are installing a TSG product that utilizes OpenContent (for example, HPI)
 Before installing, it's important that you understand how OC is configured.  Please see read the [OpenContent Configuration Guide](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files).
 
 ## Memory Requirements
-JVM tuning can be a balancing act and ultimately depends on the expected server load and the number of running applications.  One thing to keep in mind when tuning OpenContent's JVM is that OC typically needs a higher PermGen space in the JVM due to the number of loaded classes.  We typically recommend that 256 MB are set aside for PermGen space, and at least 1GB of total heap space.  2GB is preferable based on server load.  Some example settings from Tomcat:
+JVM tuning can be a balancing act and ultimately depends on the expected server load and the number of running applications.  One thing to keep in mind when tuning OpenContent's JVM is that OC typically needs a higher PermGen space in the JVM due to the number of loaded classes.  We typically recommend that 256 MB are set aside for PermGen space and at least 1GB of total heap space.  2GB is preferable based on server load.  Some example settings from Tomcat:
 
 **1 GB max heap with 256 MB of PermGen**
 
