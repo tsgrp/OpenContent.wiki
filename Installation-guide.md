@@ -13,7 +13,7 @@ Platform | Minimum Version
 --- | ---
 EMC Documentum | 5.3 SP6.5 and above
 Alfresco | 4.0.2.9 and above
-Apache Solr | ???
+Apache Solr | 4.0 and above
 File System / Database | N/A
 
 
