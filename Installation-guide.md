@@ -1,5 +1,5 @@
 ## Supported Versions
-### ECM Respository
+### Document Repository
 The open source download of OpenContent is supported on the following ECM platforms:
 
 ECM Platform | Minimum Version
@@ -14,6 +14,7 @@ Platform | Minimum Version
 EMC Documentum | 5.3 SP6.5 and above
 Alfresco | 4.0.2.9 and above
 Apache Solr | ???
+File System / Database | N/A
 
 
 ### Java
