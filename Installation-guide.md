@@ -4,7 +4,7 @@ OpenContent is supported on the following ECM platforms:
 
 ECM Platform | Minimum Version
 --- | ---
-EMC Documentum | 5.3 SP6.5 and above
+EMC Documentum | 6.5 and above
 Alfresco | 4.0.2.9 and above
 
 ### Java
