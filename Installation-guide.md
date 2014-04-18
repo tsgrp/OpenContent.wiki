@@ -72,8 +72,9 @@ To install OpenContent for Documentum, simply deploy the OpenContent.war file to
 1. Copy tsgrp-opencontent.amp to ${alfresco.home}/amps folder.
 1. Shutdown Alfresco server.
 1. Delete the ${alfresco.home}/tomcat/webapps/alfresco directory, or archive it to another location outside the webapps folder.
-1. Navigate to the ${alfresco.home} directory. If using Windows, open a command prompt at this location.
-1. Run the command: `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
+1. Navigate to the ${alfresco.home} directory. Open a command prompt at this location.
+1. Run the command: 
+  - `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
 1. Verify the original alfresco.war was backed up to a file named alfresco.war-1234567890123.bak and a file called alfresco.war exists with a date modified of today.
 1. Start the server.
 1. Stop the server.
