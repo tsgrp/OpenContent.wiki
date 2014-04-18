@@ -39,6 +39,14 @@ JVM tuning can be a balancing act and ultimately depends on the expected server 
 
 Note that in the second option above, we did not up the MaxPermSize.  This is because the PermGen space only needs to be large enough to hold the loaded classes.
 
+Note that for Alfresco on Windows, you cannot edit the `CATALINA_OPTS` directly.  You must modify the service properties by following these steps:
+
+1. Open a command prompt as an administrator
+1. cd to `${alfresco.home}\tomcat\bin`
+1. Execute the following command, replacing the token as appropriate: `tomcat7w.exe //ES/{alfresco-service-name}`
+1. In the Java tab, modify the `-Xms`, `-Xmx` and `-XX:MaxPermSize` values as appropriate
+1. Click OK 
+
 ## Documentum Install
 Before installing OpenContent, you must update configurations based on your environment.  Open the OpenContent.war file using a Zip viewer such as 7-zip and edit the following files.  Alternatively, you can explode the war file, edit the configuration files, and then re-create the war file.  Here are the files you must update:
 
