@@ -75,6 +75,7 @@ To install OpenContent for Documentum, simply deploy the OpenContent.war file to
 1. Run the command: 
   - `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
 1. Verify the original alfresco.war was backed up to a file named alfresco.war-1234567890123.bak and a file called alfresco.war exists with a date modified of today.
+  - Note, if you are comfortable editing XML files inside a WAR file, you can avoid the start/stop cycle below.  Just edit the web.xml directly inside the alfresco.war.
 1. Start the server.
 1. Stop the server.
 1. Add servlet mappings to OC's REST API:
@@ -104,4 +105,5 @@ To install OpenContent for Documentum, simply deploy the OpenContent.war file to
     - There is no dfc.properties
     - There are no dctm.* properties to override
     - If the AMP does not include a project-placeholders.properties.  Create one, or use the override-placeholders.properties file
-1. Start the server.
+1. If you're only installing OpenContent, start the Alfresco server.  If you're installing HPI and/or OpenAnnotate to the Alfresco server, continue on with the HPI/OA installation. 
+  - The next step for the HPI/OA install would be to stop the server, so there's no point in starting it up, just to immediately stop it.
