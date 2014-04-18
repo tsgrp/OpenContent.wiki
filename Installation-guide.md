@@ -21,7 +21,7 @@ File System / Database | N/A
 OpenContent requires Java 1.5 or above.  Consult your repository of choice for more detailed requirements.  For example, Alfresco 4.0 and 4.1 require Java 1.6.  Alfresco 4.2 requires Java 1.7.
 
 ## Download
-If you are installing a TSG product that utilizes OpenContent (for example, HPI), you already have the installation file s for OpenContent.  However, OpenContent can also be downloaded from our downloads page here: http://www.tsgrp.com/misc/SourceCode.jsp
+If you are installing a TSG product that utilizes OpenContent (for example, HPI), you already have the installation files for OpenContent.  However, OpenContent can also be downloaded from our downloads page here: http://www.tsgrp.com/misc/SourceCode.jsp
 
 ## Understand Configuration Files
 Before installing, it's important that you understand how OC is configured.  Please see the [OpenContent Configuration Guide](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files) for more information.
