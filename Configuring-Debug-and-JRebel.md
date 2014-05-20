@@ -37,6 +37,8 @@ Replace the path to your jrebel.jar with the actual path. Note that unlike a nor
 
 After saving your changes, restart your Alfresco Tomcat and you should be good to go!
 
+[Check out this article on the TSG wiki](http://wiki.tsgrp.com/index.php/Debugging_a_Tomcat_runtime_in_Eclipse) for instructions on how to setup Eclipse to debug.
+
 ## OC for Anything Else
 
 ### Configuring Debug
