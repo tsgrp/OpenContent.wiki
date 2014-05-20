@@ -23,7 +23,7 @@ To allow remote debuggers, add the following two lines to the bottom of the Java
 ```
 Source: http://www.bytefoundry.co.uk/blog/?p=54
 
-Note that if you have multiple tomcats on your machine, you may need to change the socket address to another value other than 8000.  For example, your Tomcat that hosts OpenAnnotate may already be using port 8000.
+Note that if you have multiple tomcats on your machine, you may need to change the socket address to another value other than 8000.  For example, your Tomcat that hosts OpenAnnotate may already be using port 8000.  You can tell for sure by looking in the following file: `$alfresco.tomcat/bin/catalina.bat`.  Then look for what the `JPDA_ADDRESS` variable is set to.
 
 ### Configuring JRebel
 If you want to use JRebel on your Alfresco Tomcat, add the following two lines to the bottom of the Java Options textarea:
