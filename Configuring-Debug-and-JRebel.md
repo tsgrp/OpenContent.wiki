@@ -6,6 +6,7 @@ Why do either of these things?
 Since Alfresco's tomcat instance is installed as a service, configuring it to debug and recognize JRebel can be a pain.  Follow the steps below to setup one or both:
 
 ### Launch Tomcat Properties Dialog
+1. Make sure your Alfresco server is down.
 1. Open a command prompt.  If you are using windows 7, you must run cmd.exe as Administrator (right click the shortcut and choose 'Run as Administrator').
 1. Navigate to $ALFRESCO_HOME/tomcat/bin
 1. Execute: tomcat6w.exe //ES/alfrescoTomcat
