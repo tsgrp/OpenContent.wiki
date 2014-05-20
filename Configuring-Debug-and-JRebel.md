@@ -37,12 +37,12 @@ Replace the path to your jrebel.jar with the actual path. Note that unlike a nor
 
 After saving your changes, restart your Alfresco Tomcat and you should be good to go!
 
-[Check out this article on the TSG wiki](http://wiki.tsgrp.com/index.php/Debugging_a_Tomcat_runtime_in_Eclipse) for instructions on how to setup Eclipse to debug.
+[Check out this article on the TSG wiki](http://wiki.tsgrp.com/index.php/Debugging_a_Tomcat_runtime_in_Eclipse) for instructions on how to setup Eclipse to debug.  See below for instructions specific to OpenContent.
 
 ## OC for Anything Else
 
 ### Configuring Debug
-The TSG wiki has a nice article on how to configure debug in Eclipse.  [Check it out here](http://wiki.tsgrp.com/index.php/Debugging_a_Tomcat_runtime_in_Eclipse).  It's for an older version of Tomcat and Eclipse, but the process hasn't changed.
+The TSG wiki has a nice article on how to configure debug in Eclipse.  [Check it out here](http://wiki.tsgrp.com/index.php/Debugging_a_Tomcat_runtime_in_Eclipse).  It's for an older version of Tomcat and Eclipse, but the process hasn't changed.  See below for instructions specific to OpenContent.
 
 ### Configuring JRebel
 Ensure JRebel is installed and you have a %REBEL_HOME% environment variable.  Edit your ${tomcat.home}/bin/catalina.bat file and add the following lines below the big comment at the top:
@@ -52,4 +52,12 @@ rem use JRebel
 set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar %JAVA_OPTS%
 ```
 
+## Configuring Eclipse to Debug
+
+1. Open the Debug Configurations dialog
+1. Create a new Remote Java Application debugger
+1. Set the project to 1.core (or any other oc project - it doesn't really matter)
+1. Set the port to your JPDA_ADDRESS port, typically either 8000 or 9999
+1. In the source tab, add anything running on the target tomcat that you'd like to debug.  Typically, this is all of the OC projects along with everything else you need.
+1. Save and debug!
 
