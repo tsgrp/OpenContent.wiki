@@ -8,10 +8,10 @@ Since Alfresco's tomcat instance is installed as a service, configuring it to de
 ### Launch Tomcat Properties Dialog
 1. Make sure your Alfresco server is down.
 1. Open a command prompt.  If you are using windows 7, you must run cmd.exe as Administrator (right click the shortcut and choose 'Run as Administrator').
-1. Navigate to $ALFRESCO_HOME/tomcat/bin
-1. Execute: tomcat6w.exe //ES/alfrescoTomcat
+1. Navigate to `$ALFRESCO_HOME/tomcat/bin`
+1. Execute: `tomcat7w.exe //ES/alfrescoTomcat`
   - Change the tomcat exe name depending on your Alfresco / Tomcat version and the service name as necessary.  
-  - For example, you could have something like: tomcat7w.exe //ES/alfrescoTomcatnum1
+  - For example, you could have something like: `tomcat6w.exe //ES/alfrescoTomcatnum1`
 1. This will launch the alfrescoTomcat Properties dialog
 
 ### Configuring Debug
