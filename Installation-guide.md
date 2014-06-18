@@ -85,7 +85,7 @@ To install OpenContent for Documentum, simply deploy the OpenContent.war file to
         ```html
         <!-- TSG OpenContent -->
         <servlet>
-            <servlet-name>rest</servlet-name>
+            <servlet-name>OpenContent</servlet-name>
             <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
                 <init-param>
                     <param-name>contextConfigLocation</param-name>
@@ -95,8 +95,8 @@ To install OpenContent for Documentum, simply deploy the OpenContent.war file to
         </servlet>
     
         <servlet-mapping>
-            <servlet-name>rest</servlet-name>
-            <url-pattern>/rest/*</url-pattern>
+            <servlet-name>OpenContent</servlet-name>
+            <url-pattern>/OpenContent/*</url-pattern>
         </servlet-mapping>
         <!-- End TSG OpenContent -->
         ```
