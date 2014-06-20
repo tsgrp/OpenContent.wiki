@@ -33,6 +33,6 @@ screenshot here
 
 For OC, I like to filter using the settings above.  That way, I can be sure that my project doesn't have any 'Scary' or 'Very Scary' bugs.
 
-If you do have a bug to fix, check out the Bug Info and Bug Reviews tabs.  They can provide very helpful information as to why the code could have a potential issue as well as possible fixes.
+If you do have a bug to fix, check out the Bug Info tab, which can provide very helpful information as to why the code could have an issue as well as possible fixes.
 
-screenshots here
+screenshot here
