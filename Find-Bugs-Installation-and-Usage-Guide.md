@@ -1,7 +1,5 @@
-All OpenContent code is run through FindBugs, an awesome Java code analysis tool.  Running FindBugs against all OC code is a requirement for merging into trunk, but developers can use it as well to catch issues early.
-
 ## Overview
-FindBugs analyzes project code and tries to find potential bugs just by looking at the logic.  From what we've seen so far, it finds some pretty amazing stuff.  It will categorize bugs into different Ranks (Very Scary, Scary, Troubling, Of Concern) and Confidence levels (High, Normal).  It also includes a FindBugs perspective where you can easily see only items that have bugs and group them however makes sense to you.
+FindBugs is an IDE plugin that analyzes Java code and tries to find potential bugs just by looking at the logic.  From what we've seen so far, it finds some pretty amazing stuff.  It will categorize bugs into different Ranks (Very Scary, Scary, Troubling, Of Concern) and Confidence levels (High, Normal).  It also includes a FindBugs perspective where you can easily see only items that have bugs and group them however makes sense to you.
 
 Part of the standard OpenContent code review is to ensure that no new code is committed to OC trunk with a bug level of 'Scary' or higher.  In rare circumstances, we'll allow Scary code with a comment explaining why it's not really an issue.  There are still (as of June 2014) a few Scary items that we'll have to address over time.
 
