@@ -17,22 +17,23 @@ Using FindBugs is simple:
 
 1. Write some code.
 1. Right click on the project and choose FindBugs and then the Find Bugs sub item
-  - Screenshot here
+  - ![Running FindBugs](https://raw.githubusercontent.com/tsgrp/OpenContent/master/wiki-images/findbugs%20run.jpg)
 1. After FindBugs runs, make sure there are no markers by the code you wrote.  Markers will look like this:
-  - Screenshot here
+  - ![FindBugs Marker](https://github.com/tsgrp/OpenContent/raw/master/wiki-images/findbugs%20marker.jpg)
+  - ![FindBugs Marker Hover](https://github.com/tsgrp/OpenContent/raw/master/wiki-images/findbugs%20hover.jpg)
 1. Check the FindBugs perspective to see if there's anything else FindBugs found that you should address.  See below for more information on the FindBugs perspective.
 
 It is possible to automatically run FindBugs continuously if you'd like, however YMMV regarding performance.
 
-screenshot here
+![FindBugs Auto-run](https://github.com/tsgrp/OpenContent/raw/master/wiki-images/findbugs%20auto%20run.jpg)
 
 ## Using the FindBugs Perspective
 The FindBugs perspective can be helpful because it only shows projects in your workspace that have potential issues.  It can be helpful to group projects using the down triangle in the Bug Explorer:
 
-screenshot here
+![FindBugs Perspective Grouping](https://github.com/tsgrp/OpenContent/raw/master/wiki-images/findbugs%20perspective%20grouping.jpg)
 
 For OC, I like to filter using the settings above.  That way, I can be sure that my project doesn't have any 'Scary' or 'Very Scary' bugs.
 
 If you do have a bug to fix, check out the Bug Info tab, which can provide very helpful information as to why the code could have an issue as well as possible fixes.
 
-screenshot here
+![FindBugs Bug Info](https://github.com/tsgrp/OpenContent/raw/master/wiki-images/findbugs%20bug%20info.jpg)
