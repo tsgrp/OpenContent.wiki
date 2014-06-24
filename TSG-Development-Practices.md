@@ -12,8 +12,8 @@ Before starting development, read this quick page to be up to date on the proces
 
 Example:
 ```
-BULK UPLOAD - Properties from the parent folder were not getting inherited to child documents. 
-Updated to autofill document properties based on parent's properties.
+BULK UPLOAD - Properties from the parent folder were not getting inherited to child 
+documents. Updated to autofill document properties based on parent's properties.
 
 Fixes issue https://github.com/tsgrp/hpi/issues/00000
 
