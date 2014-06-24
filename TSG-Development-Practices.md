@@ -1,6 +1,29 @@
 ## README
 Before starting development, read this quick page to be up to date on the process for starting and finishing a project using any of TSG's products.
 
+## Guidelines for committing to SVN
+* Include a keyword in ALL CAPS of what module or action you were working on, i.e. BULK UPLOAD, RECENT OBJECTS DASHLET
+    * If you’re working on client-specific code, make sure the client name is the first keyword, i.e. MYCLIENT CUSTOM ACTION
+* Include a message describing the issue and what you fixed.
+    * This is required. Duplicate info from the github issue if necessary. Don’t rely on people to click on a github link.
+* Include a link to the github issue if applicable.
+* Include your code reviewer.
+* Only committed the files related to the specific issue/bug fix. That way code can easily be reverted if there are any issues.
+
+Example:
+```
+BULK UPLOAD - Properties from the parent folder were not getting inherited to child documents. 
+Updated to autofill document properties based on parent's properties.
+
+Fixes issue https://github.com/tsgrp/hpi/issues/00000
+
+FileA.js - Changed x,y,z 
+FileB.js - Changed a,b,c
+
+Code Reviewer: John Doe
+```
+
+  
 ## Feature Branches
 Before starting any development, be sure you understand the types of changes that are being made to a product.   
 
