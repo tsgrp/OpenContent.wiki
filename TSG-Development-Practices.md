@@ -2,8 +2,8 @@
 Before starting development, read this quick page to be up to date on the process for starting and finishing a project using any of TSG's products.
 
 ## Guidelines for committing to SVN
-* Include a keyword in ALL CAPS of what module or action you were working on, i.e. BULK UPLOAD, RECENT OBJECTS DASHLET
-    * If you’re working on client-specific code, make sure the client name is the first keyword, i.e. MYCLIENT CUSTOM ACTION
+* Include a keyword in ALL CAPS of what module or action you were working on, i.e. ```BULK UPLOAD``` or ```RECENT OBJECTS DASHLET```
+    * If you’re working on client-specific code, make sure the client name is the first keyword, i.e. ```MYCLIENT CUSTOM ACTION```
 * Include a message describing the issue and what you fixed.
     * This is required. Duplicate info from the github issue if necessary. Don’t rely on people to click on a github link.
 * Include a link to the github issue if applicable.
