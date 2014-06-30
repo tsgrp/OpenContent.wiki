@@ -7,6 +7,15 @@ Part of the standard OpenContent code review is to ensure that no new code is co
 ### Eclipse
 To install FindBugs in eclipse, simply go to the Eclipse Marketplace, search for 'FindBugs' and install it.  Restart Eclipse.
 
+#### If you can't find FindBugs in Eclipse Marketplace...
+You can install FindBugs manually.
+
+1. Click Help -> Install New Software
+1. Click Add, enter in name of your choosing and for location enter: http://findbugs.cs.umd.edu/eclipse
+1. Select your new entry in the Work with field.
+1. Select the FindBugs checkbox below and click Next.
+1. Accept and Finish.
+
 ### IntelliJ
 Talk to Bowen.  Just kidding, it should be pretty straightforward.  IntelliJ shoots lasers and makes you breakfast, right?
 
@@ -37,12 +46,3 @@ For OC, I like to filter using the settings above - first by project, then by ra
 If you do have a bug to fix, check out the Bug Info tab, which can provide very helpful information as to why the code could have an issue as well as possible fixes.
 
 ![FindBugs Bug Info](https://github.com/tsgrp/OpenContent/raw/master/wiki-images/findbugs%20bug%20info.jpg)
-
-## If you can't find FindBugs in Eclipse Marketplace...
-You can install FindBugs manually.
-
-1. Click Help -> Install New Software
-1. Click Add, enter in name of your choosing and for location enter: http://findbugs.cs.umd.edu/eclipse
-1. Select your new entry in the Work with field.
-1. Select the FindBugs checkbox below and click Next.
-1. Accept and Finish.
