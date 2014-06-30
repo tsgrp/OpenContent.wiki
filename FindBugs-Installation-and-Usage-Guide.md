@@ -5,7 +5,7 @@ Part of the standard OpenContent code review is to ensure that no new code is co
 
 ## Installation
 ### Eclipse
-To install FindBugs in eclipse, simply go to the Eclipse Marketplace, search for FindBugs and install it.  Restart Eclipse.
+To install FindBugs in eclipse, simply go to the Eclipse Marketplace, search for 'FindBugs' and install it.  Restart Eclipse.
 
 ### IntelliJ
 Talk to Bowen.  Just kidding, it should be pretty straightforward.  IntelliJ shoots lasers and makes you breakfast, right?
