@@ -23,7 +23,7 @@ Welcome to the OpenContent wiki!
 
 [[Configuring Debug and JRebel]]
 
-[[Find Bugs Installation and Usage Guide]]
+[[FindBugs Installation and Usage Guide]]
 
 ## Configuration
 
