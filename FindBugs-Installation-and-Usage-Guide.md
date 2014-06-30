@@ -40,6 +40,7 @@ If you do have a bug to fix, check out the Bug Info tab, which can provide very 
 
 ## If you can't find FindBugs in Eclipse Marketplace...
 You can install FindBugs manually.
+
 1. Click Help -> Install New Software
 1. Click Add, enter in name of your choosing and for location enter: http://findbugs.cs.umd.edu/eclipse
 1. Select your new entry in the Work with field.
