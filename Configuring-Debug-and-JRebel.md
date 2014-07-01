@@ -4,7 +4,7 @@ Why do either of these things?
 
 **NOTE** - as of 2014, JRebel is unfortunately no longer offering an OpenSource (OSS) license.  Folks that have OSS licenses from 2013 will be valid for 1 year from the renewal date.  After that, we'll have to figure something out or purchase licenses.
 
-## OC for Alfresco
+## OC for Alfresco on Windows
 Since Alfresco's tomcat instance is installed as a service, configuring it to debug and recognize JRebel can be a pain.  Follow the steps below to setup one or both:
 
 ### Launch Tomcat Properties Dialog
