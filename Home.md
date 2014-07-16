@@ -27,4 +27,6 @@ Welcome to the OpenContent wiki!
 
 ## Configuration
 
+[[Transformation Services]]
+
 [[Grouped Condition Evaluator]]
