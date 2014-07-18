@@ -23,7 +23,15 @@ FileB.js - Changed a,b,c
 Code Reviewer: John Doe
 ```
 
-  
+When merging, be sure to click the 'Recent messages' button in Tortoise.  This will automatically pull comments for all of the revisions you're merging in.  In the example below, everything below the first line was automatically pulled in by Tortoise:
+
+```
+MERGE - updates from 2.2beta2 tag:
+
+Merged revision(s) 9674 from tags/REL_v2.2beta2:
+CREATE WIZARD FORM - update to register all action beans.  Otherwise, this action doesn't show up as a possible action on stage config.
+```
+
 ## Feature Branches
 Before starting any development, be sure you understand the types of changes that are being made to a product.   
 
