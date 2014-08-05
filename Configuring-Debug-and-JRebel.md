@@ -92,7 +92,7 @@ Once you have the file created, set the output folders you want JRebel to watch.
 ```
 Choose the output folders you'd like JRebel to monitor using a ```<dir>``` element for each folder.
 
-## Verifying JRebel
+## Verify that JRebel is Starting Properly
 After configuring JRebel starting your Tomcat server, you should see the following message indicating JRebel successfully started near the top of the console output:
 
 ```
