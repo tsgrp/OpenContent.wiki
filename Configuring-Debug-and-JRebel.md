@@ -54,34 +54,6 @@ rem use JRebel
 set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar %JAVA_OPTS%
 ```
 
-After starting your Tomcat server, you should see the following message indicating JRebel successfully started near the top of the console output:
-
-```
-2014-08-05 11:16:20 JRebel: #############################################################
-2014-08-05 11:16:20 JRebel:
-2014-08-05 11:16:20 JRebel:  JRebel 5.6.1 (201407221437)
-2014-08-05 11:16:20 JRebel:  (c) Copyright ZeroTurnaround OU, Estonia, Tartu.
-2014-08-05 11:16:20 JRebel:
-2014-08-05 11:16:20 JRebel:  Over the last 30 days JRebel prevented
-2014-08-05 11:16:20 JRebel:  at least 0 redeploys/restarts saving you about 0 hours.
-2014-08-05 11:16:20 JRebel:
-2014-08-05 11:16:20 JRebel:  Over the last 365 days JRebel prevented
-2014-08-05 11:16:20 JRebel:  at least 67 redeploys/restarts saving you about 2.2 hours.
-2014-08-05 11:16:20 JRebel:
-2014-08-05 11:16:20 JRebel:  License acquired through license server
-2014-08-05 11:16:20 JRebel:  at address http://localhost:9000.
-2014-08-05 11:16:20 JRebel:
-2014-08-05 11:16:20 JRebel:  Product licensed to Technology Services Group, Inc..
-```
-
-Additionally, during startup, you should see any configured watch directories written to the console:  For example:
-
-```
-2014-08-05 11:17:41 JRebel: Directory 'C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\1.core\bin' will be monitored for changes.
-2014-08-05 11:17:59 JRebel: Monitoring properties in 'C:\Apache\apache-tomcat-7.0.52\webapps\OpenContent\WEB-INF\classes\override-placeholders.properties'.
-```
-
-
 ## Configuring Eclipse to Debug
 
 1. Open the Debug Configurations dialog
@@ -118,3 +90,32 @@ Once you have the file created, set the output folders you want JRebel to watch.
 
 </application>
 ```
+
+## Verifying JRebel
+After configuring JRebel starting your Tomcat server, you should see the following message indicating JRebel successfully started near the top of the console output:
+
+```
+2014-08-05 11:16:20 JRebel: #############################################################
+2014-08-05 11:16:20 JRebel:
+2014-08-05 11:16:20 JRebel:  JRebel 5.6.1 (201407221437)
+2014-08-05 11:16:20 JRebel:  (c) Copyright ZeroTurnaround OU, Estonia, Tartu.
+2014-08-05 11:16:20 JRebel:
+2014-08-05 11:16:20 JRebel:  Over the last 30 days JRebel prevented
+2014-08-05 11:16:20 JRebel:  at least 0 redeploys/restarts saving you about 0 hours.
+2014-08-05 11:16:20 JRebel:
+2014-08-05 11:16:20 JRebel:  Over the last 365 days JRebel prevented
+2014-08-05 11:16:20 JRebel:  at least 67 redeploys/restarts saving you about 2.2 hours.
+2014-08-05 11:16:20 JRebel:
+2014-08-05 11:16:20 JRebel:  License acquired through license server
+2014-08-05 11:16:20 JRebel:  at address http://localhost:9000.
+2014-08-05 11:16:20 JRebel:
+2014-08-05 11:16:20 JRebel:  Product licensed to Technology Services Group, Inc..
+```
+
+Additionally, during startup, you should see any configured watch directories written to the console:  For example:
+
+```
+2014-08-05 11:17:41 JRebel: Directory 'C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\1.core\bin' will be monitored for changes.
+2014-08-05 11:17:59 JRebel: Monitoring properties in 'C:\Apache\apache-tomcat-7.0.52\webapps\OpenContent\WEB-INF\classes\override-placeholders.properties'.
+```
+
