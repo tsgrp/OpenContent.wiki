@@ -18,7 +18,7 @@ Note (8/2014) - I prefer installing it as a standalone tool - if anyone would li
 TODO
 
 ## Configure Your Server
-See the [[Configuring Debug and JRebel]] page to get started using JRebel!
+See the [[Configuring JRebel for OpenContent]] page to get started using JRebel!
 
 ## Offline Access
 You may have noticed that the JRebel license server is inside the TSG firewall.  If you need to develop outside the office and you'd like to use JRebel, you have two options:
