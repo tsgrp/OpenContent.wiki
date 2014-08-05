@@ -29,12 +29,18 @@ VPN access to the TSG network should be self explanatory.  If you'd like to gene
 
 1. Verify you can access the license server.  You should be able to if you're in the office, or you're VPN'd in.
 1. Generate an offline token by running the following command from the root JRebel install folder:
-  * `java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-offline`
+```
+java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-offline
+```
 
 Note that the default offline period is 24 hours.  If you'd like a token for additional time, you can request up to 15 days by specifying a number 2-15 at the end of the command.  For example:
 
-`java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-offline 7`
+```
+java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-offline 7
+```
 
 Note that using this option will keep one seat occupied on the server for the amount of time you're offline.  If you're back in the office before the time expires, you can release your offline token by executing:
 
-`java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-online`
+```
+java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-online
+```
