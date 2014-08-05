@@ -28,7 +28,7 @@ You may have noticed that the JRebel license server is inside the TSG firewall. 
 VPN access to the TSG network should be self explanatory.  If you'd like to generate an offline access token, follow these steps:
 
 1. Verify you can access the license server.  You should be able to if you're in the office, or you're VPN'd in.
-1. Generate an offline token by running the following command from the root JRebel install folder:
+1. Generate an offline token by running the following command (replacing the license URL with the correct value) from the root JRebel install folder:
 ```
 java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-offline
 ```
