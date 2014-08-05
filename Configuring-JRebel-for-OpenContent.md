@@ -6,7 +6,7 @@
 Since Alfresco's tomcat instance is installed as a service, configuring it for can be difficult.  Follow the steps below to setup Alfresco for JRebel:
 
 ### Launch Tomcat Properties Dialog
-See [this page](https://github.com/tsgrp/OpenContent/wiki/Configuring-Debug-for-OpenContent#launch-tomcat-properties-dialog) to launch the tomcat properties dialog.
+See [this page](https://github.com/tsgrp/OpenContent/wiki/Configuring-Debug-for-OpenContent#launch-tomcat-properties-dialog) for instructions on how to launch the tomcat properties dialog.
 
 ### Configuring JRebel
 If you want to use JRebel on your Alfresco Tomcat, add the following two lines to the bottom of the Java Options textarea:
