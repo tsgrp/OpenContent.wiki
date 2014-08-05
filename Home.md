@@ -11,9 +11,11 @@ Welcome to the OpenContent wiki!
 ## Development Tools
 [[Importing an OC Project to Eclipse]]
 
+[[Configuring Debug for OpenContent]]
+
 [[Installing JRebel for OpenContent]]
 
-[[Configuring Debug and JRebel]]
+[[Configuring JRebel for OpenContent]]
 
 [[FindBugs Installation and Usage Guide]]
 
