@@ -1,1 +1,40 @@
-Instructions here
+[JRebel](http://zeroturnaround.com/software/jrebel/) allows you to save your file in Eclispe/IntelliJ and see changes *right away*.  No more stop server/ build / start server cycle.  This page describes how to get started using JRebel:
+
+## Install JRebel
+There are two options for installing JRebel - you can either install as a plugin to your IDE, or install JRebel as a standalone tool.  
+
+Note (8/2014) - I prefer installing it as a standalone tool - if anyone would like to update this guide for IDE installation, have at it.
+
+### Download and activate the latest JRebel release
+1. Download JRebel from: https://zeroturnaround.com/software/jrebel/download/
+1. Unzip the archive to an empty folder.  For example: `C:\jrebel`
+1. Open a command prompt in the bin folder.  Run the `activate-gui.cmd` or activate-gui.sh` file.
+1. Type of license: License Server URL
+  * Contact the TSG JRebel admin (George as of 8/2014) for the license server URL.
+1. Follow the prompts to activate your license
+
+### IDE Installation
+TODO
+
+## Configure Your Server
+See the [[Configuring Debug and JRebel]] page to get started using JRebel!
+
+## Offline Access
+You may have noticed that the JRebel license server is inside the TSG firewall.  If you need to develop outside the office and you'd like to use JRebel, you have two options:
+
+1. VPN into the TSG network
+1. Generate an offline JRebel license token
+
+VPN access to the TSG network should be self explanatory.  If you'd like to generate an offline access token, follow these steps:
+
+1. Verify you can access the license server.  You should be able to if you're in the office, or you're VPN'd in.
+1. Generate an offline token by running the following command from the root JRebel install folder:
+  * `java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-offline`
+
+Note that the default offline period is 24 hours.  If you'd like a token for additional time, you can request up to 15 days by specifying a number 2-15 at the end of the command.  For example:
+
+`java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-offline 7`
+
+Note that using this option will keep one seat occupied on the server for the amount of time you're offline.  If you're back in the office before the time expires, you can release your offline token by executing:
+
+`java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-online`
