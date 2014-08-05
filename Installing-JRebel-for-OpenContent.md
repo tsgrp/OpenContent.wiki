@@ -39,7 +39,7 @@ Note that the default offline period is 24 hours.  If you'd like a token for add
 java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-offline 7
 ```
 
-Note that using this option will keep one seat occupied on the server for the amount of time you're offline.  If you're back in the office before the time expires, you can release your offline token by executing:
+Generating an offline token will keep one seat occupied on the server for the amount of time you're offline.  If you're back in the office before the time expires, you can release your offline token by executing:
 
 ```
 java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-online
