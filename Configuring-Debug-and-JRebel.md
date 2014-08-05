@@ -2,7 +2,7 @@ Why do either of these things?
 - Debug allows you to step through your code as it's running.  It's immensely helpful.
 - [JRebel](http://zeroturnaround.com/software/jrebel/) allows you to save your file in Eclispe/IntelliJ and see changes *right away*.  No more stop server/ build / start server cycle.
 
-**NOTE** - as of 2014, JRebel is unfortunately no longer offering an OpenSource (OSS) license.  Folks that have OSS licenses from 2013 will be valid for 1 year from the renewal date.  After that, we'll have to figure something out or purchase licenses.
+**NOTE** - You need to activate your JRebel license before configuring JRebel to work with your Tomcat server.  See the [[Installing JRebel for OpenContent]] page for more details.
 
 ## OC for Alfresco on Windows
 Since Alfresco's tomcat instance is installed as a service, configuring it to debug and recognize JRebel can be a pain.  Follow the steps below to setup one or both:
