@@ -77,10 +77,8 @@ After starting your Tomcat server, you should see the following message indicati
 Additionally, during startup, you should see any configured watch directories written to the console:  For example:
 
 ```
-2014-08-05 11:17:41 JRebel: Directory 'C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\1.core\bin' 
-will be monitored for changes.
-2014-08-05 11:17:59 JRebel: Monitoring properties in 
-'C:\Apache\apache-tomcat-7.0.52\webapps\OpenContent\WEB-INF\classes\override-placeholders.properties'.
+2014-08-05 11:17:41 JRebel: Directory 'C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\1.core\bin' will be monitored for changes.
+2014-08-05 11:17:59 JRebel: Monitoring properties in 'C:\Apache\apache-tomcat-7.0.52\webapps\OpenContent\WEB-INF\classes\override-placeholders.properties'.
 ```
 
 
