@@ -8,6 +8,7 @@ Note (8/2014) - I prefer installing it as a standalone tool - if anyone would li
 ### Download and activate the latest JRebel release
 1. Download JRebel from: https://zeroturnaround.com/software/jrebel/download/
 1. Unzip the archive to an empty folder.  For example: `C:\jrebel`
+1. Optionally, create a `REBEL_HOME` environment variable, pointing to the root JRebel install folder.
 1. Open a command prompt in the bin folder.  Run the `activate-gui.cmd` or `activate-gui.sh` file.
 1. Type of license: License Server URL
   * Contact the TSG JRebel admin (George as of 8/2014) for the license server URL.
