@@ -2,10 +2,10 @@ Why do either of these things?
 - Debug allows you to step through your code as it's running.  It's immensely helpful.
 - [JRebel](http://zeroturnaround.com/software/jrebel/) allows you to save your file in Eclispe/IntelliJ and see changes *right away*.  No more stop server/ build / start server cycle.
 
-**NOTE** - You need to activate your JRebel license before configuring JRebel to work with your Tomcat server.  See the [[Installing JRebel for OpenContent]] page for more details.
+**NOTE** - You need to activate your JRebel license before configuring JRebel to work with your environment.  See the [[Installing JRebel for OpenContent]] page for more details.
 
 ## OC for Alfresco on Windows
-Since Alfresco's tomcat instance is installed as a service, configuring it to debug and recognize JRebel can be a pain.  Follow the steps below to setup one or both:
+Since Alfresco's tomcat instance is installed as a service, configuring it to debug and recognize JRebel can be difficult.  Follow the steps below to setup debug and/or JRebel:
 
 ### Launch Tomcat Properties Dialog
 1. Make sure your Alfresco server is down.
@@ -90,3 +90,31 @@ Additionally, during startup, you should see any configured watch directories wr
 1. Set the port to your JPDA_ADDRESS port, typically either 8000 or 9999
 1. In the source tab, add anything running on the target tomcat that you'd like to debug.  Typically, this is all of the OC projects along with everything else you need.
 1. Save and debug!
+
+## Example rebel.xml for OpenContent
+JRebel works by recognizing a `rebel.xml` file on the classpath that points to where classes should be loaded from.  In general, this will be the default output folder for any project in Eclipse or IntelliJ.  
+
+First, create a new rebel.xml in your overlay's classes folder (non-Alfresco projects) or config folder (Alfresco projects).  For example, you can see an examples at: `projects/tsg/wizardDctm/overlay/callisto/classes` and `projects/tsg/wizardAlfresco/overlay/callisto/config`.
+
+Once you have the file created, set the output folders you want JRebel to watch.  In order for JRebel to work effectively, your IDE should be setup to update .class files whenever you make an update and save.   Here's an example using Eclipse output folders:
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+             xmlns="http://www.zeroturnaround.com" 
+             xsi:schemaLocation="http://www.zeroturnaround.com http://www.zeroturnaround.com/alderaan/rebel-2_0.xsd">
+
+	<classpath>
+		<dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\1.core\bin"></dir>
+		<dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\1.core-client\bin"></dir>
+		<dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\2.activiti\bin"></dir>
+		<dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\2.dctm\bin"></dir>
+		<dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\3.activitiDctm\bin"></dir>
+		<dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\3.universal\bin"></dir>
+		<dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\3.wizard\bin"></dir>
+		<dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\3.wizard-client\bin"></dir>
+		<dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\4.wizardDctm\bin"></dir>
+	</classpath>
+
+</application>
+```
