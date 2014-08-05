@@ -13,7 +13,7 @@ If you want to use JRebel on your Alfresco Tomcat, add the following two lines t
 
 ```
 -Xverify:none
--javaagent:<path-to-your-jrebel.jar>
+-javaagent:C:/jrebel/jrebel.jar
 ```
 
 Replace the path to your jrebel.jar with the actual path. Note that unlike a normal catalina.bat file, you cannot use your %REBEL_HOME% environment variable. You must include the entire path to your jrebel.jar
