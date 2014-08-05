@@ -60,7 +60,9 @@ Once you have the file created, set the output folders you want JRebel to watch.
 Choose the output folders you'd like JRebel to monitor using a ```<dir>``` element for each folder.
 
 ## Verify that JRebel is Starting Properly
-After configuring JRebel starting your Tomcat server, you should see the following message indicating JRebel successfully started near the top of the console output:
+After configuring JRebel starting your Tomcat server, you should see the message below indicating JRebel successfully started near the top of the console output.
+
+Note that for Alfresco, this output is written to the `tomcat/logs/<service-name>-stdout.<date>.log` file.
 
 ```
 2014-08-05 11:16:20 JRebel: #############################################################
