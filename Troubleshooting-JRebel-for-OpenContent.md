@@ -1,7 +1,7 @@
 Use this page to troubleshoot JRebel issues as it relates to OpenContent.  If you come across a scenario not referenced on this page, please add the solution!
 
 ## JRebel is not printing any output to the console log
-If you don't see the JRebel output at all in the log files (see below) then ensure that your JAVA_OPTS variable is properly configured and pointing to a valid `jrebel.jar` file.  See the [[Configuring JRebel for OpenContent] page for more details.
+If you don't see the JRebel output at all in the log files (see below) then ensure that your JAVA_OPTS variable is properly configured and pointing to a valid `jrebel.jar` file.  See the [[Configuring JRebel for OpenContent]] page for more details.
 
 If your `JAVA_OPTS` are correct, you can generate a jrebel.log file by adding the 
 
