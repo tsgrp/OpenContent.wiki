@@ -50,7 +50,7 @@ If you see a message in the JRebel startup that looks like this:
 2014-08-06 08:41:08 JRebel:  evaluation license.    
 ```
 
-The problem is most likely that for some reason JRebel isn't picking up your `rebel.properties` file.  To fix the issue add the rebel.properties JVM property upon startup.  For example:
+First, ensure that you ran the licensing tool as described on the [[Installing JRebel for OpenContent]] page.  If your license has been validated, then the problem is most likely that for some reason JRebel isn't picking up your `rebel.properties` file.  To fix the issue add the `rebel.properties` JVM property upon startup.  For example:
 
 ***Alfresco Windows JVM Args***
 ```
