@@ -63,8 +63,38 @@ For more information about the rebel.xml file, [see the JRebel documentation her
 
 ## Troubleshooting
 
-### Issue - JRebel doesn't seem to be doing anything
-First, verify that JRebel is starting up properly.
+### JRebel not printing any output to console log
+If you do no see the JRebel output at all in the log files [as described here](https://github.com/tsgrp/OpenContent/wiki/Configuring-JRebel-for-OpenContent#verify-that-jrebel-is-starting-properly), then ensure that your JAVA_OPTS variable is properly configured and pointing to a valid `jrebel.jar` file.
+
+### JRebel is loading, but says my license is invalid
+If you see a message in the JRebel startup that looks like this:
+
+```
+2014-08-06 08:41:08 JRebel:  UNABLE TO INITIALIZE LICENSING - NO LICENSE FOUND
+2014-08-06 08:41:08 JRebel:                                                           
+2014-08-06 08:41:08 JRebel:  Please run JRebel Configuration Wizard to apply for      
+2014-08-06 08:41:08 JRebel:  evaluation license.    
+```
+
+The problem is most likely that for some reason JRebel isn't picking up your `rebel.properties` file.  To fix the issue add the rebel.properties JVM property upon startup.  For example:
+
+***Alfresco Windows JVM Args***
+```
+-Xverify:none
+-javaagent:C:\jrebel\jrebel.jar
+-Drebel.properties=C:\Users\gsteimer\.jrebel\jrebel.properties
+```
+
+***JVM Args for Anything Else***
+```
+set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar -Drebel.properties=C:\Users\gsteimer\.jrebel\jrebel.properties %JAVA_OPTS%
+```
+### OpenContent stopped working all the sudden - what's going on?
+When developing with JRebel it's important to remember that the OC classes are always loaded from where your IDE is placing them.  Because of this, ***it doesn't matter what's in the oc-*.jar files*** in `WEB-INF/classes`.  If OC stops working all of the sudden, try these common fixes:
+
+1. Clean and refresh your Eclipse or IntelliJ workspace.  Ensure that eclipse has the latest build.  If you come in to the office, pull the latest from SVN, build OC and start Tomcat with JRebel, odd things can happen.  Remember to refresh your IDE workspace after every svn:update.
+1. Check your deployed `rebel.xml` file.  Does it match where your IDE is building .class files?  It's common for this to get out of synch after a branch merge.  For example, you may have been developing on a branch with jrebel looking at a client workspace.  After merging your branch to trunk, if you accidentally merge in your rebel.xml, but forget to change it to point to your trunk workspace, you may/will see issues
+1. If you still can't figure out what's going on, take JRebel out of the equation.  Simply comment out or remove the `-javaagent:%REBEL_HOME%\jrebel.jar` from your `JAVA_OPTS`.  Restart your server - do you still see issues?  If not, then likely JRebel is loading .class files from somewhere you're not expecting.
 
 ## Verify that JRebel is Starting Properly
 After configuring JRebel starting your Tomcat server, you should see the message below indicating JRebel successfully started near the top of the console output.
