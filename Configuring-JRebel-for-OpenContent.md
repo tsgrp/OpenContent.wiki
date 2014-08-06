@@ -1,10 +1,10 @@
 [JRebel](http://zeroturnaround.com/software/jrebel/) allows you to save your file in Eclispe/IntelliJ and see changes *right away*.  No more stop server/ build / start server cycle.
 
-**NOTE** - You need to activate your JRebel license before configuring JRebel to work with your environment.  See the [[Installing JRebel for OpenContent]] page for more details.
-
-If you're having issues with JRebel, see the [[Troubleshooting JRebel for OpenContent]] page.
+You need to activate your JRebel license before configuring JRebel to work with your environment.  See the [[Installing JRebel for OpenContent]] page for more details.
 
 Note that TSG has a limited number of floating JRebel licenses. Each java process (ex: Tomcat) that you start with JRebel active takes up a license.  For this reason, please only start up a Tomcat with JRebel if you're going to be actively developing.  Also, remember that if you have Alfresco Tomcat up with JRebel, but you have another Tomcat running OpenAnnotate, if both are configured to startup with JRebel, you're taking up two licenses on the server.
+
+If you're having issues with JRebel, see the [[Troubleshooting JRebel for OpenContent]] page.
 
 ## OC for Alfresco on Windows
 Since Alfresco's Windows tomcat instance is installed as a service, configuring it for can be difficult.  Follow the steps below to setup Alfresco for JRebel on Windows:
