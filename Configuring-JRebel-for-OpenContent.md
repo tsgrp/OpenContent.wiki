@@ -4,6 +4,8 @@
 
 If you're having issues with JRebel, see the [[Troubleshooting JRebel for OpenContent]] page.
 
+Note that TSG has a limited number of floating JRebel licenses. Each java process (ex: Tomcat) that you start with JRebel active takes up a license.  For this reason, please only start up a Tomcat with JRebel if you're going to be actively developing.  Also, remember that if you have Alfresco Tomcat up with JRebel, but you have another Tomcat running OpenAnnotate, if both are configured to startup with JRebel, you're taking up two licenses on the server.
+
 ## OC for Alfresco on Windows
 Since Alfresco's Windows tomcat instance is installed as a service, configuring it for can be difficult.  Follow the steps below to setup Alfresco for JRebel on Windows:
 
