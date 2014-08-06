@@ -2,6 +2,8 @@
 
 **NOTE** - You need to activate your JRebel license before configuring JRebel to work with your environment.  See the [[Installing JRebel for OpenContent]] page for more details.
 
+If you're having issues with JRebel, see the [[Troubleshooting JRebel for OpenContent]] page.
+
 ## OC for Alfresco on Windows
 Since Alfresco's Windows tomcat instance is installed as a service, configuring it for can be difficult.  Follow the steps below to setup Alfresco for JRebel on Windows:
 
