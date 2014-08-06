@@ -17,6 +17,8 @@ Welcome to the OpenContent wiki!
 
 [[Configuring JRebel for OpenContent]]
 
+[[Troubleshooting JRebel for OpenContent]]
+
 [[FindBugs Installation and Usage Guide]]
 
 ## Basics
