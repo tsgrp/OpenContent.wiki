@@ -63,8 +63,8 @@ For more information about the rebel.xml file, [see the JRebel documentation her
 
 ## Troubleshooting
 
-### JRebel not printing any output to console log
-If you do no see the JRebel output at all in the log files [as described here](https://github.com/tsgrp/OpenContent/wiki/Configuring-JRebel-for-OpenContent#verify-that-jrebel-is-starting-properly), then ensure that your JAVA_OPTS variable is properly configured and pointing to a valid `jrebel.jar` file.
+### JRebel is not printing any output to the console log
+If you don't see the JRebel output at all in the log files [as described here](https://github.com/tsgrp/OpenContent/wiki/Configuring-JRebel-for-OpenContent#verify-that-jrebel-is-starting-properly), then ensure that your JAVA_OPTS variable is properly configured and pointing to a valid `jrebel.jar` file.
 
 If that is correct, you can generate a rebel.log file by adding the `-Drebel.log=true` JVM property.  This will generate a log file in the JRebel home directory that should give you a better idea of what's going on.  Side note, if you contact JRebel support (talk to the OC PM about referencing the TSG order number), they're probably going to want this log file.
 
