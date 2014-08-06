@@ -3,7 +3,7 @@
 **NOTE** - You need to activate your JRebel license before configuring JRebel to work with your environment.  See the [[Installing JRebel for OpenContent]] page for more details.
 
 ## OC for Alfresco on Windows
-Since Alfresco's tomcat instance is installed as a service, configuring it for can be difficult.  Follow the steps below to setup Alfresco for JRebel:
+Since Alfresco's Windows tomcat instance is installed as a service, configuring it for can be difficult.  Follow the steps below to setup Alfresco for JRebel on Windows:
 
 ### Launch Tomcat Properties Dialog
 See [this page](https://github.com/tsgrp/OpenContent/wiki/Configuring-Debug-for-OpenContent#launch-tomcat-properties-dialog) for instructions on how to launch the tomcat properties dialog.
@@ -58,6 +58,13 @@ Once you have the file created, set the output folders you want JRebel to watch.
 </application>
 ```
 Choose the output folders you'd like JRebel to monitor using a ```<dir>``` element for each folder.
+
+For more information about the rebel.xml file, [see the JRebel documentation here](http://manuals.zeroturnaround.com/jrebel/standalone/config.html).
+
+## Troubleshooting
+
+### Issue - JRebel doesn't seem to be doing anything
+First, verify that JRebel is starting up properly.
 
 ## Verify that JRebel is Starting Properly
 After configuring JRebel starting your Tomcat server, you should see the message below indicating JRebel successfully started near the top of the console output.
