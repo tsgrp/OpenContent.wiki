@@ -1,4 +1,8 @@
-[JRebel](http://zeroturnaround.com/software/jrebel/) allows you to save your file in Eclispe/IntelliJ and see changes *right away*.  No more stop server/ build / start server cycle.  This page describes how to get started using JRebel:
+[JRebel](http://zeroturnaround.com/software/jrebel/) allows you to save your file in Eclispe/IntelliJ and see changes *right away*.  No more stop server/ build / start server cycle.  
+
+Check out the [presentations here](http://zeroturnaround.com/software/jrebel/learn/presentations/) for more information on what JRebel does and how it works.  You can also [watch this 3 minute video](http://player.vimeo.com/video/100123485).
+
+Here's how to install JRebel for use with OpenContent:
 
 ## Install JRebel
 There are two options for installing JRebel - you can either install as a plugin to your IDE, or install JRebel as a standalone tool.  
