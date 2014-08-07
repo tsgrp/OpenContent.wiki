@@ -3,8 +3,6 @@
 ## Install JRebel
 There are two options for installing JRebel - you can either install as a plugin to your IDE, or install JRebel as a standalone tool.  
 
-Note (8/2014) - I prefer installing it as a standalone tool - if anyone would like to update this guide for IDE installation, have at it.
-
 ### Download and activate the latest JRebel release
 1. Download JRebel from: https://zeroturnaround.com/software/jrebel/download/
 1. Unzip the archive to an empty folder.  For example: `C:\jrebel`
@@ -20,6 +18,8 @@ Note (8/2014) - I prefer installing it as a standalone tool - if anyone would li
 
 ### IDE Installation
 TODO
+
+Note (8/2014) - I prefer installing it as a standalone tool - if anyone would like to update this guide for IDE installation, have at it.  Just make sure one of the steps is to set the rebel.user.
 
 ## Configure Your Server
 See the [[Configuring JRebel for OpenContent]] page to get started using JRebel!
