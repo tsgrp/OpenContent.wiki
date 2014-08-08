@@ -53,3 +53,6 @@ Generating an offline token will keep one seat occupied on the server for the am
 ```
 java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-online
 ```
+
+## License Analytics
+If you're interested in how many licenses are in use and by who, you can log into the JRebel License Server as the read-only user `tsguser@tsgrp.com`.  Talk to the OC PM to get the password.
