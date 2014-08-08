@@ -55,4 +55,4 @@ java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.
 ```
 
 ## License Analytics
-If you're interested in how many licenses are in use and by who, you can log into the JRebel License Server as the read-only user `tsguser@tsgrp.com`.  Talk to the OC PM to get the password.
+If you're interested in how many licenses are in use or how much time we're saving, you can log into the JRebel License Server as the read-only user `tsguser@tsgrp.com`.  Talk to the OC PM to get the password.
