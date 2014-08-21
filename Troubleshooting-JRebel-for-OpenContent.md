@@ -73,7 +73,11 @@ When developing with JRebel it's important to remember that the OC projects in y
 Clean and refresh your Eclipse or IntelliJ workspace.  Ensure that eclipse has the latest build.  If you come in to the office, pull the latest from SVN, build OC and start Tomcat with JRebel, odd things can happen.  Remember to refresh your IDE workspace after every svn:update.
 
 ### Rebel.xml pointing to the expected location?
-Check your deployed `rebel.xml` file.  Does it match where your IDE is building .class files?  It's common for this to get out of synch after creating or merging a branch.  For example, you may have been developing on trunk with jrebel looking at your trunk workspace.  After creating a feature branch in a separate workspace, you don't see any of your feature branch OC updates executing at all.  This is because after you branched, your rebel.xml is still looking at your trunk workspace.  To fix, update your rebel.xml in your branch to point to your branch workspace.  When merging back, ideally, don't merge any rebel.xml files.  If you do, you'll have to remember to change them back to your trunk workspace.
+Check your deployed `rebel.xml` file.  
+
+Does it **include the expected OpenContent modules**?  For example, you may have copied an old rebel.xml file that tells JRebel to look at `2.dctm/bin` but you really want it to look at `2.alfrescoEmb/bin`.
+
+Does it match **where your IDE is building .class files**?  It's common for this to get out of synch after creating or merging a branch.  For example, you may have been developing on trunk with jrebel looking at your trunk workspace.  After creating a feature branch in a separate workspace, you don't see any of your feature branch OC updates executing at all.  This is because after you branched, your rebel.xml is still looking at your trunk workspace.  To fix, update your rebel.xml in your branch to point to your branch workspace.  When merging back, ideally, don't merge any rebel.xml files.  If you do, you'll have to remember to change them back to your trunk workspace.
 
 ### Code working without JRebel?
 If you still can't figure out what's going on, take JRebel out of the equation.  Stop your server and comment out or remove the `-javaagent:%REBEL_HOME%\jrebel.jar` from your `JAVA_OPTS`.  Rebuild OC and restart your server - do you still see issues?  If not, then likely JRebel was loading .class files from somewhere you're not expecting.  If you still see issues, then hey - don't shoot the messenger... It's your code.
