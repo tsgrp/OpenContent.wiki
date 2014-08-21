@@ -37,7 +37,9 @@ set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar %JAVA_OPTS%
 ## Example rebel.xml for OpenContent
 JRebel works by recognizing a `rebel.xml` file on the classpath that points to where classes should be loaded from.  In general, this will be the default output folder for any project in Eclipse or IntelliJ.  
 
-First, create a new rebel.xml in your overlay's classes folder (non-Alfresco projects) or config folder (Alfresco projects).  For example: `projects/tsg/wizardDctm/overlay/callisto/classes` and `projects/tsg/wizardAlfresco/overlay/callisto/config`.
+First, create a new rebel.xml in your overlay's classes folder (non-Alfresco projects) or config folder (Alfresco projects).  **Do NOT commit a rebel.xml to a non-development overlay folder**.
+
+For example, you should create: `projects/tsg/wizardDctm/overlay/callisto/classes` and `projects/tsg/wizardAlfresco/overlay/callisto/config`.
 
 Once you have the file created, set the output folders you want JRebel to watch.  In order for JRebel to work effectively, your IDE should be setup to update .class files whenever you make an update and save.  In Eclipse, the project should be configured to "Build Automatically".  Here's an example rebel.xml using Eclipse output folders:
 
