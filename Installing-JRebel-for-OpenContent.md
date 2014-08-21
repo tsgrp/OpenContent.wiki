@@ -56,3 +56,23 @@ java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.
 
 ## License Analytics
 If you're interested in how many licenses are in use or how much time we're saving, you can log into the JRebel License Server as the read-only user `tsguser@tsgrp.com`.  Talk to the OC PM to get the password.
+
+### What to do if no licenses are available
+Hopefully we don't run into this issue, but if we're out of licenses you have a couple options:
+
+#### Ask someone to stop using JRebel
+Look at the list of people using JRebel at TSG.  Perhaps there's someone with a Tomcat up, but they're not actively developing.  That person should remove JRebel from their `JAVA_OPTS` and restart their Tomcat, freeing a license up for you.
+
+If that doesn't work, we can us the following priority order for dibs on the licenses:
+
+1. Anyone working on OC / Alfresco
+  - Restart time ~ 5-10 minutes
+1. Anyone working with client development environments that take a long time to restart
+  - Restart time (ex from one client) ~ 7-15 minutes
+1. Anyone working with OC / Documentum
+  - Restart time ~ 3 minutes
+1. Anyone else
+  - Restart time ~ ???
+
+#### Request a trial license
+If all else fails, you can always request to receive [a trial license](https://zeroturnaround.com/software/jrebel/trial/us/) from ZeroTurnaround
