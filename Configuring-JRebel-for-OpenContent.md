@@ -12,6 +12,8 @@ Since Alfresco's Windows tomcat instance is installed as a service, configuring 
 ### Launch Tomcat Properties Dialog
 See [this page](https://github.com/tsgrp/OpenContent/wiki/Configuring-Debug-for-OpenContent#launch-tomcat-properties-dialog) for instructions on how to launch the tomcat properties dialog.
 
+Or open regedit, find your service name, and edit the Java Options.
+
 ### Configuring JRebel
 If you want to use JRebel on your Alfresco Tomcat, add the following two lines to the bottom of the Java Options textarea:
 
