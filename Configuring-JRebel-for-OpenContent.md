@@ -41,7 +41,7 @@ JRebel works by recognizing a `rebel.xml` file on the classpath that points to w
 
 First, create a new rebel.xml in your overlay's classes folder (non-Alfresco projects) or config folder (Alfresco projects).  **Do NOT commit a rebel.xml to a non-development overlay folder**.
 
-For example, you would create: `projects/tsg/wizardDctm/overlay/callisto/classes` and/or `projects/tsg/wizardAlfresco/overlay/callisto/config`.
+For example, you would create a rebel.xml in: `projects/tsg/wizardDctm/overlay/callisto/classes` and/or `projects/tsg/wizardAlfresco/overlay/callisto/config`.
 
 Once you have the file created, set the output folders you want JRebel to watch.  In order for JRebel to work effectively, your IDE should be setup to update .class files whenever you make an update and save.  In Eclipse, the project should be configured to "Build Automatically".  Here's an example rebel.xml using Eclipse output folders:
 
