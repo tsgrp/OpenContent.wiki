@@ -75,6 +75,8 @@ application/json | application/json | Some earlier version of Documentum do not 
 msg | application/vnd.ms-outlook | This format should exist, but we have seen instances where a mime type is not set
 ?? | ?? | Inspect the file formats in the `WEB-INF/classes/oc-config-dctm.xml` file.  Ensure that any formats your users will work with are present and match values in your repository's `dm_format` table.
 
+To manage formats in the repository, login to DA as a repository administrator (typically dmadmin). Navigate to Administration / Formats.  Search for the desired format, right click it and choose 'Properties' to manage the format's values.
+
 ## Alfresco Install
 1. Copy tsgrp-opencontent.amp from the Open Source download to ${alfresco.home}/amps folder.
 1. Shutdown Alfresco server.
