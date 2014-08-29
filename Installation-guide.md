@@ -66,6 +66,15 @@ To install OpenContent for Documentum, simply deploy the OpenContent.war file to
 1. Place the OpenContent.war file in the ${tomcat.home}/webapps folder
 1. Start Tomcat
 
+### Documentum Formats
+OpenContent relies on mime types rather than content types to ensure HPI and other application can work with file formats in a cross-repository manner.  Therefore, you must ensure that the `dm_format` objects are setup properly.  See the table below:
+
+Format Name | Mime Type | Notes
+--- | --- | ---
+application/json | application/json | Some earlier version of Documentum do not contain this format.  Ensure it exists in your repository.
+msg | application/vnd.ms-outlook | This format should exist, but we have seen instances where a mime type is not set
+?? | ?? | Inspect the file formats in the `WEB-INF/classes/oc-config-dctm.xml` file.  Ensure that any formats your users will work with are present and match values in your repository's `dm_format` table.
+
 ## Alfresco Install
 1. Copy tsgrp-opencontent.amp from the Open Source download to ${alfresco.home}/amps folder.
 1. Shutdown Alfresco server.
