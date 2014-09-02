@@ -13,6 +13,7 @@ OpenContent is deployed as an Alfresco Subsystem, so building it is different th
 1. Navigate to the project directory you want to install: e.g. OC/projects/clients/cmhr or OC/projects/tsg/hpiAlfresco
 1.Create a build-{YOURCOMPUTERNAME}.properties file and create the alfrescoHome property:
   * `alfrescoHome`: points to the root alfresco directory (where tomcat and alf_data are contained, e.g. C:/Alfresco/alfresco-enterprise-4.2.1) 
+1. Ensure that the project you are building contains a module-context.xml file for the alfresco subsystem to load. A sample can be found in 2.alfrescoEmb named module.context.xml.sample that you can use.
 1. Run any of the following gradle tasks from cmd line while inside your project directory:
   * `gradle installAmp` - Builds the Alfresco amp and installs it into alfresco.war, creating a backup of the old war. Deletes your ALFRESCO_HOME/webapps/alfresco directory. Gradle does not delete quickly, so feel free to delete alfresco directory yourself to save build time.
   * `gradle installDevelopmentAmp` - Deploys files directly into your exploded webapp. Does **not** backup the old webapp or war. Use only for development.
