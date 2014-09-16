@@ -1,13 +1,13 @@
 ## Supported Versions
 ### Document Repository
-The open source download of OpenContent is supported on the following ECM platforms:
+The open source download of OpenContent (v2.1) is supported on the following ECM platforms:
 
 ECM Platform | Minimum Version
 --- | ---
 EMC Documentum | 6.5 and above
-Alfresco | 4.2 and above
+Alfresco | 4.2.x
 
-If you need to support older versions of the repositories above or other repositories, TSG can build OpenContent for our clients running:
+However, TSG can build OpenContent for our clients running:
 
 Platform | Minimum Version
 --- | ---
