@@ -5,7 +5,7 @@ The open source download of OpenContent (v2.1) is supported on the following ECM
 ECM Platform | Minimum Version
 --- | ---
 EMC Documentum | 6.5 and above
-Alfresco | 4.2.x
+Alfresco | 4.2.0
 
 However, TSG can build OpenContent for our clients running:
 
