@@ -5,6 +5,12 @@ Some TSG configurations require a password encrypted with the TsgEncrypter.  Fol
 1. Open a command prompt and ensure that the tsgrp.jar is on your classpath: ``set CLASSPATH=./tsgrp.jar``
 1. Execute the following command, replacing 'myPassword' with the password value: ``java com.tsgrp.util.TsgEncrypter myPassword``
 
+Note: if you are having issues with using the "CLASSPATH" variable (Linux has some issues with this), you can also use the following command:
+
+```Batchfile
+java -classpath ./tsgrp-1.5.2.jar com.tsgrp.util.TsgEncrypter myPassword
+```
+
 ## Obtaining a Documentum Encrypted Password
 Some Documentum configurations (ex: dfc.properties) require a password encrypted with the DFC.  Follow these steps to obtain an encrypted password:
 
