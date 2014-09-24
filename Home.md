@@ -21,6 +21,9 @@ Welcome to the OpenContent wiki!
 
 [[FindBugs Installation and Usage Guide]]
 
+## Alfresco
+[[js-console]]
+
 ## Basics
 [[OpenContent Source Folder Structure]]
 
