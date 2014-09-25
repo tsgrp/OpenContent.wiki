@@ -78,6 +78,7 @@ msg | application/vnd.ms-outlook | This format should exist, but we have seen in
 To manage formats in the repository, login to DA as a repository administrator (typically dmadmin). Navigate to Administration / Formats.  Search for the desired format, right click it and choose 'Properties' to manage the format's values.
 
 ## Alfresco Install
+OpenContent is installed into Alfresco as an embedded sub-system:
 1. Copy tsgrp-opencontent.amp from the Open Source download to ${alfresco.home}/amps folder.
 1. Shutdown Alfresco server.
 1. Delete the ${alfresco.home}/tomcat/webapps/alfresco directory, or archive it to another location outside the webapps folder.
