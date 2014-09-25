@@ -79,6 +79,7 @@ To manage formats in the repository, login to DA as a repository administrator (
 
 ## Alfresco Install
 OpenContent is installed into Alfresco as an embedded sub-system:
+
 1. Copy tsgrp-opencontent.amp from the Open Source download to ${alfresco.home}/amps folder.
 1. Shutdown Alfresco server.
 1. Delete the ${alfresco.home}/tomcat/webapps/alfresco directory, or archive it to another location outside the webapps folder.
