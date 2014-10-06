@@ -5,6 +5,10 @@ OpenContent is deployed as an Alfresco Subsystem, so building it is different th
 * Once Alfresco is installed, pull down OpenContent:     
     * Repo: http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode/OpenContent
 
+## Note on Alfresco Version Overlays
+* In order to support version specific OC code changes to configuration or java source code (needed for facets, for example) we have implemented an overlay system for the 2.alfrescoEmb module.  By specifying the target Alfresco version you are installing OC into in your project build.gradle the build will pick up any files specified in the **matching version directory** in 2.alfrescoEmb/alfresco-overlays.  For example, if I set my version to 4.2.3 it will look for an alfresco-overlays/4.2.3 folder and extract any included configs or java sources before compilation / AMP creation.
+* Also note that web.xml deployment will automatically happen if the flag is set in your project's build.gradle and you have a web.xml included in the root of the matching alfresco-overlays folder and deploy it to the WEB-INF folder upon AMP installation.
+
 ## Installing OC as a Subsystem of Alfresco
 **IMPORTANT: You must build with at least Java 7 for Alfresco 4.2+ or the build will fail. If you are building with Alfresco 4.0.x or 4.1.x, you must use Java 6.**
 
