@@ -66,6 +66,22 @@ set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar -Drebel.properties=C:\Users\gst
 
 If this doesn't fix your problem, generate the `jrebel.log` file as described above to get more information.
 
+## JRebel is wiring up my Alfresco Behaviors multiple times
+If you're using JRebel with Alfresco behavior classes, the behaviors will get re-initialized each time JRebel reloads the jar file.  This causes behaviors to run multiple times - 1 + the number of times JRebel has reloaded the jar.  For some behavior classes, this is ok.  For others, like `TSGControlledDocBehaviors` it can cause security `Access Denied` errors.
+
+Long term, it would be good for us to either:
+
+1. Write code that will not run the init() method if the Behavior is already initialized
+1. Write some sort of "teardown" method that unregisters the behavior when the class is unloaded (not sure if this is possible)
+
+In the short term, you can either deal with the behavior running multiple times or exclude behaviors from JRebel:
+
+```xml
+<dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\2.alfrescoEmb\bin">
+	<exclude name="com/tsgrp/alfresco/behaviour/**" />
+</dir>
+```
+
 ## OpenContent is failing all the sudden - what's going on?
 When developing with JRebel it's important to remember that the OC projects in your `rebel.xml` are always loaded from where your IDE is placing them.  Because of this, **it doesn't matter what's in the oc-\*.jar file** in `WEB-INF/classes`.  If OC stops working all of the sudden, try these common fixes:
 
