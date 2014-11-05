@@ -69,10 +69,7 @@ If this doesn't fix your problem, generate the `jrebel.log` file as described ab
 ## JRebel is wiring up my Alfresco Behaviors multiple times
 If you're using JRebel with Alfresco behavior classes, the behaviors will get re-initialized each time JRebel reloads the jar file.  This causes behaviors to run multiple times - 1 + the number of times JRebel has reloaded the jar.  For some behavior classes, this is ok.  For others, like `TSGControlledDocBehaviors` it can cause security `Access Denied` errors.
 
-Long term, it would be good for us to either:
-
-1. Write code that will not run the init() method if the Behavior is already initialized
-1. Write some sort of "teardown" method that unregisters the behavior when the class is unloaded (not sure if this is possible)
+Long term, it would be good for us to handle this in the code somehow.  For example - Write some sort of "teardown" method that unregisters the behavior when the class is unloaded.
 
 In the short term, you can either deal with the behavior running multiple times or exclude behaviors from JRebel:
 
