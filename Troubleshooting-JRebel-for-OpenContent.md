@@ -71,11 +71,12 @@ If you're using JRebel with Alfresco behavior classes, the behaviors will get re
 
 Long term, it would be good for us to handle this in the code somehow.  For example - Write some sort of "teardown" method that unregisters the behavior when the class is unloaded.
 
-In the short term, you can either deal with the behavior running multiple times or exclude behaviors from JRebel:
+In the short term, you can either deal with the behavior running multiple times or exclude behaviors from JRebel.  For example:
 
 ```xml
 <dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\2.alfrescoEmb\bin">
 	<exclude name="com/tsgrp/alfresco/behaviour/**" />
+	<exclude name="com/tsgrp/alfresco/wizard/behaviour/**" />
 </dir>
 ```
 
