@@ -5,6 +5,8 @@ Welcome to the OpenContent wiki!
 
 [[Encrypting a Password]]
 
+[[OpenContent Issue and Enhancement Management]]
+
 ## TSG Development Practices
 [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
 
