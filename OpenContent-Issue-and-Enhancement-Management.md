@@ -1,4 +1,4 @@
 In general, we manage OpenContent issues in the same manner as HPI.  See the [HPI Issue and Enhancement Management](https://github.com/tsgrp/hpi/wiki/HPI-Issue-and-Enhancement-Management) page for more information on how issues are categorized and prioritized.
 
 ## OpenContent issues
-Items should be logged to the OpenContent issue tracker if the item is truely an OC issue.  In other words, the issue would affect any OC client, not just HPI, OpenAnnotate, or Active Wizard.  If the issue is specific to one of these solutions, their respective issue tracker should be used instead (even if the code that is failing is OpenContent code).
+Items should be logged to the OpenContent issue tracker if the item is truely an OC issue.  In other words, the issue affects any OC client application, not just HPI, OpenAnnotate, or Active Wizard.  If the issue is specific to one of these solutions, their respective issue tracker should be used instead (even if the code that is failing is OpenContent code).
