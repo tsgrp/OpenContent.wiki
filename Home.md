@@ -3,6 +3,8 @@ Welcome to the OpenContent wiki!
 ## Official Documentation
 [[Installation Guide]]
 
+[[OC Configuration Files]]
+
 [[Encrypting a Password]]
 
 [[OpenContent Issue and Enhancement Management]]
@@ -28,8 +30,6 @@ Welcome to the OpenContent wiki!
 
 ## Basics
 [[OpenContent Source Folder Structure]]
-
-[[OC Configuration Files]]
 
 [[Building OpenContent]]
 
