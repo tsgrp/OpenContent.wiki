@@ -7,7 +7,7 @@ Here's how to install JRebel for use with OpenContent:
 ## Install JRebel
 There are two options for installing JRebel - you can either install as a plugin to your IDE, or install JRebel as a standalone tool.  
 
-### Download and activate the latest JRebel release
+### Install JRebel Standalone
 1. Download JRebel from: https://zeroturnaround.com/software/jrebel/download/
 1. Unzip the archive to an empty folder.  For example: `C:\jrebel`
 1. Optionally, create a `REBEL_HOME` environment variable, pointing to the root JRebel install folder.
