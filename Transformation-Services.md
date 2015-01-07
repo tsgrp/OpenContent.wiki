@@ -12,9 +12,16 @@ Modify your `project-bean-config.xml` file to include one of the following impor
 Update your project's `build.gradle` file to include the appropriate module. It should look something like one of the following two options:
 
     <!-- (ImageMagick) -->
-    project.ext.childProjectsToIncludeWar = [/* other modules... */, "4.transformimagemagick"]
+    project.ext.childProjectsToIncludeWar = [
+        /* other modules... */,
+        "4.transformimagemagick"
+    ]
+
     <!-- (IcePDF) -->
-    project.ext.childProjectsToIncludeWar = [/* other modules... */, "4.transformicepdf"]
+    project.ext.childProjectsToIncludeWar = [
+        /* other modules... */, 
+        "4.transformicepdf"
+    ]
 
 ### ImageMagick Additional Installation
 
@@ -41,3 +48,9 @@ A second configuration option forces a file to be written out that contains the 
     imageMagickDebugMode=true
 
 This functionality is turned off by default. **NOTE: This should not be used in a deployment as it is very thread UN-safe.**
+
+***
+
+To limit the amount of time allowed for ImageMagick to complete an image transformation operation, specify the timeout (in seconds) using the `imageMagickTransformationTimeout` property. This limit is in place to prevent ImageMagick from freezing the system when attempting to transform large images.
+
+    imageMagickTransformationTimeout=120
