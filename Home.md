@@ -13,18 +13,14 @@ Welcome to the OpenContent wiki!
 **Latest Release (2.2)**
 
 [OC API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/2.2/)
-
-[REST API](http://www.tsgrp.com/OpenSource/javadocs/oc-rest/2.2/)
-
-[Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/2.2/)
+| [REST API](http://www.tsgrp.com/OpenSource/javadocs/oc-rest/2.2/)
+| [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/2.2/)
 
 **Edge (built nightly)**
 
 [OC API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/edge/)
-
-[REST API](http://www.tsgrp.com/OpenSource/javadocs/oc-rest/edge/)
-
-[Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/edge/)
+| [REST API](http://www.tsgrp.com/OpenSource/javadocs/oc-rest/edge/)
+| [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/edge/)
 
 ## TSG Development Practices
 [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
