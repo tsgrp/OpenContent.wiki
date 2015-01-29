@@ -30,7 +30,7 @@ In the above scenario, the conditions "haveegg", "haveflour", and "havebakingpow
 
 In an expression:
 
-actionValidity = (haveegg && haveflour && havebakingpowder && (have2percentmilk || havewholemilk));
+    actionValidity = (haveegg && haveflour && havebakingpowder && (have2percentmilk || havewholemilk));
 
 ## Detailed description
 A grouped condition evaluator gives the flexibility to have groups of conditions for each action in Open Content. A groupedConditionEvaluatorList can have one to many groups. A group is a list of required conditions. Within a single group, which we can consider a subset, there is a list of conditions that must all evaluate to true for that group to be truthy. There can be many groups, all with their own subset of conditions. When evaluating whether or not a Grouped Condition Evaluator is true, at least one group must pass (all of the conditions in that group are true as well), this is computed by ORing together each group. For example, if group A is true and group B is false, the block passes. Here are some example configurations:
