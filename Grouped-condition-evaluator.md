@@ -1,3 +1,38 @@
+## How to Use
+Condition configurations allow us to define when an action will evaluate as "valid" or "invalid" for a user to execute. There are two groupings that we can put conditions in: a required list, or a grouped map. If a condition is a required condition, that condition MUST be satisfied for the action to be "valid". So if you configure 5 conditions in the "required" condition list, they all must evaluate to true in order for that action to be considered valid. Grouped conditions are a bit more complex - they allow us to configure an action to evaluate to "valid" when one condition OR a different condition evaluate true.
+
+Here's an example.
+
+    <bean id="action-makePancakes" class="com.tsgrp.opencontent.core.action.executer.MakePancakesActionExecuter" parent="AbstractActionExecuter" scope="prototype">
+      <property name="requiredConditionEvaluatorList">
+          <list>
+            <value>condition-haveegg</value>
+            <value>condition-haveflour</value> 
+            <value>condition-havebakingpowder**</value>
+          </list>
+        </property>
+        </property name="groupedConditionEvaluatorList">
+	  <list>
+	    <!-- each list is a set of required conditions -->
+	    <list>
+	      <value>condition-have2percentmilk</value> <!-- if we put multiple conditions in this level of a list, they are ANDed -->
+	    </list>
+	    <!-- each separate list's ANDed results are then OR'd -->
+	    <list>
+	      <value>condition-havewholemilk</value>
+	    </list>
+	  </list>
+	</property>
+	<property name="description" value="A user can make a pancake." />		
+    </bean>
+
+In the above scenario, the conditions "haveegg", "haveflour", and "havebakingpowder" must ALWAYS pass for the action to evaluate to "valid", and either "have2percentmilk" OR "havewholemilk" must pass to evaluate the action to "valid".
+
+In an expression:
+
+actionValidity = (haveegg && haveflour && havebakingpowder && (have2percentmilk || havewholemilk));
+
+## Detailed description
 A grouped condition evaluator gives the flexibility to have groups of conditions for each action in Open Content. A groupedConditionEvaluatorList can have one to many groups. A group is a list of required conditions. Within a single group, which we can consider a subset, there is a list of conditions that must all evaluate to true for that group to be truthy. There can be many groups, all with their own subset of conditions. When evaluating whether or not a Grouped Condition Evaluator is true, at least one group must pass (all of the conditions in that group are true as well), this is computed by ORing together each group. For example, if group A is true and group B is false, the block passes. Here are some example configurations:
 
 Here’s a configuration for showing the edit form action to a user. A user should only be able to edit an unlocked form, or if it is locked, the user must be the lock owner.
