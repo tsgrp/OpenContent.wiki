@@ -42,3 +42,5 @@ Welcome to the OpenContent wiki!
 [[Transformation Services]]
 
 [[Grouped Condition Evaluator]]
+
+[[Email Configuration]]
