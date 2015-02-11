@@ -9,6 +9,7 @@ Welcome to the OpenContent wiki!
 
 [[OpenContent Issue and Enhancement Management]]
 
+
 ##Javadocs
 **Latest Release (2.2)**
 
@@ -45,6 +46,8 @@ Welcome to the OpenContent wiki!
 [[OpenContent Source Folder Structure]]
 
 [[Building OpenContent]]
+
+[[Building OpenContent for a Client Environment]]
 
 [[Building OpenContent as an Alfresco Subsystem]]
 
