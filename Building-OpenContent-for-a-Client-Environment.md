@@ -21,7 +21,7 @@ While [[Building OpenContent]], you may want to build for a client environment. 
 ## Alfresco Specific Information
 - Alfresco Version
 - Full URL to `/alfresco`
-  - Since OC is installed as an Alfresco subsystem, TSG recommends that HPI, OpenAnnotate, and the Wizard admin be installed to a different Tomcat server in production environments.  Note that due to [CORS](http://en.wikipedia.org/wiki/Cross-origin_resource_sharing) requirements, you will need to front the system with Apache or a similar Web Server so that it looks to the browser that requests for `/hpi` and `/OpenContent` are on the same server and port.
+  - Since OC is installed as an Alfresco subsystem, TSG recommends that HPI, OpenAnnotate, and the Wizard admin be installed to a different Tomcat server in production environments.  Note that due to [CORS](http://en.wikipedia.org/wiki/Cross-origin_resource_sharing) requirements, you will need to front the system with Apache or a similar Web Server so that it looks to the browser that requests for `/hpi` and `/alfresco/OpenContent` are on the same server and port.
 - Alfresco install path
 - Content Model(s)
 - Whether or not MSG emails should be converted to PDF by OpenContent.
