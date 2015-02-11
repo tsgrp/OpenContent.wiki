@@ -8,6 +8,7 @@ While [[Building OpenContent]], you may want to build for a client environment. 
   - SMTP Server Name and port
   - User/password - if authentication is needed
   - TLS Required?
+- Picklists for HPI
 
 ## Documentum Specific Information
 - Documentum Version
@@ -19,3 +20,4 @@ While [[Building OpenContent]], you may want to build for a client environment. 
 
 ## Alfresco Specific Information
 - Whether or not MSG emails should be converted to PDF by OpenContent.
+- Content Model(s)
