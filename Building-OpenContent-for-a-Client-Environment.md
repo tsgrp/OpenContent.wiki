@@ -20,5 +20,7 @@ While [[Building OpenContent]], you may want to build for a client environment. 
 
 ## Alfresco Specific Information
 - Alfresco Version
-- Whether or not MSG emails should be converted to PDF by OpenContent.
+- Full URL to `/alfresco`
+- Alfresco install path
 - Content Model(s)
+- Whether or not MSG emails should be converted to PDF by OpenContent.
