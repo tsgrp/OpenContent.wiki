@@ -19,5 +19,6 @@ While [[Building OpenContent]], you may want to build for a client environment. 
   - TSG Encrypted Password.  See [[Encrypting a Password]]
 
 ## Alfresco Specific Information
+- Alfresco Version
 - Whether or not MSG emails should be converted to PDF by OpenContent.
 - Content Model(s)
