@@ -21,6 +21,7 @@ While [[Building OpenContent]], you may want to build for a client environment. 
 ## Alfresco Specific Information
 - Alfresco Version
 - Full URL to `/alfresco`
+  - Since OC is installed as an Alfresco subsystem, TSG recommends that HPI, OpenAnnotate, and the Wizard admin be installed to a different Tomcat server in production environments.
 - Alfresco install path
 - Content Model(s)
 - Whether or not MSG emails should be converted to PDF by OpenContent.
