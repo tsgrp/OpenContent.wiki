@@ -42,6 +42,9 @@ Welcome to the OpenContent wiki!
 ## Alfresco
 [[js-console]]
 
+##HBase
+[[Setting up HBase for Development]]
+
 ## Basics
 [[OpenContent Source Folder Structure]]
 
