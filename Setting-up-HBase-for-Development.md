@@ -1,4 +1,4 @@
-This guide overviews how to set up a standalone HBase instance running against a local Ubuntu filesystem. Note that this is not an appropriate configuration for a production instance. It covers setup, configuration, and using the HBase shell.
+This guide overviews how to set up a standalone HBase instance running against a local Ubuntu filesystem. Note that this is not an appropriate configuration for a production instance. It covers setup, configuration, and using the HBase shell. For additional information, see http://hbase.apache.org/book.html.
 
 
 ### Downloads
@@ -26,6 +26,26 @@ Edit _conf/hbase-site.xml_, which is the main HBase configuration file. At this 
     <value>file:///home/testuser/hbase</value>
   </property>
   <property>
+    <name>hbase.master</name>
+    <value>TSGDEVHBASE1:60000</value>
+  </property>
+  <property>
+    <name>hbase.master.port</name>
+    <value>60000</value>
+  </property>
+  <property>
+    <name>hbase.zookeeper.property.dataDir</name>
+    <value>/home/administrator/hbase-0.98.8-hadoop2/zookeeper</value>
+  </property>
+  <property>
+    <name>hbase.zookeeper.property.clientPort</name>
+    <value>2181</value>
+  </property>
+  <property>
+    <name>hbase.zookeeper.quorum</name>
+    <value>TSGDEVHBASE1,TSGDEVHBASE1:2181</value>
+  </property>
+<property>
     <name>hbase.zookeeper.property.dataDir</name>
     <value>/home/testuser/zookeeper</value>
   </property>
