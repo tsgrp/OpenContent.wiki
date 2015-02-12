@@ -54,4 +54,4 @@ This creates a table called 'documents' containing table families 'P' and 'C'. O
 
 Additionally, you will need HPI and Solr to be running on the same tomcat as your OC instance. 
 * SOLR - follow the instructions at http://wiki.tsgrp.com/index.php/SOLR. Ensure that the contrib and dist paths in your solrconfig.xml are pointing to the correct location.
-* HPI - You will be building with hpi-demo-hbase. Create a folder for your HPI configs somewhere on your filesystem. Point the `rootPath` variable in your config.properties to this config file.Build using `tomcatDebug` so your HPI war is built to the same tomcat as your SOLR and OC instances. 
+* HPI - You will be building with hpi-demo-hbase. Create a folder for your HPI configs somewhere on your filesystem. Point the `rootPath` variable in your config.properties to this config file.Build using `tomcatDebug` so your HPI war is built to the same tomcat as your OC instance. 
