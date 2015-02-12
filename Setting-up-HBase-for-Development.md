@@ -53,11 +53,15 @@ Edit _conf/hbase-site.xml_, which is the main HBase configuration file. At this 
 ```
 
 ### Running HBase
-Run __sudo {hbase-home}/bin/start-hbase.sh_. If the startup was successful, a message is logged to standard output showing that HBase started successfully. To confirm, run:
+Run the startup script.
+    sudo {hbase-home}/bin/start-hbase.sh
+If the startup was successful, a message is logged to standard output showing that HBase started successfully. To confirm, run:
     ps -af | grep hbase
 or check the status at http://{install-machine}:60010 (60010 is the default port for the Master web UI). If an error occurred during startup, check the logs in __{hbase-home}/logs_ for more information.
 
-To shutdown HBase, run __sudo {hbase-home}/bin/stop-hbase.sh_. If you update any configurations, you must stop and restart HBase for the changes to take effect.
+To shutdown HBase, run 
+   sudo {hbase-home}/bin/stop-hbase.sh
+If you update any configurations, you must stop and restart HBase for the changes to take effect.
 
 ### Using the HBase Shell
 To connect to HBase through the shell, navigate to __{hbase-home}/bin_ and run the following command:
