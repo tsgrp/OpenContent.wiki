@@ -57,17 +57,16 @@ Run the startup script.
     sudo {hbase-home}/bin/start-hbase.sh
 If the startup was successful, a message is logged to standard output showing that HBase started successfully. To confirm, run:
     ps -af | grep hbase
-or check the status at http://{install-machine}:60010 (60010 is the default port for the Master web UI). If an error occurred during startup, check the logs in __{hbase-home}/logs_ for more information.
+or check the status at http://{install-machine}:60010 (60010 is the default port for the Master web UI). If an error occurred during startup, check the logs in _{hbase-home}/logs_ for more information.
 
 To shutdown HBase, run 
    sudo {hbase-home}/bin/stop-hbase.sh
 If you update any configurations, you must stop and restart HBase for the changes to take effect.
 
 ### Using the HBase Shell
-To connect to HBase through the shell, navigate to __{hbase-home}/bin_ and run the following command:
+To connect to HBase through the shell, navigate to _{hbase-home}/bin_ and run the following command
+    
     ./hbase shell
-    hbase(main):001:0>
-
 
 Type `help` and press enter to display some basic usage information for HBase Shell, as well as several example commands. Additionally, visit http://wiki.apache.org/hadoop/Hbase/Shell for the shell manual.
 
