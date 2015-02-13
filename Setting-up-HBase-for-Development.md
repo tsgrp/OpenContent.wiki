@@ -8,7 +8,7 @@ If that url is broken, try a mirror from http://www.apache.org/dyn/closer.cgi/hb
 If you are connecting to a remote machine, Use WinSCP or FileZilla to move the downloaded file from your system to _/home/{username}_. 
 Extract the tar.gz, navigate to the directory containing hbase-{version}-hadoop2-bin.tar.gz and run the following command:
 
-    tar -zxvf hvase-{version}-hadoop2-bin.tar.gz
+    tar -zxvf hbase-{version}-hadoop2-bin.tar.gz
 
 ### Required Resources
 Java 6 or higher is required to run HBase. Ensure you have a supported version of Java installed by running running:
@@ -79,4 +79,4 @@ This creates a table called 'documents' containing table families 'P' and 'C'. O
 
 Additionally, you will need HPI and Solr to be running on the same tomcat as your OC instance. 
 * SOLR - follow the instructions at http://wiki.tsgrp.com/index.php/SOLR. Ensure that the contrib and dist paths in your solrconfig.xml are pointing to the correct location.
-* HPI - You will be building with hpi-demo-hbase. Create a folder for your HPI configs somewhere on your filesystem. Point the `rootPath` variable in your config.properties to this config file.Build using `tomcatDebug` so your HPI war is built to the same tomcat as your OC instance. 
+* HPI - You will be building with hpi-demo-hbase. Create a folder for your HPI configs somewhere on your filesystem. Point the `rootPath` variable in your config.properties to this config file. Build using `tomcatDebug` so your HPI war is built to the same tomcat as your OC instance. 
