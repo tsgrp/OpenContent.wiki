@@ -27,7 +27,7 @@ Edit _conf/hbase-site.xml_, which is the main HBase configuration file. At this 
   </property>
   <property>
     <name>hbase.master</name>
-    <value>TSGDEVHBASE1:60000</value>
+    <value>{hostname}:60000</value>
   </property>
   <property>
     <name>hbase.master.port</name>
@@ -43,7 +43,7 @@ Edit _conf/hbase-site.xml_, which is the main HBase configuration file. At this 
   </property>
   <property>
     <name>hbase.zookeeper.quorum</name>
-    <value>TSGDEVHBASE1,TSGDEVHBASE1:2181</value>
+    <value>{hostname},{hostname}:2181</value>
   </property>
 <property>
     <name>hbase.zookeeper.property.dataDir</name>
