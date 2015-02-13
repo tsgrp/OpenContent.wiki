@@ -73,9 +73,11 @@ Type `help` and press enter to display some basic usage information for HBase Sh
 
 ### Configuring HBase for OpenContent
 To configure HBase for OpenContent, you will have to create a table. Execute the following command:
-    create 'documents', 'P', 'C'
+    
+    > create 'documents', 'P', 'C'
 This creates a table called 'documents' containing table families 'P' and 'C'. Object properties and content will be stored in those families respectively. To ensure the table was created correctly, run
-    scan 'documents'
+
+    > scan 'documents'
 
 Additionally, you will need HPI and Solr to be running on the same tomcat as your OC instance. 
 * SOLR - follow the instructions at http://wiki.tsgrp.com/index.php/SOLR. Ensure that the contrib and dist paths in your solrconfig.xml are pointing to the correct location.
