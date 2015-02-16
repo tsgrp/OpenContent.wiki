@@ -12,7 +12,12 @@ Therefore, if you you want to override a property in one of the defaults, you sh
 - use project-placeholders.properties for values that do not change between environments (ex: DEV, QA, PROD).
 - use override-placeholders.properties for values that will change between environments.
 
-Since all OC properties are available to the entire OC application by default, follow the naming convention for any new property keys: {ocModule}.{
+Since all OC properties are available to the entire OC application by default, follow the naming convention for any new property keys: {ocModule}.{package}.{moreSpecificPackage}....{propertyName}
+
+For instance:
+
+    core.config.serviceAddress=http://localhost:8080
+    universal.smtpServer=smtp.google.com
 
 ### How to retrieve property values in code
 
