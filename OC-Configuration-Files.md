@@ -12,6 +12,28 @@ Therefore, if you you want to override a property in one of the defaults, you sh
 - use project-placeholders.properties for values that do not change between environments (ex: DEV, QA, PROD).
 - use override-placeholders.properties for values that will change between environments.
 
+Since all OC properties are available to the entire OC application by default, follow the naming convention for any new property keys: {ocModule}.{
+
+### How to retrieve property values in code
+
+The easiest way to retrieve a property value is using the @Value annotation, like this:
+
+    @Value("${core.config.serviceAddress}")
+    private String myServiceAddress;
+
+### How to retrieve Spring beans in code
+
+Sometimes a property value is not enough for storing configuration information, and a Spring bean is needed to represent a data structure. An easy way to configure and retrieve a <util> Spring bean is also with the @Value annotation, like this:
+
+    <util:list id="MyExampleList">
+        <value>Item One</value>
+        <value>Item Two</value>
+    </util:list>
+
+and in Java to retrieve the value:
+
+    @Value("#{MyExampleList})
+    private List<String> exampleList;
 
 ### Apache Commons Hierarchical Config Files
 These files start with 'oc-config-'.  The actual hierarchical config files are XML, with the settings provided in a .properties file.  We are slowly deprecating these files in lieu of the Spring properties files described above.  Many of the properties in these files are no longer set, but if you run into some older code that uses these properties files, you may need to make updates.
