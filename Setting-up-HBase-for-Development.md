@@ -39,15 +39,11 @@ Edit _conf/hbase-site.xml_, which is the main HBase configuration file. At this 
   </property>
   <property>
     <name>hbase.zookeeper.property.clientPort</name>
-    <value>2181</value>
+    <value>{port}</value>
   </property>
   <property>
     <name>hbase.zookeeper.quorum</name>
-    <value>{hostname},{hostname}:2181</value>
-  </property>
-<property>
-    <name>hbase.zookeeper.property.dataDir</name>
-    <value>/home/testuser/zookeeper</value>
+    <value>{hostname},{hostname}:{port}</value>
   </property>
 </configuration>
 ```
@@ -82,3 +78,14 @@ This creates a table called 'documents' containing table families 'P' and 'C'. O
 Additionally, you will need HPI and Solr to be running on the same tomcat as your OC instance. 
 * SOLR - follow the instructions at http://wiki.tsgrp.com/index.php/SOLR. Ensure that the contrib and dist paths in your solrconfig.xml are pointing to the correct location.
 * HPI - You will be building with hpi-demo-hbase. Create a folder for your HPI configs somewhere on your filesystem. Point the `rootPath` variable in your config.properties to this config file. Build using `tomcatDebug` so your HPI war is built to the same tomcat as your OC instance. 
+
+
+**OC Overlay - ** 
+Copy the hbase-site.xml you configured above into your OC project's overlay/classes directory. If you are running into issues connecting to HBase, ensure that the hbase-site.xml in the exploded OpenContent/WEB-INF directory has the correct information. 
+
+In override-placeholders.properties, ensure the following variables are set.
+
+     hbase.host={hbase server ip}
+     hbase.port={hbase port}
+
+Note the port should be the same as `hbase.zookeeper.quorum` above.
