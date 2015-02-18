@@ -85,6 +85,7 @@ Copy the hbase-site.xml you configured above into your OC project's overlay/clas
 
 In override-placeholders.properties, ensure the following variables are set.
 
+     solr.solrUr={your solr url}
      hbase.host={hbase server ip}
      hbase.port={hbase port}
 
