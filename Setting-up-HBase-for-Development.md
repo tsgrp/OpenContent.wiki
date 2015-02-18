@@ -80,7 +80,7 @@ Additionally, you will need HPI and Solr to be running on the same tomcat as you
 * HPI - You will be building with hpi-demo-hbase. Create a folder for your HPI configs somewhere on your filesystem. Point the `rootPath` variable in your config.properties to this config file. Build using `tomcatDebug` so your HPI war is built to the same tomcat as your OC instance. 
 
 
-**OC Overlay - ** 
+OC Overlay -
 Copy the hbase-site.xml you configured above into your OC project's overlay/classes directory. If you are running into issues connecting to HBase, ensure that the hbase-site.xml in the exploded OpenContent/WEB-INF directory has the correct information. 
 
 In override-placeholders.properties, ensure the following variables are set.
