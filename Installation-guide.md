@@ -30,11 +30,27 @@ JVM tuning can be a balancing act and ultimately depends on the expected server 
 
 **1 GB max heap with 256 MB of PermGen**
 
-    set CATALINA_OPTS=-Xms256m -Xmx1024m -XX:MaxPermSize=256m
+Windows:
+```console
+set CATALINA_OPTS=-Xms256m -Xmx1024m -XX:MaxPermSize=256m
+```
+
+Linux:
+```console
+export CATALINA_OPTS="$CATALINA_OPTS -Xms256m -Xmx1024m -XX:MaxPermSize=256m"
+```
 
 **2 GB max heap with 256 MB of PermGen**
 
-    set CATALINA_OPTS=-Xms512m -Xmx2048m -XX:MaxPermSize=256m
+Windows:
+```console
+set CATALINA_OPTS=-Xms512m -Xmx2048m -XX:MaxPermSize=256m
+```
+
+Linux:
+```console
+export CATALINA_OPTS="$CATALINA_OPTS -Xms512m -Xmx2048m -XX:MaxPermSize=256m"
+```
 
 Note that in the second option above, we did not up the MaxPermSize.  This is because the PermGen space only needs to be large enough to hold the loaded classes.
 
