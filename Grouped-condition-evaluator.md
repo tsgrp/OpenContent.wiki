@@ -74,6 +74,19 @@ In this example, with multiple conditions in each group, we see that conditions 
 ```
 Note that we have only one group. This allows the flexibility to use grouped condition evaluators as simple required conditions evaluators, without any extra work.
 
+In addition to ORing together groups, conditions common to all groups can be placed in the outer wrapping required conditions list like so:
 
+```html
+<list>
+    <value>condition-isawizardform-conditionevaluator</value>
+    <value>condition-isanyobjectinworkflow-conditionevaluator</value>
+    <list>
+	<value>condition-isawizardadministrator-conditionevaluator</value>
+    </list>
+    <list>
+        <value>condition-isuserinprocwritersgroup-conditionevaluator</value>
+    </list>
+</list>
+```
 
 **Note:** One constraint placed on the evaluator is that there can be only one level deep of lists/groups. You can’t nest groups at infinium.
