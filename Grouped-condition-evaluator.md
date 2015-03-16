@@ -77,7 +77,7 @@ Note that we have only one group. This allows the flexibility to use grouped con
 In addition to ORing together groups, conditions common to all groups can be placed in the outer wrapping required conditions list like so:
 
 ```html
-property name="requiredConditionEvaluatorList">
+<property name="requiredConditionEvaluatorList">
 			<list>
 				<value>condition-isawizardform-conditionevaluator</value>
 				<value>condition-isanyobjectinworkflow-conditionevaluator</value>
