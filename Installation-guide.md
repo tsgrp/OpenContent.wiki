@@ -12,7 +12,7 @@ However, TSG can build OpenContent for our clients running:
 Platform | Minimum Version
 --- | ---
 EMC Documentum | 5.3 SP6.5 and above
-Alfresco | 4.0.2.9 and above
+Alfresco | 4.1.1.3 and above
 Apache Solr | 4.0 and above
 File System / Database | N/A
 
