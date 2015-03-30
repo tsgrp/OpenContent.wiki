@@ -36,6 +36,8 @@ alfrescoHome=/home/work/alfresco/wizard-alfresco-4.2.3
 deployWebXml=true
 alfrescoVersion=4.2.3.1
 ```
+see **Note on Alfresco Version Overlays** for details.
+
 1. Run any of the following gradle tasks from cmd line while inside your project directory:
   * `gradle installAmp` - Builds the Alfresco amp and installs it into alfresco.war, creating a backup of the old war. Deletes your ALFRESCO_HOME/webapps/alfresco directory. Gradle does not delete quickly, so feel free to delete alfresco directory yourself to save build time.
   * `gradle installDevelopmentAmp` - Deploys files directly into your exploded webapp. Does **not** backup the old webapp or war. Use only for development.
