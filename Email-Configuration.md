@@ -34,3 +34,5 @@ oc.email.smtp.auth=true
 oc.email.smtp.starttls.enable=true
 oc.email.smtp.starttls.required=true
 ```
+
+The above properties should be placed in a `project-placeholders.properties` or `override-placeholders.properties` file as appropriate.
