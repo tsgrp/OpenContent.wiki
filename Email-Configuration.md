@@ -6,28 +6,31 @@ Email properties are defaulted in `core-defaults.properties`.  Projects should o
 Email properties available to set are as follows:
 
 ```properties
-universal.smtpServer=
-universal.emailUser=
-universal.emailPassword=
-universal.emailPort=
-universal.emailProtocol=
-universal.emailAuth=
-universal.emailTLS=
-universal.emailTLSRequired=
+oc.email.smtp.host=
+oc.email.smtp.user=
+oc.email.smtp.password=
+#Whether or not the password above is encrypted with the TsgEncrypter.  Must be 'true' or 'false'
+oc.email.smtp.password.encrypted=false
+oc.email.smtp.port=
+oc.email.smtp.protocol=
+oc.email.smtp.auth=
+oc.email.smtp.starttls.enable=
+oc.email.smtp.starttls.required=
 ```
 
-If your SMTP does not require authentication, the only property that you must set is the `smtpServer`.  All other properties are available as needed.
+If your SMTP does not require authentication, the only property that you must set is the `oc.email.smtp.host`.  All other properties are available as needed.
 
 ## Configuring for GMail SMTP
-If you are attempting to use `smtp.gmail.com` to send emails, the following settings should be used.  Replace the `emailuser` and `emailPassword` appropriately.  You may also want to double check that the port below is correct for your Gmail server as well.
+If you are attempting to use `smtp.gmail.com` to send emails, the following settings should be used.  Replace the `oc.email.smtp.user` and `oc.email.smtp.password` appropriately.  You may also want to double check that the port below is correct for your Gmail server as well.
 
 ```properties
-universal.smtpServer=smtp.gmail.com
-universal.emailUser=gmail-address-here
-universal.emailPassword=gmail-password-here
-universal.emailPort=465
-universal.emailProtocol=smtps
-universal.emailAuth=true
-universal.emailTLS=true
-universal.emailTLSRequired=true
+oc.email.smtp.host=smtp.gmail.com
+oc.email.smtp.user=gmail-user-here
+oc.email.smtp.password=tsg-encrypted-pwd-here
+oc.email.smtp.password.encrypted=true
+oc.email.smtp.port=465
+oc.email.smtp.protocol=smtps
+oc.email.smtp.auth=true
+oc.email.smtp.starttls.enable=true
+oc.email.smtp.starttls.required=true
 ```
