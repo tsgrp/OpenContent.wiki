@@ -36,3 +36,5 @@ oc.email.smtp.starttls.required=true
 ```
 
 The above properties should be placed in a `project-placeholders.properties` or `override-placeholders.properties` file as appropriate.
+
+To obtain an encrypted password see [[Encrypting a Password]].
