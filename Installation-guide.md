@@ -83,7 +83,7 @@ To install OpenContent for Documentum, simply deploy the OpenContent.war file to
 1. Start Tomcat
 
 ### Documentum Formats
-OpenContent relies on mime types rather than content types to ensure HPI and other application can work with file formats in a cross-repository manner.  Therefore, you must ensure that the `dm_format` objects are setup properly.  See the table below:
+OpenContent relies on mime types rather than content types to ensure HPI and other applications can work with file formats in a cross-repository manner.  Therefore, you must ensure that the `dm_format` objects are setup properly.  See the table below:
 
 Format Name | Mime Type | Notes
 --- | --- | ---
