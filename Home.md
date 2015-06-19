@@ -11,11 +11,11 @@ Welcome to the OpenContent wiki!
 
 
 ##Javadocs
-**Latest Release (2.2)**
+**Latest Release (2.3)**
 
-[OC API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/2.2/)
-| [REST API](http://www.tsgrp.com/OpenSource/javadocs/oc-rest/2.2/)
-| [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/2.2/)
+[OC API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/2.3/)
+| [REST API](http://www.tsgrp.com/OpenSource/javadocs/oc-rest/2.3/)
+| [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/2.3/)
 
 **Edge (built nightly)**
 
