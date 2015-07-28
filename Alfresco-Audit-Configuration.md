@@ -29,7 +29,7 @@ audit.alfresco-access.sub-actions.enabled=true
 audit.alfresco-access.sub-events.enabled=true
 ```
 
-2. Add audit filtering configurations For example:
+1. Add audit filtering configurations For example:
 
 ```
 ### Audit Filter ###
