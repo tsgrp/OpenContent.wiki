@@ -40,7 +40,7 @@ audit.filter.alfresco-access.default.path=/app:company_home/.*
 audit.filter.alfresco-access.transaction.action=~READ;.*
 ```
 
-Adding a '~' before a value filters out all audits containing that value
+Adding a '~' before a value filters out all audits containing that value. 
 Adding '.*' at the end of a filter will include all values that have not been specifically excluded
 
 Filters include:
