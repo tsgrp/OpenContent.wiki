@@ -17,6 +17,38 @@ This post will show you how to configure the Alfresco-access audits and send the
 The first step is to configure the ocAudit application to accept alfresco-access audits. If you have installed the OpenContent amp, the ocAudit.xml should already be configured and installed. It can be found at `${alfrescoHome}/tomcat/webapps/alfresco/WEB-INF/classes/alfresco/extension/audit`. The ocAudit.xml is configured with all possible alfresco-access audit pathmappings, so all data for an enabled event will be stored in the audit.
 
 ## Enabling and Configuring Alfresco-access audits
+Once the ocAudit.xml has been configured to accept all alfresco-access audits, we can filter the audits to only capture what we are interested in. To configure auditing, add the following to the alfresco-global.properties file.
 
+1. Enable auditing, alfresco-access auditing, sub-actions, and sub-events
 
-  
+```
+#Audit Configuration
+audit.enabled=true
+audit.alfresco-access.enabled=true
+audit.alfresco-access.sub-actions.enabled=true
+audit.alfresco-access.sub-events.enabled=true
+```
+
+2. Add audit filtering configurations For example:
+
+```
+### Audit Filter ###
+audit.filter.alfresco-access.default.enabled=true
+audit.filter.alfresco-access.transaction.user=~System;.*
+audit.filter.alfresco-access.transaction.type=aw:controlledDocument
+audit.filter.alfresco-access.default.path=/app:company_home/.*
+audit.filter.alfresco-access.transaction.action=~READ;.*
+```
+
+Adding a '~' before a value filters out all audits containing that value
+Adding '.*' at the end of a filter will include all values that have not been specifically excluded
+
+Filters include:
+* transaction.user - specifies what user(s) actions will/will not be audited
+  - Example: Actions from all users except for 'System' will be audited 
+* transaction.type - actions that are performed against the specified document type will be audited
+  - Example: Actions occurring on documents of type 'aw:controlledDocument' will be audited   
+* default.path - actions that occur on documents within the specified path will be audited
+  - Example: Actions that occur on documents anywhere beneath /app:company_home/ will be audited
+* transaction.action - specifies what actions will and won't be audited
+  - Example: All actions except for READ events will be audited
