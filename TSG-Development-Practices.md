@@ -1,6 +1,22 @@
 ## README
 Before starting development, read this quick page to be up to date on the process for starting and finishing a project using any of TSG's products.
 
+## TSG Design Approach for HPI
+###A short explanation of our approach to HPI design - very important
+There are two general approaches to building a webapp - View-Model (VM) and View-View Model-View (VVMV). The basic idea is that the model in both is the information needed by the application (like a config) and the view is how that information is displayed to the user. Depending on the use case, a user can do something to the view that changes the model. That is all there is to a VM approach. 
+
+The VVMV approach adds a middle man, a view model, which is used to communicate between the two. The argument for this extra layer is for when more complex logic is needed to display the model’s information correctly to the view, or there is logic that needs to be done when a user updates the model through the view.
+
+To implement the above paradigms, TSG/HPI uses Backbone which provides us with views, models, and other stuff (collections, routers, etc). 
+
+What happens in a general sense, is that when a model changes, we want the view to be updated, and if the user does something to the view, we want to update the model. This is where knockout/knockback comes in. Instead of forcing us to write code that checks for changes on the view and the model and then write code to handle those, and then update the model/view, knockout abstracts that all away. So, if the user changes something (types in a box, selects something from a dropdown, clicks a button, etc), knockout captures that and updates a variable on the view model. It works the other way as well. If, in the code, we set the value of a knockout variable (observable), it automatically updates just what needs to be updated in the view.
+
+Knockback takes this a step further. It allows you to tie an observable directly to our backbone model, so the model gets updated immediately, instead of having an intermediate step of an extra variable in a view model.
+
+So, based on the above, TSG built the original HPI 2.0 using knockout and knockback. In the beginning, HPI was small and relatively simple. It has since grown into a beast - very complex and very tangled. Because of how knockout/knockback abstract away some complex logic, we end up with views reloading when we don’t want, models changing when we don’t expect them to, and mystery errors pop up.
+
+We’ve slowly been working on taking all this out of HPI,and moving towards a simpler, more direct View/Model paradigm. This gives us more granular control over what happens to our view and models, and eliminates a lot of the mystery that was introduced with knockout and knockback. Moving forward, any new view made should not use knockout or knockback, and we should actively be trying to remove this code whenever possible.
+
 ## Guidelines for committing to SVN
 * Include a keyword in ALL CAPS of what module or action you were working on, i.e. ```BULK UPLOAD``` or ```RECENT OBJECTS DASHLET```
     * If you’re working on client-specific code, make sure the client name is the first keyword, i.e. ```MYCLIENT CUSTOM ACTION```
