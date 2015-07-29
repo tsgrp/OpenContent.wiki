@@ -19,20 +19,10 @@ The first step is to configure the ocAudit application to accept alfresco-access
 ## Enabling and Configuring Alfresco-access audits
 Once the ocAudit.xml has been configured to accept all alfresco-access audits, we can filter the audits to only capture what we are interested in. To configure auditing, add the following to the alfresco-global.properties file.
 
-1. Enable auditing, alfresco-access auditing, sub-actions, and sub-events
-
-```
-#Audit Configuration
-audit.enabled=true
-audit.alfresco-access.enabled=true
-audit.alfresco-access.sub-actions.enabled=true
-audit.alfresco-access.sub-events.enabled=true
-```
-
-1. Add audit filtering configurations. For example:
-
 ```
 ### Audit Filter ###
+audit.enabled=true
+
 audit.filter.alfresco-access.default.enabled=true
 audit.filter.alfresco-access.transaction.user=~System;.*
 audit.filter.alfresco-access.transaction.type=aw:controlledDocument
