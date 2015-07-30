@@ -58,7 +58,7 @@ Note that for Alfresco on Windows, you cannot edit the `CATALINA_OPTS` directly.
 
 1. Open a command prompt as an administrator
 1. cd to `${alfresco.home}\tomcat\bin`
-1. Execute the following command, replacing the token as appropriate: `tomcat7w.exe //ES/{alfresco-service-name}`
+1. Execute the following command, replacing the token as appropriate: `tomcat7w.exe //ES//{alfresco-service-name}`
 1. In the Java tab, modify the `-Xms`, `-Xmx` and `-XX:MaxPermSize` values as appropriate
 1. Click OK 
 
