@@ -102,7 +102,7 @@ OpenContent is installed into Alfresco as an embedded sub-system:
 1. Navigate to the ${alfresco.home} directory. Open a command prompt at this location.
 1. Run the command: 
   - `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
-1. Verify the original alfresco.war was backed up to a file named alfresco.war-1234567890123.bak and a file called alfresco.war exists with a date modified of today.
+1. Verify the original alfresco.war in the ${alfresco.home}/tomcat/webapps directory was backed up to a file named alfresco.war-1234567890123.bak and a file called alfresco.war exists with a date modified of today.
   - Note, if you are comfortable editing XML files inside a WAR file, you can avoid the start/stop cycle below.  Just edit the web.xml directly inside the alfresco.war.
 1. Start the server.
 1. Stop the server.
