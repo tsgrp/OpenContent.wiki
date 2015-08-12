@@ -42,6 +42,8 @@ Welcome to the OpenContent wiki!
 ## Alfresco
 [[js-console]]
 
+[[Alfresco Audit Configuration]]
+
 ##HBase
 [[Setting up HBase for Development]]
 
