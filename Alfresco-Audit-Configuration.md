@@ -42,3 +42,17 @@ Filters include:
   - Example: Actions that occur on documents anywhere beneath /app:company_home/ will be audited
 * transaction.action - specifies what actions will and won't be audited
   - Example: All actions except for READ events will be audited
+
+# List of Audit Events
+Below is a list of some (not all) audit events that are eligible to be enabled/disabled on the transaction.action property of the alfresco-global.properties file:
+* READ
+* MOVE
+* COPY
+* CHECK IN
+* CHECK OUT
+* CANCEL CHECK OUT
+* CREATE VERSION
+* readContent
+* addNodeAspect
+* deleteNodeAspect
+* updateNodeProperties
