@@ -56,3 +56,5 @@ Below is a list of some (not all) audit events that are eligible to be enabled/d
 * addNodeAspect
 * deleteNodeAspect
 * updateNodeProperties
+
+(NOTE: Login/Logouts cannot be filtered this way as they are not transaction actions)
