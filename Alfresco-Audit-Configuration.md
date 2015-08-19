@@ -64,3 +64,6 @@ Below is a list of some (not all) audit events that are eligible to be enabled/d
 
 # Accessing the ocAudit Application
 Alfresco contains REST endpoints that allow administrators to access the contents of audit applications, including the ocAudit. The list of REST endpoints can be found at `<HOSTNAME>:<PORT>/alfresco/service/index/package/org/alfresco/repository/audit`
+
+
+For more information regarding Alfresco Audits, please visit the [Alfresco Audit Documentation Page](http://docs.alfresco.com/5.0/concepts/audit-intro.html)
