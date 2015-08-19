@@ -16,8 +16,10 @@ This post will show you how to configure the Alfresco-access audits and send the
 ## Configuring the ocAudit.xml
 The first step is to configure the ocAudit application to accept alfresco-access audits. If you have installed the OpenContent amp, the ocAudit.xml should already be configured and installed. It can be found at `${alfrescoHome}/tomcat/webapps/alfresco/WEB-INF/classes/alfresco/extension/audit`. The ocAudit.xml is configured with all possible alfresco-access audit pathmappings, so all data for an enabled event will be stored in the audit.
 
+If you would like to enable Login/Logout audits, copy the ocAudit.xml into your overlay and uncomment the "login", "loginFailure", and "logout" AuditPath configurations.  
+
 ## Enabling and Configuring Alfresco-access audits
-Once the ocAudit.xml has been configured to accept all alfresco-access audits, we can filter the audits to only capture what we are interested in. To configure auditing, add the following to the alfresco-global.properties file.
+Once the ocAudit.xml has been configured to accept all alfresco-access audits, we can apply a filter to only capture what we are interested in. To configure auditing, add the following to your alfresco-global.properties file.
 
 ```
 ### Audit Filter ###
@@ -31,6 +33,8 @@ audit.filter.alfresco-access.transaction.action=~READ;.*
 ```
 
 Adding a '~' before a value filters out all audits containing that value. 
+
+
 Adding '.*' at the end of a filter will include all values that have not been specifically excluded
 
 Filters include:
@@ -56,5 +60,3 @@ Below is a list of some (not all) audit events that are eligible to be enabled/d
 * addNodeAspect
 * deleteNodeAspect
 * updateNodeProperties
-
-(NOTE: Login/Logouts cannot be filtered this way as they are not transaction actions)
