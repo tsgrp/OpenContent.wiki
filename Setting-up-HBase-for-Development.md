@@ -68,6 +68,24 @@ Type `help` and press enter to display some basic usage information for HBase Sh
 
 
 ### Configuring HBase for OpenContent
+This section covers setting up the Hadoop environment to support OpenContent/HPI. Once all custom configurations are made, setting up OpenContent simply requires the user to hit an environment setup endpoint. The startup script then takes care of HBase tables, ACLs, groups, and folder structure creation. When initialized, the out-of-the-box environment should have the following components:
+
+## Table Structure
+# 'documents'
+This table has the table families 'P' and 'C', which store properties and content respectively.
+# 'acls'
+This table has only the property table family, 'P'. It stores Access Control List objects, then defines list membership in through properties. For example:
+
+ACL ID| aclName| group_all| group_wizard_administrators| user_nwoodbine| ...
+--- | --- | --- | --- | ---
+2ece0a36-7c06-438d-99fd-b7812bc8f13a| formPendingACL 3| 6| ...
+
+
+## Security
+# ACLs
+# Groups
+
+## HPI
 To configure HBase for OpenContent, you will have to create a table. Execute the following command:
     
     > create 'documents', 'P', 'C'
@@ -90,3 +108,6 @@ In override-placeholders.properties, ensure the following variables are set.
      hbase.port={hbase port}
 
 Note the port should be the same as `hbase.zookeeper.quorum` above.
+
+## Active Wizard for HBase
+# Groups
