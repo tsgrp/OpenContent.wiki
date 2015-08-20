@@ -59,93 +59,17 @@ To shutdown HBase, run
    sudo {hbase-home}/bin/stop-hbase.sh
 If you update any configurations, you must stop and restart HBase for the changes to take effect.
 
-### Using the HBase Shell
-To connect to HBase through the shell, navigate to _{hbase-home}/bin_ and run the following command
-    
-    ./hbase shell
-
-Type `help` and press enter to display some basic usage information for HBase Shell, as well as several example commands. Additionally, visit http://wiki.apache.org/hadoop/Hbase/Shell for the shell manual.
-
 
 ### Configuring HBase for OpenContent
-This section covers setting up the Hadoop environment to support OpenContent/HPI. Once all custom configurations are made, setting up OpenContent simply requires the user to hit an environment setup endpoint. The startup script then takes care of HBase tables, ACLs, groups, and folder structure creation. When initialized, the out-of-the-box environment should have the following components:
+This section covers setting up the Hadoop environment to support OpenContent/HPI. Once all custom configurations are made, setting up OpenContent simply requires the user to hit an environment setup endpoint. The startup script then takes care of HBase tables, ACLs, groups, and folder structure creation. Before running the startup script, you must set up the following: When initialized, the out-of-the-box environment should have the following components:
 
-**Table Structure**
- * 'documents'
-This table has the table families 'P' and 'C', which store properties and content respectively.
- * 'acls'
-This table has only the property table family, 'P'. It stores Access Control List objects, then defines list membership in through properties. For example:
+**SOLR**
 
-ACL ID | aclName | group_all | group_wizard_administrators | user_nwoodbine | ...
---- | --- | --- | --- | --- | ---
-a77a0e46-de7f | formInReviewACL | 3 | 6 | 5 | ...
-d6c6391b-3f50 | formDraftACL | 3 | 7 | 5 | ...
+Additionally, you will need to set up a SOLR instance. The status of the Hadoop file system is reflected in SOLR to allow for fast searching and querying. Follow the instructions at http://wiki.tsgrp.com/index.php/SOLR. Ensure that the contrib and dist paths in your solrconfig.xml are pointing to the correct location. Confirm you have successfully set up SOLR by navigating to http://tsgdevhbase1:8080/solr
 
+**OpenContent**
 
-In this example, any user who is not in group wizard_administrators or specified as user_[username] will have write permission (3) on objects with acl a77a0e46-de7f. Assuming user nwoodbine is not a wizard admin, she will have version permission (5). Group permission trumps group_all and user_[username] permission. In order to configure ACL groups, overwrite hbase-permission.xml.
-
-**Folder Structure**
-Upon running the environment setup script, the following folders will be created in Hadoop:
-
-/
--- Documents
--- Annotations
--- Wizard
----- production
----- admin
----- query
----- wizard
----- workflow
--- hpi
----- user
-
-`/                       # Root folder, everything stored here
-├── Documents               # Controlled Docs 
-├── Annotations             # Annotations stored here
-├── Wizard       
-├──── production            #            # Wizard root (ActiveWizard folder structure created by default)
-├──── admin                 # 
-├──── query                 #
-├──── wizard                #
-├──── workflow              #
-├── hpi                     # HPI root folder
-├──── user                  # HPI User preferences
-└── `
-`
-.
-├── ...
-├── docs                    # Documentation files (alternatively `doc`)
-│   ├── TOC.md              # Table of contents
-│   ├── faq.md              # Frequently asked questions
-│   ├── misc.md             # Miscellaneous information
-│   ├── usage.md            # Getting started guide
-│   └── ...                 # etc.
-└── ...`
-.
-├── build                   # Compiled files (alternatively `dist`)
-├── docs                    # Documentation files (alternatively `doc`)
-├── src                     # Source files (alternatively `lib` or `app`)
-├── test                    # Automated tests (alternatively `spec` or `tests`)
-├── tools                   # Tools and utilities
-├── LICENSE
-└── README.md
-## HPI
-To configure HBase for OpenContent, you will have to create a table. Execute the following command:
-    
-    > create 'documents', 'P', 'C'
-This creates a table called 'documents' containing table families 'P' and 'C'. Object properties and content will be stored in those families respectively. To ensure the table was created correctly, run
-
-    > scan 'documents'
-
-Additionally, you will need HPI and Solr to be running on the same tomcat as your OC instance. 
-* SOLR - follow the instructions at http://wiki.tsgrp.com/index.php/SOLR. Ensure that the contrib and dist paths in your solrconfig.xml are pointing to the correct location.
-* HPI - You will be building with hpi-demo-hbase. Create a folder for your HPI configs somewhere on your filesystem. Point the `rootPath` variable in your config.properties to this config file. Build using `tomcatDebug` so your HPI war is built to the same tomcat as your OC instance. 
-
-
-OC Overlay -
-Copy the hbase-site.xml you configured above into your OC project's overlay/classes directory. If you are running into issues connecting to HBase, ensure that the hbase-site.xml in the exploded OpenContent/WEB-INF directory has the correct information. 
-
-In override-placeholders.properties, ensure the following variables are set.
+Pull down a branch of OpenContent. The two TSG default HBase projects are hbase and wizardHBase. Build and deploy one of these, or create a client HBase project. Ensure that the following properties are configured in your override-placeholders.properties file:
 
      solr.solrUr={your solr url}
      hbase.host={hbase server ip}
@@ -153,5 +77,77 @@ In override-placeholders.properties, ensure the following variables are set.
 
 Note the port should be the same as `hbase.zookeeper.quorum` above.
 
-## Active Wizard for HBase
-# Groups
+Additionally, copy the hbase-site.xml you configured above into your OC project's overlay/classes directory. If you are running into issues connecting to HBase, ensure that the hbase-site.xml in the exploded OpenContent/WEB-INF directory has the correct information. 
+
+**Running the Setup Script**
+
+Once you have OpenContent, Solr, and HBase successfully running, hit the following endpoint
+
+    {host}:{port}/Opencontent/rest/hbase/setupHBaseEnvironment
+
+This script creates the required tables and folder structure. 
+
+**Table Structure**
+
+ * 'documents'
+This table has the table families 'P' and 'C', which store properties and content respectively.
+ * 'acls'
+This table has only the property table family, 'P'. It stores Access Control List objects, then defines list membership in through properties. For example:
+
+
+ACL ID | aclName | group_all | group_wizard_administrators | user_nwoodbine | ...
+--- | --- | --- | --- | --- | ---
+de7f | formInReviewACL | 3 | 6 | 5 | ...
+3f50 | formDraftACL | 3 | 7 | 5 | ...
+
+
+
+In order to configure custom ACL groups and group permissions, overwrite hbase-permission.xml. Note that at this time you should not change the permission paradigm after folder structure creation.
+
+**Folder Structure**
+
+Upon running the environment setup script, the following folders will be created in Hadoop:
+
+```
+/                           # Root folder, everything stored here
+├── Documents               # Controlled Docs 
+├── Annotations             # Annotations stored here
+├── Wizard                  # Wizard root (ActiveWizard folder structure created by default)
+├──── production            #            
+├──── admin                 # 
+├──── query                 #
+├──── wizard                #
+├──── workflow              #
+├── hpi                     # HPI root folder
+├──── user                  # HPI User preferences
+
+```
+**Verification**
+
+**HBase** - Verify all folders were created correctly in HBase by running the shell. To connect to HBase through the shell, navigate to _{hbase-home}/bin_ and run the following command
+    
+    ./hbase shell
+
+Type `help` and press enter to display some basic usage information for HBase Shell, as well as several example commands. Additionally, visit http://wiki.apache.org/hadoop/Hbase/Shell for the shell manual. You will want to ensure the acls and documents tables were created and populated as expected. Run
+
+    > scan 'documents'
+    > scan 'acls'
+
+and verify the results.
+
+**Solr** - Verify the folder structure was indexed in Solr by navigating to http://tsgdevhbase1:8080/solr/#/collection1/query and executing setting the rows query param to a large number. Running the query should fetch all folders.
+
+## HPI
+To use HPI with an HBase project, configure the hpi-demo-hbase project for your environment.
+
+**HPI Configs**
+1. Create a folder for your HPI configs somewhere on your filesystem
+2. To use edge3's latest configs, checkout http://svn.tsgrp.com/repos/hpi/trunk/demo-setup/hbase/configs into your configs folder
+3. Point the `rootPath` variable in your config.properties to this config file
+
+**OC Updates**
+To give OC access to your local configs, ensure the following are defined in your override-placeholders.properties file:
+
+     config.dictionaryFile={your solr url}
+     config.requiredAttrsFile={hbase server ip}
+     restConfigService.rootpath={hbase port}
