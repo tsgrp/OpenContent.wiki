@@ -122,9 +122,8 @@ Upon running the environment setup script, the following folders will be created
 ├──── user                  # HPI User preferences
 
 ```
-**Verification**
 
-**HBase** - Verify all folders were created correctly in HBase by running the shell. To connect to HBase through the shell, navigate to _{hbase-home}/bin_ and run the following command
+**Verification HBase** - Verify all folders were created correctly in HBase by running the shell. To connect to HBase through the shell, navigate to _{hbase-home}/bin_ and run the following command
     
     ./hbase shell
 
@@ -135,7 +134,7 @@ Type `help` and press enter to display some basic usage information for HBase Sh
 
 and verify the results.
 
-**Solr** - Verify the folder structure was indexed in Solr by navigating to http://tsgdevhbase1:8080/solr/#/collection1/query and executing setting the rows query param to a large number. Running the query should fetch all folders.
+**Verification Solr** - Verify the folder structure was indexed in Solr by navigating to http://tsgdevhbase1:8080/solr/#/collection1/query and executing setting the rows query param to a large number. Running the query should fetch all folders.
 
 ## HPI
 To use HPI with an HBase project, configure the hpi-demo-hbase project for your environment.
