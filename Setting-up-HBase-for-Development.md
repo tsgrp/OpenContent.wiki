@@ -148,6 +148,6 @@ To use HPI with an HBase project, configure the hpi-demo-hbase project for your 
 **OC Updates**
 To give OC access to your local configs, ensure the following are defined in your override-placeholders.properties file:
 
-     config.dictionaryFile={your solr url}
-     config.requiredAttrsFile={hbase server ip}
-     restConfigService.rootpath={hbase port}
+     config.dictionaryFile={path to HPI ObjectTypeConfig}
+     config.requiredAttrsFile={path to requiredAttrs.json in your OpenContent}
+     restConfigService.rootpath={path to HPI configs folder}
