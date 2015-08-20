@@ -65,3 +65,5 @@ Welcome to the OpenContent wiki!
 [[Grouped Condition Evaluator]]
 
 [[Email Configuration]]
+
+[[Solr]]
