@@ -87,19 +87,48 @@ In this example, any user who is not in group wizard_administrators or specified
 **Folder Structure**
 Upon running the environment setup script, the following folders will be created in Hadoop:
 
-/                           # Root folder, everything stored here
+/
+-- Documents
+-- Annotations
+-- Wizard
+---- production
+---- admin
+---- query
+---- wizard
+---- workflow
+-- hpi
+---- user
+
+`/                       # Root folder, everything stored here
 ├── Documents               # Controlled Docs 
 ├── Annotations             # Annotations stored here
-├── Wizard                  # Wizard root (ActiveWizard folder structure created by default)
+├── Wizard       
+├──── production            #            # Wizard root (ActiveWizard folder structure created by default)
 ├──── admin                 # 
-├──── production            # 
 ├──── query                 #
 ├──── wizard                #
 ├──── workflow              #
 ├── hpi                     # HPI root folder
 ├──── user                  # HPI User preferences
-
-
+└── `
+`
+.
+├── ...
+├── docs                    # Documentation files (alternatively `doc`)
+│   ├── TOC.md              # Table of contents
+│   ├── faq.md              # Frequently asked questions
+│   ├── misc.md             # Miscellaneous information
+│   ├── usage.md            # Getting started guide
+│   └── ...                 # etc.
+└── ...`
+.
+├── build                   # Compiled files (alternatively `dist`)
+├── docs                    # Documentation files (alternatively `doc`)
+├── src                     # Source files (alternatively `lib` or `app`)
+├── test                    # Automated tests (alternatively `spec` or `tests`)
+├── tools                   # Tools and utilities
+├── LICENSE
+└── README.md
 ## HPI
 To configure HBase for OpenContent, you will have to create a table. Execute the following command:
     
