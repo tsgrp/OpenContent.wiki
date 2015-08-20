@@ -70,20 +70,35 @@ Type `help` and press enter to display some basic usage information for HBase Sh
 ### Configuring HBase for OpenContent
 This section covers setting up the Hadoop environment to support OpenContent/HPI. Once all custom configurations are made, setting up OpenContent simply requires the user to hit an environment setup endpoint. The startup script then takes care of HBase tables, ACLs, groups, and folder structure creation. When initialized, the out-of-the-box environment should have the following components:
 
-## Table Structure
-# 'documents'
+**Table Structure**
+ * 'documents'
 This table has the table families 'P' and 'C', which store properties and content respectively.
-# 'acls'
+ * 'acls'
 This table has only the property table family, 'P'. It stores Access Control List objects, then defines list membership in through properties. For example:
 
-ACL ID| aclName| group_all| group_wizard_administrators| user_nwoodbine| ...
---- | --- | --- | --- | ---
-2ece0a36-7c06-438d-99fd-b7812bc8f13a| formPendingACL 3| 6| ...
+ACL ID | aclName | group_all | group_wizard_administrators | user_nwoodbine | ...
+--- | --- | --- | --- | --- | ---
+a77a0e46-de7f | formInReviewACL | 3 | 6 | 5 | ...
+d6c6391b-3f50 | formDraftACL | 3 | 7 | 5 | ...
 
 
-## Security
-# ACLs
-# Groups
+In this example, any user who is not in group wizard_administrators or specified as user_[username] will have write permission (3) on objects with acl a77a0e46-de7f. Assuming user nwoodbine is not a wizard admin, she will have version permission (5). Group permission trumps group_all and user_[username] permission. In order to configure ACL groups, overwrite hbase-permission.xml.
+
+**Folder Structure**
+Upon running the environment setup script, the following folders will be created in Hadoop:
+
+/                           # Root folder, everything stored here
+├── Documents               # Controlled Docs 
+├── Annotations             # Annotations stored here
+├── Wizard                  # Wizard root (ActiveWizard folder structure created by default)
+├──── admin                 # 
+├──── production            # 
+├──── query                 #
+├──── wizard                #
+├──── workflow              #
+├── hpi                     # HPI root folder
+├──── user                  # HPI User preferences
+
 
 ## HPI
 To configure HBase for OpenContent, you will have to create a table. Execute the following command:
