@@ -46,6 +46,7 @@ Welcome to the OpenContent wiki!
 
 ##HBase
 [[Installing HBase]]
+
 [[Setting up HBase for Development]]
 
 ## Basics
