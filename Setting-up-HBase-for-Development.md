@@ -79,7 +79,7 @@ Note the port should be the same as `hbase.zookeeper.quorum` above.
 
 Additionally, copy the hbase-site.xml you configured above into your OC project's overlay/classes directory. If you are running into issues connecting to HBase, ensure that the hbase-site.xml in the exploded OpenContent/WEB-INF directory has the correct information. 
 
-**Running the Setup Script**
+## Running the Setup Script
 
 Once you have OpenContent, Solr, and HBase successfully running, hit the following endpoint
 
