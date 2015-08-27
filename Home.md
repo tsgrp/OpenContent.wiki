@@ -69,3 +69,7 @@ Welcome to the OpenContent wiki!
 [[Email Configuration]]
 
 [[Solr]]
+
+## Developer Documentation
+
+[[Actions]]
