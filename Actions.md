@@ -31,7 +31,15 @@ The following files in core OC modules hold the action beans:
 * wizardDctm-action-bean-config.xml (Documentum Active Wizard projects only)
 
 ##Overriding an Action Bean
-Clients may want different conditions for a specific action, or have custom code that needs to be run when an action is executed. In these cases, you will need to override an action bean in your project-bean-config.xml (or project-action-bean-config.xml if your project has one). Copy and paste the action bean you want to override. If you are running different code, in the class variable, pass in the full class name for the code you want to run. If you are changing conditions, add to/remove from/modify the existing condition list.
+Clients may want different conditions for a specific action, or have custom code that needs to be run when an action is executed. In these cases, you will need to override an action bean in your project-bean-config.xml (or project-action-bean-config.xml if your project has one). Copy and paste the action bean you want to override.
+
+### Running Custom Code
+If you want to run different Java code than what is in the action executer, you first need to create a new class in your 5.clientName module. This class should extend the AbstractActionExecuter. Then, in the copied action bean, you want to change the class parameter to point to the class you created.
+
+### Changing Action Conditions
+Some clients may want to change the conditions that must be met for an action to be accessible to a user. There are many existing conditions, and generalized conditions that can be used to create custom conditions for your client. The existing conditions can be found in core-condition-bean-config.xml, universal-condition-bean-config.xml, etc. 
+
+To change the conditions on an action, in the condition list, add the name of the condition bean that you want to be required to the list of requiredConditionEvaluatorList.
 
 ##Group Condition Evaluators
 [Read Here](https://github.com/tsgrp/OpenContent/wiki/Grouped-condition-evaluator)
