@@ -15,6 +15,32 @@ To enable extra plugins, copy the jars from the {solr-zip}/contrib/extraction/li
 1. Save the web.xml and restart the tomcat.
 1. Navigate to {hostname}:{port}/solr/ to verify that the solr instance is working.
 
+## Additional SOLR Configurations
+
+If you would prefer your string types to be case-insensitive searched, you will have to update your schema.xml.
+Open {solr-home}/collection1/conf/schema.xml and navigate to the section defining the String field types. It should look something like this:
+
+    <fieldType name="String" class="solr.StrField" sortMissingLast="true"/>
+
+Below, insert the following block, which will define a new "case-insensitive" string type.
+    
+    <fieldType name="ci_string" class="solr.TextField" sortMissingLast="true" omitNorms="true">
+        <analyzer>
+            <tokenizer class="solr.KeywordTokenizerFactory"/>
+            <filter class="solr.LowerCaseFilterFactory" />
+        </analyzer>
+    </fieldType>
+
+Next, you tell SOLR to use your custom case-insensitive string instead of the default string. Navigate to the section defining dynamic fields. Locate to string (*_s) and repeating string (*_ss) definitions. They should look like this:
+
+    <dynamicField name="*_s"  type="string"  indexed="true"  stored="true" />
+    <dynamicField name="*_ss" type="string"  indexed="true"  stored="true" multiValued="true"/>
+
+Alter the "type" field from "string" to "ci_string" which is the name of the field type you defined above. The result should be the following:
+
+    <dynamicField name="*_s"  type="ci_string"  indexed="true"  stored="true" />
+    <dynamicField name="*_ss" type="ci_string"  indexed="true"  stored="true" multiValued="true"/>
+
 # When Using OM to Migrate Docs to SOLR
 
  Build the OM code by running 'ant clean distDctm distPuma distSolr' in the OM code directory after creating & running a setenv-COMPUTER-NAME
