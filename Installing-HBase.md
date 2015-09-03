@@ -11,7 +11,7 @@ Extract the tar.gz, navigate to the directory containing hbase-{version}-hadoop2
     tar -zxvf hbase-{version}-hadoop2-bin.tar.gz
 
 ### Required Resources
-Java 6 or higher is required to run HBase. Ensure you have a supported version of Java installed by running running:
+Java 6 or higher is required to run HBase. Ensure you have a supported version of Java installed by running:
 
     java -version
 
@@ -23,7 +23,7 @@ Edit _conf/hbase-site.xml_, which is the main HBase configuration file. At this 
 <configuration>
   <property>
     <name>hbase.rootdir</name>
-    <value>file:///home/testuser/hbase</value>
+    <value>file:///home/{username}/hbase-{version}</value>
   </property>
   <property>
     <name>hbase.master</name>
@@ -35,7 +35,7 @@ Edit _conf/hbase-site.xml_, which is the main HBase configuration file. At this 
   </property>
   <property>
     <name>hbase.zookeeper.property.dataDir</name>
-    <value>/home/administrator/hbase-0.98.8-hadoop2/zookeeper</value>
+    <value>/home/{username}/hbase-{version}/zookeeper</value>
   </property>
   <property>
     <name>hbase.zookeeper.property.clientPort</name>
@@ -49,7 +49,7 @@ Edit _conf/hbase-site.xml_, which is the main HBase configuration file. At this 
 ```
 
 ### Running HBase
-Run the startup script.
+Run the startup script. Sudo is necessary because of the creation/deletion of temporary folders.
     sudo {hbase-home}/bin/start-hbase.sh
 If the startup was successful, a message is logged to standard output showing that HBase started successfully. To confirm, run:
     ps -af | grep hbase
@@ -58,3 +58,8 @@ or check the status at http://{install-machine}:60010 (60010 is the default port
 To shutdown HBase, run 
    sudo {hbase-home}/bin/stop-hbase.sh
 If you update any configurations, you must stop and restart HBase for the changes to take effect.
+
+
+### Running HBase on VirtualBox
+After following the above procedure in your virtual environment, configure the network settings to allow communication to and from HBase. 
+
