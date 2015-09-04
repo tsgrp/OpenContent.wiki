@@ -11,7 +11,7 @@ Extract the tar.gz, navigate to the directory containing hbase-{version}-hadoop2
     tar -zxvf hbase-{version}-hadoop2-bin.tar.gz
 
 ### Required Resources
-Java 6 or higher is required to run HBase. Ensure you have a supported version of Java installed by running:
+Java 6 or higher is required to run HBase. **Note that if you are going to be using HBase with OpenContent, java 7 or higher is required because of Solr indexing**. Ensure you have a supported version of Java installed by running:
 
     java -version
 
@@ -48,6 +48,26 @@ Edit _conf/hbase-site.xml_, which is the main HBase configuration file. At this 
 </configuration>
 ```
 
+Additionally, you may need to modify your local network settings. Use sudo to open /etc/hosts in your editor of choice. You should see a setup like this:
+```
+127.0.0.1 localhost
+127.0.0.1 {hostname}
+
+
+# The following lines are desirable for IPv6 capable hosts
+::1     ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+```
+
+Update {hostname} to be at a different IP than localhost as follows:
+```
+127.0.0.1 localhost
+127.0.1.1 {hostname}
+```
+
 ### Running HBase
 Run the startup script. Sudo is necessary because of the creation/deletion of temporary folders.
     sudo {hbase-home}/bin/start-hbase.sh
@@ -62,4 +82,3 @@ If you update any configurations, you must stop and restart HBase for the change
 
 ### Running HBase on VirtualBox
 After following the above procedure in your virtual environment, configure the network settings to allow communication to and from HBase. 
-
