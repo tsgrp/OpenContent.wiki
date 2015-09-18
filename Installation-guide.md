@@ -103,11 +103,11 @@ OpenContent is installed into Alfresco as an embedded sub-system:
   - `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
 1. Verify the original alfresco.war in the ${alfresco.home}/tomcat/webapps directory was backed up to a file named alfresco.war-1234567890123.bak and a file called alfresco.war exists with a date modified of today.
 
-1. Edit the web.xml directly inside the new alfresco.war, adding servlet mappings to OC's REST API:
-    * Open ${alfresco.home}/tomcat/webapps/alfresco.war/WEB-INF/web.xml.
-    * After the other `<servlet>`, add the following:
+1. Open the web.xml directly inside the new alfresco.war, and verify that OC's REST API was added to the servlet mappings:
+  * Open `${alfresco.home}/tomcat/webapps/alfresco.war/WEB-INF/web.xml`
+  * Verify the OpenContent servlet was added::
 
-        ```html
+        ```xml
         <!-- TSG OpenContent -->
         <servlet>
             <servlet-name>OpenContent</servlet-name>
