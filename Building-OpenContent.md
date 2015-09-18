@@ -4,7 +4,7 @@ This guide overviews how to build OpenContent from source into an OpenContent.wa
 **Pull down OpenContent from SVN:**
 * Repo: http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode  - can be placed in C:\Projects\OC\trunk\SourceCode for instance. This will make your SourceCode folder contain both OpenContent and SOAPWebServices folders.
 
-**Required resources:** Java JDK (min version 1.6), Apache Ant, Axis2 version 1.4.1 (exact version required), Apache Tomcat 6.x, Gradle
+**Required resources:** Java JDK (min version 1.6), Apache Tomcat 6.x or above, Gradle
 
 ## Configure Your Build Environment
 To configure your build environment, follow these steps:
