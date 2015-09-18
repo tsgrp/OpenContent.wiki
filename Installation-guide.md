@@ -105,7 +105,7 @@ OpenContent is installed into Alfresco as an embedded sub-system:
 
 1. Open the web.xml directly inside the new alfresco.war, and verify that OC's REST API was added to the servlet mappings:
   * Open `${alfresco.home}/tomcat/webapps/alfresco.war/WEB-INF/web.xml`
-  * Verify the OpenContent servlet was added::
+  * Verify the OpenContent servlet was added:
 
         ```xml
         <!-- TSG OpenContent -->
