@@ -1,6 +1,6 @@
 ## Supported Versions
 ### Document Repository
-The open source download of OpenContent (v2.1) is supported on the following ECM platforms:
+OpenContent (v2.3+) is supported on the following ECM platforms:
 
 ECM Platform | Minimum Version
 --- | ---
@@ -19,11 +19,8 @@ File System / Database | N/A
 ### Java
 OpenContent requires Java 1.6 or above. Consult your repository of choice for more detailed requirements.  For example, Alfresco 4.0 and 4.1 require Java 1.6.  Alfresco 4.2 requires Java 1.7.
 
-## Download
-If you are installing a TSG product that utilizes OpenContent (for example, HPI), you already have the installation files for OpenContent.  However, OpenContent can also be downloaded from our downloads page here: http://www.tsgrp.com/misc/SourceCode.jsp
-
 ## Understand Configuration Files
-Before installing, it's important that you understand how OC is configured.  Please see the [OpenContent Configuration Guide](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files) for more information.
+Before installing OpenContent, it's important that you understand how OC is configured.  Please see the [OpenContent Configuration Guide](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files) for more information.
 
 ## Memory Requirements
 JVM tuning can be a balancing act and ultimately depends on the expected server load and the number of running applications.  One thing to keep in mind when tuning OpenContent's JVM is that OC typically needs a higher PermGen space in the JVM due to the number of loaded classes.  We typically recommend that 256 MB are set aside for PermGen space and at least 1GB of total heap space.  2GB is required based on server load or if OpenContent is deployed along with other applications on the same server such as HPI and/or Apache Solr.  Some example settings from Tomcat:
@@ -63,18 +60,20 @@ Note that for Alfresco on Windows, you cannot edit the `CATALINA_OPTS` directly.
 1. Click OK 
 
 ## Documentum Install
-Before installing OpenContent, you must update configurations based on your environment.  Open the OpenContent.war file using a Zip viewer such as 7-zip and edit the following files.  Alternatively, you can explode the war file, edit the configuration files, and then re-create the war file.  Here are the files you must update:
+Before installing OpenContent, you must [build OpenContent](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent) based the target environment.  TSG typically performs this task for our clients.  The build will generate the necesary deployment files (a WAR file, or an AMP file for Alfresco).  
 
-- WEB-INF/classes/dfc.properties
-  - Update the docbroker and global registry information
-- WEB-INF/classes/project-placeholders.properties
-  - Inspect the dctm-defaults.properties file.  Override any values that are not consistent with your environment in the project-placeholders.properties.  You must override the following properties:
+After building, verify the following properties:
+
+- `WEB-INF/classes/dfc.properties`
+  - Verify the docbroker and global registry information
+- `WEB-INF/classes/project-placeholders.properties` and `WEB-INF/classes/override-placeholders.properties` 
+  - Verify that properties from `dctm-defaults.properties` are overridden properly.  Remember that the override-placeholders has precedence over project-placeholders.  You must override the following properties:
     - Email server information: smtpServer, emailUser, emailPassword
     - dctm.dictionary.*
 
 [Click here](https://github.com/tsgrp/OpenContent/wiki/Encrypting-a-Password) for instructions on how to encrypt passwords.
 
-Inspect other properties files.  Ensure that defaults not overridden in your project-placeholders.properties file are valid.  If any are not valid, override the property.
+Inspect other properties files.  Ensure that defaults not overridden in your `project-placeholders.properties` or `override-placholders.properties` files are valid.  If any are not valid, override the property and rebuild.
 
 To install OpenContent for Documentum, simply deploy the OpenContent.war file to your Java application server of choice.  Using Apache Tomcat as an example:
 
@@ -96,9 +95,9 @@ To manage formats in the repository, login to DA as a repository administrator (
 ## Alfresco Install
 OpenContent is installed into Alfresco as an embedded sub-system:
 
-1. Copy tsgrp-opencontent.amp from the Open Source download to ${alfresco.home}/amps folder.
+1. Copy `tsgrp-opencontent.amp` from the Open Source download to `${alfresco.home}/amps` folder.
 1. Shutdown Alfresco server.
-1. Delete the ${alfresco.home}/tomcat/webapps/alfresco directory, or archive it to another location outside the webapps folder.
+1. Delete the `${alfresco.home}/tomcat/webapps/alfresco` directory, or archive it to another location outside the webapps folder.
 1. Navigate to the ${alfresco.home} directory. Open a command prompt at this location.
 1. Run the command: 
   - `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
@@ -126,9 +125,8 @@ OpenContent is installed into Alfresco as an embedded sub-system:
         </servlet-mapping>
         <!-- End TSG OpenContent -->
         ```
-1. Navigate to the ${alfresco.home}/tomcat/webapps/alfresco/WEB-INF/classes folder
-    - project-placeholders.properties. You must override the following properties:
+1. Navigate to the `${alfresco.home}/tomcat/webapps/alfresco/WEB-INF/classes` folder
+    - `project-placeholders.properties` and `override-placholders.propertes` (remember that override-placeholders has precedence). Verify the following properties:
         - Email server information: smtpServer, emailUser, emailPassword
-    - If the AMP does not include a project-placeholders.properties.  Create one, or use the override-placeholders.properties file instead
 1. If you're only installing OpenContent, start the Alfresco server.  If you're installing HPI and/or OpenAnnotate to the Alfresco server, continue on with the HPI/OA installation. 
   - The next step for the HPI/OA install would be to stop the server, so there's no point in starting it up, just to immediately stop it.
