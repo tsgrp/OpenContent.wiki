@@ -78,7 +78,7 @@ Inspect other properties files.  Ensure that defaults not overridden in your `pr
 To install OpenContent for Documentum, simply deploy the OpenContent.war file to your Java application server of choice.  Using Apache Tomcat as an example:
 
 1. Stop Tomcat
-1. Place the OpenContent.war file in the ${tomcat.home}/webapps folder
+1. Place the OpenContent.war file in the `${tomcat.home}/webapps` folder
 1. Start Tomcat
 
 ### Documentum Formats
