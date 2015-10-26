@@ -150,3 +150,39 @@ To give OC access to your local configs, ensure the following are defined in you
      config.dictionaryFile={path to HPI ObjectTypeConfig}
      config.requiredAttrsFile={path to requiredAttrs.json in your OpenContent}
      restConfigService.rootpath={path to HPI configs folder}
+
+
+
+**HBase Administrator  REST Tools**
+
+Note that all of the following endpoints require a valid ticket from as session linked to the HBase Administrator Superuser and a UTC timestamp key generated within 15 minutes of the current time.
+
+- Environment Setup
+    * Overview: creates all default and configured objects in HBase and indexes them in solr. Sets up ACL table, groups table (conditionally), root folder, wizard folders, basic document folder structure, and all HPI and Insurance trac folders. If these tables already exist, they will first be dropped then recreated. 
+   * URL: /hbase/setupHBaseEnvironment 
+
+- Update ACLs
+    * Overview: Updates the ACL table based on the configs. Since ACLs are properties on all objects, it then updates the ACL properties on all objects in the Documents table to reflect the new ACL config. 
+    * URL: /hbase/updateAcls
+
+- Reindex Solr
+    * Overview: Reindexes solr. Useful if solr table becomes out of sync with hbase, as this will read all objects in hbase and recreate them in solr. Optionally drops solr table first, otherwise overwrites as the process goes along. Drop is better if there is spare data that won't be touched if simply overriding, but will make solr unavailable for the duration of the reindex.
+    * URL: /hbase/reindexSolr
+    * Additional Parameters:
+        - dropSolrTable: boolean that determines whether to clear out solr first, or simply overwrite each object as it is encountered in HBase.
+     
+- Create folder
+    * Overview: Helper method to create a folder by name in the path specified.
+    * URL: /hbase/createFolder
+    * Additional Parameters:
+        - name: Name of the folder to be created
+        - path: Path to create folder at. If empty or "/", folder will be created in root.
+
+- Create all folders required by Active Wizard 
+    * Overview: Sets up Wizard folder structure so that a Page set can be created in Wizard Admin successfully, or be uploaded using the Page Set Archiver. 
+    * URL: /hbase/wizard/createWizardFolders
+
+- Generate timestamp key
+    * Overview: Helper to get the current UTC time that can be used for the "key" parameter in all the endpoints above. Expires after 15 minutes to prevent accidental re-requests by the administrator.
+    * URL: /hbase/generateKey
+
