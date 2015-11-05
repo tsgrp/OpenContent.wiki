@@ -49,7 +49,7 @@ Linux:
 export CATALINA_OPTS="$CATALINA_OPTS -Xms256m -Xmx4096m -XX:MaxPermSize=256m"
 ```
 
-Note that in the second option above, we did not increase the MaxPermSize.  This is because the PermGen space only needs to be large enough to hold the loaded classes.  Adding more PermGen space will only waste heap space.
+Note that in the 4GB examples above, we did not increase the MaxPermSize over the 2GB examples.  This is because the PermGen space only needs to be large enough to hold the loaded classes.  Adding more PermGen space will only waste heap space.
 
 Note that for Alfresco on Windows, you cannot edit the `CATALINA_OPTS` directly.  You must modify the service properties by following these steps:
 
