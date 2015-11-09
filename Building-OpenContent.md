@@ -1,35 +1,40 @@
-This guide overviews how to build OpenContent from source into an OpenContent.war.  Note that for Alfresco, you do not build an OpenContent.war file - OpenContent is deployed as an [Alfresco subsystem](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent-as-an-Alfresco-Subsystem).
+This guide overviews how to build OpenContent from source into an OpenContent.war.  Note that for Alfresco, you do not build an OpenContent.war file - OpenContent is an [Alfresco subsystem](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent-as-an-Alfresco-Subsystem) deployed via an AMP file.
 
 ## Source
 **Pull down OpenContent from SVN:**
-* Repo: http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode  - can be placed in C:\Projects\OC\trunk\SourceCode for instance. This will make your SourceCode folder contain both OpenContent and SOAPWebServices folders.
+* Repo: http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode/OpenContent  - can be placed in C:\Projects\OC\trunk\ for instance.  We will refer to this directory throughout this guide as `$OC_HOME`.
 
 **Required resources:** Java JDK (min version 1.6), Apache Tomcat 6.x or above, Gradle
 
-## Configure Your Build Environment
-To configure your build environment, follow these steps:
+## OC Projects
+OpenContent is not built from the root directory.  Instead, a project folder is created for every OC build and the build originates from this folder.  All projects are either stored in `$OC_HOME/projects/clients` or `$OC_HOME/projects/tsg`.
 
-1. Create a build properties for your machine in the format: build-<COMPUTERNAME>.properties.
-1. Create a setenv for your machine in the format: setenv-<COMPUTERNAME>.bat.  This file is not needed if you have the environment variables configured elsewhere.
+Before moving forward, decide which project you are going to build.  Be sure to talk to an OC technical architect before creating a new project.
+
+## Configure Your Build Environment
+To configure your build environment within your project folder, follow these steps:
+
+1. Create a build properties for your machine in the format: `build-<COMPUTERNAME>.properties`.
+1. Create a setenv for your machine in the format: `setenv-<COMPUTERNAME>.bat`.  This file is not needed for Alfresco builds and is only necessary for non-Alfresco builds if you would like Gradle to automatically deploy the `OpenContent.war` file.
 1. Create an overlay folder for your machine in the 'overlay' folder.  Your overlay folder should have at least a 'classes' subfolder.  After creating, the folder structure should be: ./overlay/${your-overlay-name}/classes.  Alternatively, you can use an existing overlay.
 
 ## Build Properties
-Write your own build-{computername}.properties and setenv-{computername}.bat files using your computer’s given name (e.g., CLIFTON, NEWPORT, OHARE).  The only required property is the overlay property.  Set this value to the overlay you would like to use during the build.  If you do not define an overlay, you must do so at build time with an -Poverlay switch in the gradle command.
+Create your build-{computername}.properties` file using your computer’s given name (e.g., CLIFTON, NEWPORT, OHARE).  In the `.properties` file, the only required property is `overlay`.  Set this value to the overlay you would like to use during the build.  If you do not define an overlay, you must do so at build time with an -Poverlay switch in the gradle command.
 
-You can also define a warBaseName here.  This will tell the build to create a war file with a name other than OpenContent.war.  Note that this setting only works for REST builds.
+You can also define a `warBaseName` property here.  This will tell the build to create a war file with a name other than `OpenContent.war`.
 
 ## Environment Variables
-You must have environment variables set properly for the OC build to work.  Here are the important properties to set:
+Since OC builds with Java, the `javac` command must be accessible on your `PATH`.  For non-Alfresco builds, you must also have a deploy directory set properly in order for the build to be able to automatically deploy the OC war file.  The build looks for an `OC_DEPLOY` environment variable.  Here is an example setenv bat file:
 
-* **OC_ROOT** - should point to the root folder for your OpenContent instance.  This folder should contain the OpenContent and SOAPWebServices folders.
-* **OC_HOME** - should point to your project folder.  If you copy your setenv from another project be sure to update your OC_HOME or you'll end up building your old project unexpectedly!  This can also happen when branching and merging between branches.  If your build seems off, double check your OC_HOME.
-* **OC_DEPLOY** - should point to the folder where you want the OpenContent.war to be deployed to
+```bat
+title OC
+set TOMCAT_HOME=C:\Apache\apache-tomcat-7.0.52
 
-If your build uses SOAP, you must define these additional properties:
+:: Where OC Should be deployed
+set OC_DEPLOY=%TOMCAT_HOME%\webapps
+```
 
-* **AXIS2_HOME**
-* **OC_SOAP_PROJECT** - the path to the SOAP project you'd like to build
-* **OC_SOAP_BUILD_ARGS** - additional build args.  Typically contains the path to the final war file the soap build generates
+A *nix .sh script would be very similar but instead use Unix style scripting.
 
 ## Building OpenContent
 If your project was setup with a build batch file, building OpenContent can be as simple as navigating to the command prompt and typing:
@@ -38,16 +43,23 @@ If your project was setup with a build batch file, building OpenContent can be a
 
 By default, the build-oc script calls the current machine's setenv and then executes the following gradle command:
 
-    gradle -x test clean war deploy
+    gradle -x test clean build war deploy
 
 
 If you would like to run the gradle command directly, there are some other helpful tasks that you may want to use, including:
 
-* jettyRunWar - build and run OC in Jetty
-* assembleAmpConfigs - used for Alfresco
-
-Note that these extra tasks only make sense when building for REST only.  If your project uses a SOAP build, you must build the OC.war via a gradle command and then an Ant build of the SOAP project.  The default build-OC-with-soap.bat script does all this for you.
+* `jettyRunWar` - build and run OC in Jetty
+* `amp` - build OC to an Alfresco AMP.  For the amp target to work properly, the following properties must be set in your build properties file:
+  * `alfrescoHome` - Path to the root Alfresco install directory
+  * `warExplodedDir` - Path to the alfresco webapp directory.  Something like: `C:/Alfresco/Alfresco-4.2.3.1/tomcat/webapps/alfresco`
+  * Note - since these are set in a properties file, remember to use forward slashes (or `\\`) in all path values.
+* `installAmp` - build OC into an Alfresco AMP and install it.  `alfrescoHome` and `warExplodedDir` are also required.
 
 To see all tasks, simply run:
 
     gradle tasks
+
+### Overriding COMPUTERNAME
+By default, the Gradle build assumes that your machine's host name is the computername to use throughout the build.  However, you can override this with a `-P` switch in the build command like this:
+
+    gradle clean build war deploy -Pcomputername=OTHERCOMPNAME
