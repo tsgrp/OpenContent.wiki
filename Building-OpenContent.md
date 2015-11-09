@@ -63,7 +63,7 @@ By default, the Gradle build assumes that your machine's host name is the comput
     gradle clean build war deploy -Pcomputername=OTHERCOMPNAME
 
 ## Project properties
-By default, OpenContent defaults certain version properties:
+By default, OpenContent defaults certain version properties, contained within `$OC_HOME/build-files/build-defaults.properties`:
 
 ```properties
 springVersion=3.0.5.RELEASE
