@@ -49,11 +49,9 @@ By default, the build-oc script calls the current machine's setenv and then exec
 If you would like to run the gradle command directly, there are some other helpful tasks that you may want to use, including:
 
 * `jettyRunWar` - build and run OC in Jetty
-* `amp` - build OC to an Alfresco AMP.  For the amp target to work properly, the following properties must be set in your build properties file:
-  * `alfrescoHome` - Path to the root Alfresco install directory
-  * `warExplodedDir` - Path to the alfresco webapp directory.  Something like: `C:/Alfresco/Alfresco-4.2.3.1/tomcat/webapps/alfresco`
+* `amp` - build OC to an Alfresco AMP.  For the amp target to work properly, you must also include an `alfrescoHome` value your build properties file that points to the path to the root Alfresco install directory.
   * Note - since these are set in a properties file, remember to use forward slashes (or `\\`) in all path values.
-* `installAmp` - build OC into an Alfresco AMP and install it.  `alfrescoHome` and `warExplodedDir` are also required.
+* `installAmp` - build OC into an Alfresco AMP and install it.  `alfrescoHome` is required as well.
 
 To see all tasks, simply run:
 
@@ -63,3 +61,5 @@ To see all tasks, simply run:
 By default, the Gradle build assumes that your machine's host name is the computername to use throughout the build.  However, you can override this with a `-P` switch in the build command like this:
 
     gradle clean build war deploy -Pcomputername=OTHERCOMPNAME
+
+## Project properties
