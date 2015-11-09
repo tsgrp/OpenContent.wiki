@@ -63,3 +63,36 @@ By default, the Gradle build assumes that your machine's host name is the comput
     gradle clean build war deploy -Pcomputername=OTHERCOMPNAME
 
 ## Project properties
+By default, OpenContent defaults certain version properties:
+
+```properties
+springVersion=3.0.5.RELEASE
+dfcVersion=7.1
+alfrescoVersion=4.2.3
+alfrescoHome=C:/Alfresco/alfresco-enterprise-4.2.3
+activitiVersion=5.13-alf-20140107
+```
+
+However, the `build.gradle` in your project can override these properties.  Some notes about this process for core TSG projects:
+
+1. We must build against the Spring version for the lowest version of Alfresco that is supported by OpenContent.  At the time of this writing, that is Alfresco 4.2, so the spring version must be 3.0.5.RELEASE.  This goes for Documnentum and Hbase projects as well since all generic code needs to work on all three ECM platforms.
+1. Similarly, the Activiti version should be set to the version of Activiti that is deployed with alfresco 4.2.
+
+Here are a few examples:
+
+**Alfresco Build for 4.2.3.1**
+```groovy
+...
+project.ext.springVersion = "3.0.5.RELEASE"
+project.ext.alfrescoVersion = "4.2.3.1"
+project.ext.activitiVersion = "5.13-alf-20140708"
+...
+```
+
+**Documentum Build for D6.7 and use Spring 3.1.2**
+```groovy
+...
+project.ext.springVersion = "3.1.2.RELEASE"
+project.ext.dfcVersion = "6.7.sp1"
+...
+```
