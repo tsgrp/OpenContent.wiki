@@ -31,10 +31,15 @@ In order to use the ImageMagick transformation service, you need to first instal
 
 For Linux / Unix environments, it is generally better to compile ImageMagick from source. You can download ImageMagick's source [here](http://www.imagemagick.org/script/binary-releases.php#unix).  To unpackage and build the ImageMagick source, run the following commands:
 `sudo tar xvzf ImageMagick.tar.gz`
+
 `sudo rm –rf ImageMagick.tar.gz`
+
 `cd ImageMagick-6.9.2-6`
+
 `sudo ./configure --prefix=/opt/ImageMagick-6.9.2-6`
+
 `sudo make`
+
 `sudo make install`
 
 
