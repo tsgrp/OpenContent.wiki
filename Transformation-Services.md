@@ -29,6 +29,15 @@ Update your project's `build.gradle` file to include the appropriate module. It 
 
 In order to use the ImageMagick transformation service, you need to first install the software. Download the latest version [here](http://www.imagemagick.org/script/binary-releases.php#windows). After the download completes, install the ImageMagick software and verify the installation was successfully by following the verification steps on the ImageMagick downloads page.
 
+For Linux / Unix environments, it is generally better to compile ImageMagick from source. You can download ImageMagick's source [here](http://www.imagemagick.org/script/binary-releases.php#unix).  To unpackage and build the ImageMagick source, run the following commands:
+•	sudo tar xvzf ImageMagick.tar.gz
+•	sudo rm –rf ImageMagick.tar.gz
+•	cd ImageMagick-6.9.2-6
+•	sudo ./configure --prefix=/opt/ImageMagick-6.9.2-6
+•	sudo make
+•	sudo make install
+
+
 ImageMagick relies on the Ghostscript software for rendering PDF documents into images files, so the Ghostscript software must be downloaded and installed as well. You can download the Ghostscript software [here](http://www.ghostscript.com/download/gsdnld.html).
 
 #### ImageMagick Configuration Options
