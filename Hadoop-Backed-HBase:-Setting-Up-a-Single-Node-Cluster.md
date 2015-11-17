@@ -30,7 +30,7 @@ Once you are logged on as your desired user, configure SSH access to localhost. 
 
     $ ssh-keygen -t rsa -P ""
 
-When asked to enter a file in which to save the key, enter /home/<username>/.ssh/id_rsa. Using the generate key, enable SSH access to the local machine by running:
+When asked to enter a file in which to save the key, enter /home/username/.ssh/id_rsa. Using the generate key, enable SSH access to the local machine by running:
 
     $ cat /home/<username>/.ssh/id_rsa.pub >> /home/<username>/.ssh/authorized_keys
 
