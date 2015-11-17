@@ -109,7 +109,7 @@ Update the following files:
 
     export JAVA_HOME=/path/to/java/install
 
-{hbase-home}/conf/hbase-env.sh
+{hbase-home}/conf/hbase-site.xml
 
     <configuration>
         <property>
