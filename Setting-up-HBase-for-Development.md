@@ -71,7 +71,7 @@ Additionally, you will need to set up a SOLR instance. The status of the Hadoop 
 
 Pull down a branch of OpenContent. The two TSG default HBase projects are hbase and wizardHBase. Build and deploy one of these, or create a client HBase project. Ensure that the following properties are configured in your override-placeholders.properties file:
 
-     solr.solrUr={your solr url}
+     solr.solrUrl={your solr url}
      hbase.host={hbase server ip}
      hbase.port={hbase port}
 
