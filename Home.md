@@ -1,4 +1,4 @@
-Welcome to the OpenContent wiki!
+## OpenContent 2.3 Wiki ##
 
 ## Official Documentation
 [[Installation Guide]]
