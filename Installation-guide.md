@@ -130,3 +130,8 @@ OpenContent is installed into Alfresco as an embedded sub-system:
         - Email server information: smtpServer, emailUser, emailPassword
 1. If you're only installing OpenContent, start the Alfresco server.  If you're installing HPI and/or OpenAnnotate to the Alfresco server, continue on with the HPI/OA installation. 
   - The next step for the HPI/OA install would be to stop the server, so there's no point in starting it up, just to immediately stop it.
+
+### Alfresco Install Notes
+By default, alfresco allows users to be created on the fly if a client tries to access a user that doesn't exist.  Typically this is not desired.  It is recommended to disable this feature by making the following update in `alfresco-global.properties`:
+
+`create.missing.people=false`
