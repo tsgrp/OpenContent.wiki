@@ -15,6 +15,8 @@ Java 6 or higher is required to run HBase. Ensure you have a supported version o
 
     java -version
 
+*Additionally, as of now only Tomcat 8 can successfully deploy HBase-backed OC/HPI. See [this issue.](https://github.com/tsgrp/OpenContent/issues/74)
+
 ### Configuration
 For HBase 0.98.5 and later, you are required to set the JAVA_HOME environment variable before starting HBase. Prior to 0.98.5, HBase attempted to detect the location of Java if the variables was not set. Open _hbase-{version}-hadoop2/conf/hbase-env.sh_ and uncomment the line starting with `export JAVA_HOME`.
 
