@@ -6,3 +6,6 @@ The goal of this wiki entry is to provide an "if this, try that" style reference
 ## Server Reboots
 
 
+* Zombie Zoo
+* Hadoop Safemode Enabled
+* HBase Out of Memory
