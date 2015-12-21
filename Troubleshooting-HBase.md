@@ -2,6 +2,7 @@
 The goal of this wiki entry is to provide an "if this, try that" style reference guide for developers working with HBase and Hadoop. There has so far been no Ultimate Troubleshooting Guide, and these suggestions have been rounded up from the depths forums, articles, and Stackoverflow. It is compiled from experience in hopes of saving time in the future. Please continue to expand as issues are encountered and resolved!
 
 ### General
+- Java/Tomcat incompatibilities?
 
 ### Server Reboots
 This section covers issues encountered after server reboots. Generally, one should experience far fewer difficulties after a safe, deliberate reboot than after a "power outage" type scenario. 
@@ -63,4 +64,6 @@ Navigate to HADOOP_HOME/bin and run:
 For more information, [click here](http://stackoverflow.com/questions/15803266/name-node-is-in-safe-mode-not-able-to-leave).
 
 Restart HBase. You should be able to examine tables in the shell.
-* HBase Out of Memory
+
+
+** HBase Out of Memory **
