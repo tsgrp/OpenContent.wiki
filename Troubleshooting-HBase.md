@@ -5,7 +5,7 @@ The goal of this wiki entry is to provide an "if this, try that" style reference
 - Java/Tomcat incompatibilities?
 
 ### Server Reboots
-This section covers issues encountered after server reboots. Generally, one should experience far fewer difficulties after a safe, deliberate reboot than after a "power outage" type scenario. 
+This section covers issues encountered after server reboots. Generally, one should experience far fewer difficulties after a safe, deliberate reboot than after a "power outage" type scenario. The most severe issues happen after the entire cluster is taken down. 
 
 **Zombie Zookeeper Tables**
 
@@ -29,6 +29,61 @@ Remove the zombie tables by calling "rmr" while still in the Zookeeper client.
 > rmr /hbase/table/TABLE_NAME
 ```
 Don't worry about removing the meta tables - they will resolve themselves. For more information [click here](http://arnon.me/2013/01/killing-hbase-zombie-table/).
+
+
+
+**Messed up Namenode**
+
+Symptoms:
+
+- Running "jps" after Hadoop startup shows the NameNode hasn't started up
+```
+> jps
+5961 Jps
+5014 DataNode
+5288 SecondaryNameNode
+```
+
+Confirmation:
+
+- The hadoop-{user}-namenode-{SEVER}1.log shows the following stacktrace:
+```
+org.apache.hadoop.hdfs.server.common.InconsistentFSStateException: Directory /tmp/hadoop-hduser/dfs/name is in an inconsistent state: storage directory does not exist or is not accessible.
+        at org.apache.hadoop.hdfs.server.namenode.FSImage.recoverStorageDirs(FSImage.java:314)
+        at org.apache.hadoop.hdfs.server.namenode.FSImage.recoverTransitionRead(FSImage.java:202)
+        at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.loadFSImage(FSNamesystem.java:1022)
+        at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.loadFromDisk(FSNamesystem.java:741)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.loadNamesystem(NameNode.java:538)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.initialize(NameNode.java:597)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.<init>(NameNode.java:764)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.<init>(NameNode.java:748)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.createNameNode(NameNode.java:1441)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.main(NameNode.java:1507)
+2015-12-21 12:49:48,340 INFO org.mortbay.log: Stopped HttpServer2$SelectChannelConnectorWithSafeStartup@0.0.0.0:50070
+2015-12-21 12:49:48,341 INFO org.apache.hadoop.metrics2.impl.MetricsSystemImpl: Stopping NameNode metrics system...
+2015-12-21 12:49:48,341 INFO org.apache.hadoop.metrics2.impl.MetricsSystemImpl: NameNode metrics system stopped.
+2015-12-21 12:49:48,341 INFO org.apache.hadoop.metrics2.impl.MetricsSystemImpl: NameNode metrics system shutdown complete.
+2015-12-21 12:49:48,341 FATAL org.apache.hadoop.hdfs.server.namenode.NameNode: Failed to start namenode.
+org.apache.hadoop.hdfs.server.common.InconsistentFSStateException: Directory /tmp/hadoop-hduser/dfs/name is in an inconsistent state: storage directory does not exist or is not accessible.
+        at org.apache.hadoop.hdfs.server.namenode.FSImage.recoverStorageDirs(FSImage.java:314)
+        at org.apache.hadoop.hdfs.server.namenode.FSImage.recoverTransitionRead(FSImage.java:202)
+        at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.loadFSImage(FSNamesystem.java:1022)
+        at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.loadFromDisk(FSNamesystem.java:741)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.loadNamesystem(NameNode.java:538)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.initialize(NameNode.java:597)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.<init>(NameNode.java:764)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.<init>(NameNode.java:748)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.createNameNode(NameNode.java:1441)
+        at org.apache.hadoop.hdfs.server.namenode.NameNode.main(NameNode.java:1507)
+2015-12-21 12:49:48,343 INFO org.apache.hadoop.util.ExitUtil: Exiting with status 1
+2015-12-21 12:49:48,344 INFO org.apache.hadoop.hdfs.server.namenode.NameNode: SHUTDOWN_MSG:
+/************************************************************
+SHUTDOWN_MSG: Shutting down NameNode at TSGDEMOHBASE1/216.80.51.12
+************************************************************/
+(END)
+```
+
+Cure:
 
 
 
@@ -56,7 +111,9 @@ Diagnosis:
 Tail the hbase logs. Either your regionserver or hmaster logs should be throwing a SafeModeException.
 
 Cure: 
-Navigate to HADOOP_HOME/bin and run:
+
+- ** If you have data you care about: **
+- ** If you DO NOT have data you care about: **
 
 ```
 > ./hdfs dfsadmin -safemode leave
