@@ -49,6 +49,8 @@ Welcome to the OpenContent wiki!
 
 [[Setting up HBase for Development]]
 
+[[Troubleshooting HBase]]
+
 ## Basics
 [[OpenContent Source Folder Structure]]
 
