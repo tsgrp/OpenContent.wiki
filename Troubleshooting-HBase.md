@@ -4,8 +4,23 @@ The goal of this wiki entry is to provide an "if this, try that" style reference
 ## General
 
 ## Server Reboots
-
+This section covers issues encountered after server reboots. Generally, one should experience far fewer difficulties after a safe, deliberate reboot than after a "power outage" type scenario. 
 
 * Zombie Zoo
+
+Symptoms: 
+- You have just reformatted your hadoop namenode (aka you ran ./HADOOP_HOME/bin/hdfs namenode -format) and wiped away any tables you had for a clean slate.
+- Attempting to recreate the table gives an error that the table exists. 
+- Attempting to delete the table gives an error that the table does not exist.
+- Running the OC setup environment script hangs forever.
+Diagnosis:
+
+Cure:
+
 * Hadoop Safemode Enabled
+
+Symptoms:
+Diagnosis:
+Cure:
+
 * HBase Out of Memory
