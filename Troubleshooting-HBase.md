@@ -1,12 +1,12 @@
-## Overview
+### Overview
 The goal of this wiki entry is to provide an "if this, try that" style reference guide for developers working with HBase and Hadoop. There has so far been no Ultimate Troubleshooting Guide, and these suggestions have been rounded up from the depths forums, articles, and Stackoverflow. It is compiled from experience in hopes of saving time in the future. Please continue to expand as issues are encountered and resolved!
 
-## General
+### General
 
-## Server Reboots
+### Server Reboots
 This section covers issues encountered after server reboots. Generally, one should experience far fewer difficulties after a safe, deliberate reboot than after a "power outage" type scenario. 
 
-### Zombie Zookeeper Tables
+**Zombie Zookeeper Tables**
 
 Symptoms: 
 - You have just reformatted your hadoop namenode (aka you ran ./HADOOP_HOME/bin/hdfs namenode -format) and wiped away any tables you had for a clean slate.
@@ -29,7 +29,9 @@ Remove the zombie tables by calling "rmr" while still in the Zookeeper client.
 ```
 Don't worry about removing the meta tables - they will resolve themselves. For more information [click here](http://arnon.me/2013/01/killing-hbase-zombie-table/).
 
-* Hadoop Safemode Enabled
+
+
+**Hadoop Safemode Enabled**
 
 Symptoms: 
 - OC Hangs somewhere in the Spring Bean init
