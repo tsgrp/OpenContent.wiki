@@ -58,6 +58,7 @@ Navigate to HADOOP_HOME/bin and run:
 ```
 > ./hdfs dfsadmin -safemode leave
 ```
+For more information, [click here](http://stackoverflow.com/questions/15803266/name-node-is-in-safe-mode-not-able-to-leave).
 
 Restart HBase. You should be able to examine tables in the shell.
 * HBase Out of Memory
