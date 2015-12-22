@@ -19,7 +19,7 @@ Diagnosis:
  - Run Zookeeper client to confirm that Zookeeper is holding on the the tables that were deleted in HBase.
 ```
 ./hbase zkCli
-> ls /hbase table
+> ls /hbase/table
 ```
  - Should show your non-existent tables in the list.
 
