@@ -21,34 +21,54 @@ Java 6 or higher is required to run HBase. Ensure you have a supported version o
 For HBase 0.98.5 and later, you are required to set the JAVA_HOME environment variable before starting HBase. Prior to 0.98.5, HBase attempted to detect the location of Java if the variables was not set. Open _hbase-{version}-hadoop2/conf/hbase-env.sh_ and uncomment the line starting with `export JAVA_HOME`.
 
 Edit _conf/hbase-site.xml_, which is the main HBase configuration file. At this time, you only need to specify the directory on the local filesystem where HBase and Zookeeper write data. The following configuration will store HBase’s data in the hbase directory, in the home directory of the user called testuser. Paste the <property> tags beneath the <configuration> tags, which should be empty in a new HBase install.
-```xml
+
+*hdfs-site.xml*
+
+```
 <configuration>
   <property>
-    <name>hbase.rootdir</name>
-    <value>file:///home/testuser/hbase</value>
+    <name>dfs.name.dir</name>
+    <value>/hadoopstorage/name/</value>
+  </property>
+
+  <property>
+    <name>dfs.data.dir</name>
+    <value>/hadoopstorage/data/</value>
   </property>
   <property>
-    <name>hbase.master</name>
-    <value>{hostname}:60000</value>
-  </property>
-  <property>
-    <name>hbase.master.port</name>
-    <value>60000</value>
-  </property>
-  <property>
-    <name>hbase.zookeeper.property.dataDir</name>
-    <value>/home/administrator/hbase-0.98.8-hadoop2/zookeeper</value>
-  </property>
-  <property>
-    <name>hbase.zookeeper.property.clientPort</name>
-    <value>{port}</value>
-  </property>
-  <property>
-    <name>hbase.zookeeper.quorum</name>
-    <value>{hostname},{hostname}:{port}</value>
-  </property>
+    <name>dfs.replication</name>
+    <value>2</value>
+    <description>
+      Default block replication.
+      The actual number of replications can be specified when the file is created.
+      The default is used if replication is not specified in create time.
+    </description>
+  </property> 
 </configuration>
 ```
+
+*core-site.xml*
+
+```
+<configuration>
+    <property>
+        <name>fs.defaultFS</name>
+        <value>hdfs://master:8020</value>
+    </property>
+</configuration>
+```
+
+**Note:** the HDFS filesystem is exposed at 8020 (not 9000) as of hadoop-hadoop-2.5.2
+
+$HADOOP_HOME/etc/hadoop/masters
+
+    master <-- this is confiured in the /etc/hosts file
+
+
+$HADOOP_HOME/etc/hadoop/slaves
+
+    master <-- this is confiured in the /etc/hosts file
+    slave <-- this is confiured in the /etc/hosts file 
 
 ### Running HBase
 Run the startup script.
