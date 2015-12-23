@@ -124,3 +124,24 @@ Restart HBase. You should be able to examine tables in the shell.
 
 
 ** HBase Out of Memory **
+
+** Multi-Node Hadoop **
+Symptoms: 
+
+curl hadoop-master:8020 : Connection Refused
+
+Diagnosis: 
+
+For the HDFS filesystem to be exposed to other Hadoop nodes, the /etc/hosts file must look something like this:
+
+```
+72.17.0.2       zookeeper
+172.17.0.9      slave
+172.17.0.7      master
+```
+
+*NOTE:* even when on the master Hadoop machine, master must point to the fully qualified machine, NOT localhost. 
+
+Now when running ./sbin/start-dfs.sh the dashboard should look like this:
+
+TODO: add datanodes snapshot
