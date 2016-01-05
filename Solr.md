@@ -9,7 +9,7 @@ For troubleshooting or additional information, visit https://wiki.apache.org/sol
 1. Rename war file to solr.war
 1. To enable SLF4J and log4j, copy the jars from {solr-zip}/example/lib/ext into your tomcat's lib directory {tomcat-home}/lib.
 To enable extra plugins, copy the jars from the {solr-zip}/contrib/extraction/lib (each folder in the contrib directory enables a different plugin) to the {solr-home}/collection1/lib folder.
-1. Copy the logging config from {solr-zip}/example/resources/log4j.properties {solr-home}/collection1/lib. Edit the configuration file for your preferred log destination.
+1. Copy the logging config from {solr-zip}/example/resources/log4j.properties to {solr-home}/collection1/lib. Edit the configuration file for your preferred log destination.
 1. Start and stop the Tomcat by running, allowing for a full deploy of the solr.war.
 1. In {tomcat-home}/webapps/solr/WEB-INF/web.xml, uncomment the <env-entry> and update the <env-entry-value> reflect the location of your {solr-home}.
 1. Save the web.xml and restart the tomcat.
