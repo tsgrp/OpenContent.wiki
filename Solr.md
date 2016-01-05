@@ -43,7 +43,7 @@ Alter the "type" field from "string" to "ci_string" which is the name of the fie
 
 # When Using OM to Migrate Docs to SOLR
 
- Build the OM code by running 'ant clean distDctm distPuma distSolr' in the OM code directory after creating & running a setenv-COMPUTER-NAME. More detailed information can be found here: https://github.com/tsgrp/OpenMigrate/wiki/Building-OpenMigrate.
+ Build the OM code by running 'ant clean distDctm distPuma distSolr' in the OM code directory after creating & running a setenv-COMPUTER-NAME. For more detailed information on <a href="https://github.com/tsgrp/OpenMigrate/wiki/Building-OpenMigrate">building OM click here</a>.
 
 **In the OM project:**
 
