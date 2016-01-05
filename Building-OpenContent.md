@@ -97,3 +97,10 @@ project.ext.springVersion = "3.1.2.RELEASE"
 project.ext.dfcVersion = "6.7.sp1"
 ...
 ```
+
+**Solr Build for 5.3.1**
+```groovy
+...
+project.ext.springVersion = "3.0.5.RELEASE"
+...
+```
