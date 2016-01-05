@@ -43,8 +43,7 @@ Alter the "type" field from "string" to "ci_string" which is the name of the fie
 
 # When Using OM to Migrate Docs to SOLR
 
- Build the OM code by running 'ant clean distDctm distPuma distSolr' in the OM code directory after creating & running a setenv-COMPUTER-NAME. For more detailed information on <a href="https://github.com/tsgrp/OpenMigrate/wiki/Building-OpenMigrate">building OM click here</a>.
-
+<a href="https://github.com/tsgrp/OpenMigrate/wiki/Building-OpenMigrate">Build the OM code</a> by running 'ant clean distDctm distPuma distSolr' in the OM code directory after creating & running a setenv-COMPUTER-NAME.
 **In the OM project:**
 
 1. In ctx-placeholders-overlay.properties update the source connection info, SQL Database Attributes to the correct values, queuePopulatorQueryString to return the correct docs to migrate, and solrURL to http://localhost:8080/solr
