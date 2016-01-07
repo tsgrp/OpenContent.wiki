@@ -1,5 +1,5 @@
 Visit this page for more information on [Apache Solr installation](https://cwiki.apache.org/confluence/display/solr/Getting+Started).
-*Note: Despite Linux commands being displayed in the reference wiki, logic is still applicable for both Linux and Wiki.*
+*Note: Despite Linux commands being displayed in the reference wiki, logic is still applicable for both Linux and Windows.*
 
 1. Download solr zip from one of the mirrors [here](https://www.apache.org/dyn/closer.cgi/lucene/solr/). 
 
