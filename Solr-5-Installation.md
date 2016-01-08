@@ -7,7 +7,7 @@ Visit this page for more information on [Apache Solr installation](https://cwiki
 
 1. Extract the contents of the zip file onto your machine. This file path will be referred to as {solrHome}.
 
-1. Navigate to the `bin` directory and open a new command prompt from there. Start solr using the `solr start -e schemaless` to use with project without a modified schema or the `solr start` command to use with projects with a modified schema.
+1. Navigate to the `bin` directory and open a new command prompt from there. Start solr using the `solr start` command.
 
 1. Verify that you can navigate to the following URL: `http://localhost:8983`.
 
