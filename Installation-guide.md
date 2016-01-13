@@ -5,7 +5,7 @@ OpenContent (v2.3+) is supported on the following ECM platforms:
 ECM Platform | Minimum Version
 --- | ---
 EMC Documentum | 6.5 and above
-Alfresco | 4.2.0
+Alfresco | 4.2.3
 
 However, TSG can build OpenContent for our clients running:
 
