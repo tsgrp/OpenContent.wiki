@@ -12,13 +12,13 @@ Alfresco has three built-in audit data producers:
 
 This post will show you how to configure the Alfresco-access audits and send them to the ocAudit application so they will be accessible by HPI and the Alfresco Share dashlet
 
-# Configuring Alfresco-Access Audits
-## Configuring the oc-audit.xml
+## Configuring Alfresco-Access Audits
+### Configuring the oc-audit.xml
 The first step is to configure the ocAudit application to accept alfresco-access audits. If you have installed the OpenContent amp, the oc-audit.xml should already be configured and installed. It can be found at `${alfrescoHome}/tomcat/webapps/alfresco/WEB-INF/classes/alfresco/extension/audit`. The oc-audit.xml is configured with all possible alfresco-access audit pathmappings, so all data for an enabled event will be stored in the audit.
 
 If you would like to enable Login/Logout audits, copy the oc-audit.xml into your overlay and uncomment the "login", "loginFailure", and "logout" AuditPath configurations.  
 
-## Enabling and Configuring Alfresco-access audits
+### Enabling and Configuring Alfresco-access audits
 Once the oc-audit.xml has been configured to accept all alfresco-access audits, we can apply a filter to only capture what we are interested in. To configure auditing, add the following to your alfresco-global.properties file.
 
 ```
@@ -47,7 +47,7 @@ Filters include:
 * transaction.action - specifies what actions will and won't be audited
   - Example: All actions except for READ events will be audited
 
-# List of Audit Events
+## List of Audit Events
 Below is a list of some (not all) audit events that are eligible to be enabled/disabled on the transaction.action property of the alfresco-global.properties file:
 * READ
 * MOVE
@@ -62,7 +62,7 @@ Below is a list of some (not all) audit events that are eligible to be enabled/d
 * updateNodeProperties
 
 
-# Accessing the ocAudit Application
+## Accessing the ocAudit Application
 Alfresco contains REST endpoints that allow administrators to access the contents of audit applications, including the ocAudit. The list of REST endpoints can be found at `<HOSTNAME>:<PORT>/alfresco/service/index/package/org/alfresco/repository/audit`
 
 
