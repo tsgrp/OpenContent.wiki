@@ -67,3 +67,11 @@ Alfresco contains REST endpoints that allow administrators to access the content
 
 
 For more information regarding Alfresco Audits, please visit the [Alfresco Audit Documentation Page](http://docs.alfresco.com/5.0/concepts/audit-intro.html)
+
+
+## Configuring Action Audits in HPI
+### Configuring new Action Audits
+This section will discuss the steps for creating the Advanced Properties Audit slider in the action configs using the module and template, updating/creating and configuring an action executer for the action, and creating override properties for the event name and description.
+### Configuring existing Action Audits
+#### Enable/Disable Action Audit
+Audits are enabled/disabled on an individual action basis. To toggle the configuration, open your config (stage or search), open your module, and edit/add and edit your action. A toggle should appear in the Advanced Properties section of the action. Enabling the action audit will tell OC to generate audits when this action is executed. Disabling the action audit will tell OC not to generate audits when the action is executed (Note: the action exectuer itself will still be run, but the audit generation code will not be executed). 
