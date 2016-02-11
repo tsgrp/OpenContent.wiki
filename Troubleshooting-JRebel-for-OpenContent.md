@@ -81,7 +81,7 @@ In the short term, you can either deal with the behavior running multiple times 
 ```
 
 ## OpenContent is failing all the sudden - what's going on?
-When developing with JRebel it's important to remember that the OC projects in your `rebel.xml` are always loaded from where your IDE is placing them.  Because of this, **it doesn't matter what's in the oc-\*.jar file** in `WEB-INF/classes`.  If OC stops working all of the sudden, try these common fixes:
+When developing with JRebel it's important to remember that the OC projects in your `rebel.xml` are always loaded from where your IDE is placing them.  Because of this, **it doesn't matter what's in the OC jar files** on the server in `WEB-INF/classes`.  If OC stops working all of the sudden, try these common fixes:
 
 ### Rebuild your IDE workspace
 Clean and refresh your Eclipse or IntelliJ workspace.  Ensure that eclipse has the latest build.  If you come in to the office, pull the latest from SVN, build OC and start Tomcat with JRebel, odd things can happen.  Remember to refresh your IDE workspace after every svn:update.
