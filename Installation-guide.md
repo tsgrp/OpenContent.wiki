@@ -97,10 +97,12 @@ OpenContent is installed into Alfresco as an embedded sub-system:
 
 1. Build the `tsgrp-opencontent.amp` from source.  See [[Building OpenContent]].  TSG typically executes this task for our clients.
 1. Shutdown Alfresco server.
-1. Delete the `${alfresco.home}/tomcat/webapps/alfresco` directory, or archive it to another location outside the webapps folder.
-1. Navigate to the ${alfresco.home} directory. Open a command prompt at this location.
-1. Run the command: 
-  - `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
+1. Install the OpenContent AMP to the alfresco repository.  This can be done a number of ways:
+  - Run the `apply_amps` script in Alfresco's `bin` folder.  This option will apply _all_ AMPs in the `amps` folder.
+  - Alternatively, you can install the OC AMP only using the mmt jar:
+    - Navigate to the ${alfresco.home} directory. Open a command prompt at this location.
+    - Run the command: 
+      - `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
 1. Verify the original alfresco.war in the ${alfresco.home}/tomcat/webapps directory was backed up to a file named alfresco.war-1234567890123.bak and a file called alfresco.war exists with a date modified of today.
 
 1. Open the web.xml directly inside the new alfresco.war, and verify that OC's REST API was added to the servlet mappings:
