@@ -98,7 +98,7 @@ OpenContent is installed into Alfresco as an embedded sub-system:
 1. Build the `tsgrp-opencontent.amp` from source.  See [[Building OpenContent]].  TSG typically executes this task for our clients.
 1. Shutdown Alfresco server.
 1. Install the OpenContent AMP to the alfresco repository.  This can be done a number of ways:
-  - Run the `apply_amps` script in Alfresco's `bin` folder.  This option will apply _all_ AMPs in the `amps` folder.
+  - Run the `apply_amps` script in Alfresco's `bin` folder.  This option will apply _all_ AMPs in the `amps` folder.  Note that if your replacing an existing installation, you must use the `-force` argument.
   - Alternatively, you can install the OC AMP only using the mmt jar:
     - Navigate to the ${alfresco.home} directory. Open a command prompt at this location.
     - Run the command: 
