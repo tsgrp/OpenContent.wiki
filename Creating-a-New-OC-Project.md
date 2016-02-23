@@ -9,7 +9,7 @@ Note - please be sure to give the project a good name, especially for client pro
 Tweak the following settings to setup your project:
 
 ### build.gradle
-* If you're using 2.dctm, set the project.ext.dfcVersion to the DFC version you would like to use.  The default value is in 2.dctm's build.gradle
+* If you're using 2.dctm, set the project.ext.dfcVersion to the DFC version you would like to use.  The default value is in `build-defaults.properties`.
 * Configure the modules to include in the war file by setting the project.ext.childProjectsToIncludeWar array
 
 ### settings.gradle
@@ -19,9 +19,6 @@ Set the root project name by changing the rootProject.name setting.  This will c
 
 ### classes/project-bean-config.xml
 Update this file to pull in the spring bean configs for the modules you are using in OpenContent.  See similar projects for more detail. 
-
-## REST or SOAP?
-Depending on your project, you will either be building a REST-only OpenContent.war, or a version that has the SOAP services included.  As of this writing, only the ActiveWizard requires SOAP.  All other projects should be REST-only.  Once you decide, create build bat file to make building easier.  Template build scripts can be found in the $OC_ROOT/build-files folder.  The applicable files are build-OC.bat and build-OC-with-soap.bat.
 
 ## Repository-specific actions
 
