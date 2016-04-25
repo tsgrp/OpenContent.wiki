@@ -116,7 +116,7 @@ OpenContent is installed into Alfresco as an embedded sub-system:
             <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
                 <init-param>
                     <param-name>contextConfigLocation</param-name>
-                    <param-value>/WEB-INF/classes/oc-rest-spring.xml</param-value>
+                    <param-value>/WEB-INF/classes/alfresco/module/com.tsgrp.opencontent/config/oc-rest-spring.xml</param-value>
                 </init-param>
             <load-on-startup>1</load-on-startup>
         </servlet>
