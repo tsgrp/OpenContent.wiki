@@ -15,14 +15,17 @@ See [this page](https://github.com/tsgrp/OpenContent/wiki/Configuring-Debug-for-
 Or open regedit, find your service name, and edit the Java Options.
 
 ### Configuring JRebel
-If you want to use JRebel on your Alfresco Tomcat, add the following two lines to the bottom of the Java Options textarea:
+If you want to use JRebel on your Alfresco Tomcat, add the following lines to the bottom of the Java Options textarea:
 
 ```
 -Xverify:none
 -javaagent:C:/jrebel/jrebel.jar
+-Drebel.properties=C:\Users\{your-user}\.jrebel\jrebel.properties
 ```
 
-Replace the path to your jrebel.jar with the actual path. Note that unlike a normal catalina.bat file, you cannot use your %REBEL_HOME% environment variable. You must include the entire path to your jrebel.jar
+Replace the path to your jrebel.jar with the actual path. Note that unlike a normal catalina.bat file, you cannot use your %REBEL_HOME% environment variable. You must include the entire path to your jrebel.jar.
+
+Obviously, the path to your jrebel.properties is just an example.  Replace it with the actual path.
 
 After saving your changes, restart your Alfresco Tomcat and you should be good to go!
 
