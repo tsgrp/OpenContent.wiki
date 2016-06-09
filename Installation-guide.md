@@ -6,8 +6,8 @@ ECM Platform | Minimum Version
 --- | ---
 EMC Documentum | 6.5 and above
 Alfresco | 4.2.3
-Hadoop / HBase | 2.6.0 / 1.1 
 Solr | 5.x
+Hadoop / HBase | 2.6.0 / 1.1 
 
 However, TSG can build OpenContent for our clients running:
 
