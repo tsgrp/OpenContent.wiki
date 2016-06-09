@@ -6,6 +6,8 @@ ECM Platform | Minimum Version
 --- | ---
 EMC Documentum | 6.5 and above
 Alfresco | 4.2.3
+Hadoop / HBase | 2.6.0 / 1.1 
+Solr | 5.x
 
 However, TSG can build OpenContent for our clients running:
 
@@ -14,7 +16,7 @@ Platform | Minimum Version
 EMC Documentum | 5.3 SP6.5 and above
 Alfresco | 4.1.1.3 and above
 Apache Solr | 4.0 and above
-File System / Database | N/A
+Hadoop / HBase | 2.4.x / 0.98.x 
 
 ### Java
 OpenContent requires Java 1.6 or above. Consult your repository of choice for more detailed requirements.  For example, Alfresco 4.0 and 4.1 require Java 1.6.  Alfresco 4.2 requires Java 1.7.
