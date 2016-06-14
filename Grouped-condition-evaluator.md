@@ -3,28 +3,30 @@ Condition configurations allow us to define when an action will evaluate as "val
 
 Here's an example.
 
-    <bean id="action-makePancakes" class="com.tsgrp.opencontent.core.action.executer.MakePancakesActionExecuter" parent="AbstractActionExecuter" scope="prototype">
-      <property name="requiredConditionEvaluatorList">
-          <list>
+```xml
+<bean id="action-makePancakes" class="com.tsgrp.opencontent.core.action.executer.MakePancakesActionExecuter" parent="AbstractActionExecuter" scope="prototype">
+    <property name="requiredConditionEvaluatorList">
+        <list>
             <value>condition-haveegg</value>
             <value>condition-haveflour</value> 
             <value>condition-havebakingpowder**</value>
-          </list>
-        </property>
-        </property name="groupedConditionEvaluatorList">
-	  <list>
+        </list>
+    </property>
+    <property name="groupedConditionEvaluatorList">
+        <list>
 	    <!-- each list is a set of required conditions -->
-	    <list>
-	      <value>condition-have2percentmilk</value> <!-- if we put multiple conditions in this level of a list, they are ANDed -->
-	    </list>
-	    <!-- each separate list's ANDed results are then OR'd -->
-	    <list>
-	      <value>condition-havewholemilk</value>
-	    </list>
-	  </list>
-	</property>
-	<property name="description" value="A user can make a pancake." />		
-    </bean>
+            <list>
+	        <value>condition-have2percentmilk</value> <!-- if we put multiple conditions in this level of a list, they are ANDed -->
+            </list>
+            <!-- each separate list's ANDed results are then OR'd -->
+            <list>
+	        <value>condition-havewholemilk</value>
+            </list>
+        </list>
+    </property>
+    <property name="description" value="A user can make a pancake." />		
+</bean>
+```
 
 In the above scenario, the conditions "haveegg", "haveflour", and "havebakingpowder" must ALWAYS pass for the action to evaluate to "valid", and either "have2percentmilk" OR "havewholemilk" must pass to evaluate the action to "valid".
 
