@@ -18,7 +18,9 @@ This will complete the installation of Ambari onto your Ambari server. The remai
 #### Setting up your Hadoop/HBase Cluster
 Visit the Ambari Web GUI at http://ambariserverip:8080
 
-Walk through the guide for setting up your Cluster. Some Helpful Tips:
+Walk through the guide for setting up your Cluster. Once the install is complete, ensure that you are seeing a healthy Ambari dashboard status for your HDFS and HBase services.
+
+Some Helpful Tips:
 
 1. TSG's OpenContent/HPI solution requires ONLY the following services to be installed:
     - HDFS
@@ -34,16 +36,16 @@ Solr is the fulltext index used by HPI/OpenContent to allow for fast attribute a
 
 Solr can be downloaded and installed in two simple commands:
 ```shell
-wget http://apache.cs.utah.edu/lucene/solr/5.5.0/solr-5.5.0.tgz
-tar zxvf solr-5.5.0.tgz
+wget http://apache.cs.utah.edu/lucene/solr/5.5.2/solr-5.5.2.tgz
+tar zxvf solr-5.5.2.tgz
 ```
 
-Once extracted to the location you would like it installed to, run the following (making sure to substitute in the hostnames/ips of all of the zookeeper instances in your cluster):
+Once extracted to the location you would like Solr installed to, run the following (making sure to substitute in the hostnames/ips of all of the zookeeper instances in your cluster):
 ```shell
 ./bin/solr start -c -z zookeeperl:2181,zookeeper2:2181,zookeeperN:2181
 ```
 
-This will start a Solr with no collections and register it against your zookeeper ensemble. Once the Solr instance is up and running, run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). TSG's solr-core-sample should be copied somewhere on the Solr server and the path updated in the below command.
+This will start a Solr with no collections and register it against your zookeeper ensemble. Once the Solr instance is up and running, run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). TSG's `solr-core-sample` configurations should be copied somewhere on the Solr server and the path updated in the below command.
 
 ```shell
 solr create -c hadoop \home\ubuntu\solr-core-sample
@@ -52,12 +54,12 @@ solr create -c hadoop \home\ubuntu\solr-core-sample
 This will create a collection named `hadoop` on the Solr server that is ready to be used to index your Hadoop data created through OpenContent.
 
 ### Installing HPI and OpenContent onto your Hadoop Cluster
-OpenContent and HPI run on a Tomcat server. TSG recommends this Tomcat server be installed on a separate server than your Hadoop infrastructure. 
+OpenContent and HPI run on a Tomcat server. TSG recommends this Tomcat server be installed on a separate server than your Hadoop services. Once this server is up and running (and configured per the below instructions), we will be deploying hpi.war and OpenContent.war to this tomcat instance.
 
 #####HPI Configurations
-HPI configurations live on the filesystem of the application server that is running HPI. These configurations drive the HPI admin interface and control items such as the object types that are configured, as well as how search and the stage are configured amongst other things. Once you have installed your tomcat server, we need to copy over the HPI sample configurations to jumpstart your HPI configurations. Copy the `hpi-sample-configs` directory to a location on the filesystem of your application server.
+HPI configurations live on the filesystem of the application server that is running HPI. These configurations drive the HPI admin interface and control items such as the object types that are configured, as well as how search and the stage are configured amongst other things. Once you have installed your tomcat server, we need to copy over the HPI sample configurations to jumpstart your HPI configurations. Copy the `hpi-sample-configs` directory to a location on the filesystem of your application server. 
 
-#####OpenContent Configurations
+#####OpenContent Configuration
 Update the following files in the OpenContent.war file before the war file is deployed (or changed in the exploded OpenContent instance and restarted).
 
 1. OpenContent/WEB-INF/classes/override-placeholders.properties:
@@ -111,7 +113,7 @@ ldap.usersInGroupSearchFilter=(&(objectClass=person)(memberof=CN={0},OU=company,
 ```xml
   <property>
     <name>hbase.rootdir</name>
-    <!--IP/hostname of the NameNode-->
+    <!--IP/hostname of the Hadoop NameNode-->
     <value>hdfs://ip-172-31-5-193.ec2.internal:8020/hbase</value>
   </property>
   <property>
@@ -129,7 +131,7 @@ To initialize your OpenContent instance, run the following commands:
 curl -X POST -d '<passwordForUser>' "http://<tomcatServer>:8080/OpenContent/rest/authentication/newSession?username=ldapUsername"
 ```
 
-This will return an OpenContent ticket that can be used to initialize the repository. Once you have a ticket, we can run the following command to initialize the repository, substituting in the ticket parameter and the ms since epoch for the current time. This number can be retreived from this link: http://currentmillis.com. This extra work is to prevent an admin from accidently re-initializing the repository by running this command again later, which deletes everything in the repository.
+This will return an OpenContent ticket that can be used to initialize the repository. Once you have a ticket, we can run the following command to initialize the repository, substituting in the ticket parameter and the ms since epoch for the current time. This number can be retrieved from this link: http://currentmillis.com. This extra work is to prevent an admin from accidently re-initializing the repository by running this command again later, which deletes everything in the repository.
 
 ```shell
 curl -X POST "http://tomcatServer:8080/OpenContent/rest/hbase/setupHBaseEnvironment?ticket=1467397707466_51&key=1467398080763&createGroups=true"
