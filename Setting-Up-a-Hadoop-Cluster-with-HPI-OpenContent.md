@@ -120,3 +120,20 @@ ldap.usersInGroupSearchFilter=(&(objectClass=person)(memberof=CN={0},OU=company,
     <value>ip-172-31-5-193.ec2.internal:2181,ip-172-31-5-192.ec2.internal:2181,ip-172-31-5-195.ec2.internal:2181</value>
   </property>
 ```
+
+###Initialize HBase Tables/ACLs
+The metadata and content stored in Hadoop needs to be stored in tables in HBase. There are three tables that are used to store this information that need to be created.
+
+To initialize your OpenContent instance, run the following commands:
+```shell
+curl -X POST -d '<passwordForUser>' "http://<tomcatServer>:8080/OpenContent/rest/authentication/newSession?username=ldapUsername"
+```
+
+This will return an OpenContent ticket that can be used to initialize the repository. Once you have a ticket, we can run the following command to initialize the repository, substituting in the ticket parameter and the ms since epoch for the current time. This number can be retreived from this link: http://currentmillis.com. This extra work is to prevent an admin from accidently re-initializing the repository by running this command again later, which deletes everything in the repository.
+
+```shell
+curl -X POST "http://tomcatServer:8080/OpenContent/rest/hbase/setupHBaseEnvironment?ticket=1467397707466_51&key=1467398080763&createGroups=true"
+```
+
+Assuming a success message is returned, you are now ready to log into your HPI instance by going to the following URL:
+http://tomcatServer:8080/hpi
