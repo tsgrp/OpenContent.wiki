@@ -34,7 +34,7 @@ Walk through the guide for setting up your Cluster. Some Helpful Tips:
 1. TSG recommends that the DataNode and Region Servers be co-located (but not shared with the NameNode/Master) and deployed with at least two sets so that data is always backed up on more than one machine.
 
 ### Installing HPI and OpenContent onto your Hadoop Cluster
-1. Once you have validated that your Hadoop cluster is up and running, collect the following information from your cluster:
+Once you have validated that your Hadoop cluster is up and running, collect the following information from your cluster:
     - IP address(es) (must be static) of each of the zookeeper servers in your cluster (usually deployed in odd numbers)
     - LDAP Server Information that you are connecting to:
 ```
