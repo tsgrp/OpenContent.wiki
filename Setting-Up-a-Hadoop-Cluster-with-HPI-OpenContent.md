@@ -1,8 +1,3 @@
-### Prerequisites
-
-* A server running some flavor of Linux (this was tested on Ubuntu 14 LTS)
-
- 
 ### Ambari 
 
 Ambari is the tool provided by the Hadoop community to ease the installation/configuration of a hadoop cluster. It greatly simplifies the installation of Hadoop. Ambari must be installed on ONE machine in your cluster FIRST. It serves as the "management" tool for setting up and configuring the rest of your cluster.
