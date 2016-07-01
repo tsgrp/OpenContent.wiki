@@ -16,7 +16,7 @@ sudo ambari-server start
 This will complete the installation of Ambari onto your Ambari server. The remainder of this install guide uses the Ambari GUI to install the individual Hadoop/HDFS/HBase components onto the individual servers in your cluster.
 
 #### Setting up your Hadoop/HBase Cluster
-Visit the Ambari Web GUI at http://<ambariserver>:8080
+Visit the Ambari Web GUI at http://ambariserverip:8080
 
 Walk through the guide for setting up your Cluster. Some Helpful Tips:
 
