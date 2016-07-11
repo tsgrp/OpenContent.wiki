@@ -44,10 +44,8 @@ Welcome to the OpenContent wiki!
 
 [[Alfresco Audit Configuration]]
 
-##HBase
-[[Installing HBase]]
-
-[[Setting up HBase for Development]]
+##Hadoop/HBase
+[[Setting Up a Hadoop Cluster with HPI and OpenContent]]
 
 [[Troubleshooting HBase]]
 
