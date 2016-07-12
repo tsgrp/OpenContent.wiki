@@ -68,7 +68,7 @@ Welcome to the OpenContent wiki!
 
 [[Email Configuration]]
 
-[[Solr]]
+[[Solr-5-Installation]]
 
 ## Developer Documentation
 
