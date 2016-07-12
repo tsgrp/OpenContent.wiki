@@ -1,5 +1,8 @@
 # Steps to Install SOLR with Tomcat on Windows
 
+##This type of deployment is deprecated as of Solr 5. Starting with Solr 5, Solr is only supported when running on an internal Jetty. Whilst it is still possible to run Solr on a standalone tomcat in Solr 5+, this type of deployment is not the preferred technique for a production environment.##
+
+
 For troubleshooting or additional information, visit https://wiki.apache.org/solr/SolrTomcat#Single_Solr_app
 
 1. Have a fresh installation of Apache Tomcat. 
