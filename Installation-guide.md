@@ -4,7 +4,7 @@ OpenContent (v2.3+) is supported on the following ECM platforms:
 
 ECM Platform | Minimum Version
 --- | ---
-EMC Documentum | 6.5 and above
+EMC Documentum | 6.7 and above
 Alfresco | 4.2.3
 Solr | 5.x
 Hadoop / HBase | 2.6.0 / 1.1 
