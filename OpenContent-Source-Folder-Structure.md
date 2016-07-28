@@ -24,13 +24,12 @@ Core OC Modules:
 
 Some quick notes on some modules folders:
 
-1. 2.filesystem - used when there is no repository to use.  The repo is just a filesystem location and a database
-1. 2.transformation - used by OpenAnnotate to transform PDFs to images.
 1. 3.universal - this module name is often confusing.  It was originally called 'universal' to denote that the module contained code that didn't need a repository.  For example, the email functionality doesn't need Documentum or Alfresco.
-1. Deprecated Modules: 2.alfresco, 2.alfrescoCommon (use or move code to 2.alfrescoEmb)
+1. 4.transformationXX - these are various transformer implementions used by used by OpenAnnotate to transform PDFs to images.
+1. Deprecated Modules: None
 
 ### /OpenContent/modules/client
-Client specific modules.  All client specific modules are at level 5.
+Client specific modules.  All client specific modules are at level 5.  Note that some 5. modules are here as an example, not necessarily for a client project.  See: `5.demo-workflow-templates` and `5.engineering-solution-demo`.
 
 ### /OpenContent/projects
 The projects folder is where the root Gradle projects are for each specific build.  Out of the box core projects are stored in the 'tsg' folder.  Unsurprisingly, client-specific projects are in the 'clients' project.  The project folder is where you decide which implementations to use in your project.  For example, some projects will use 2.dctm while others will use 2.alfrecoEmb.  Some notes:
