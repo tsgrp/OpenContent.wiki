@@ -135,7 +135,14 @@ OpenContent is installed into Alfresco as an embedded sub-system:
 1. If you're only installing OpenContent, start the Alfresco server.  If you're installing HPI and/or OpenAnnotate to the Alfresco server, continue on with the HPI/OA installation. 
   - The next step for the HPI/OA install would be to stop the server, so there's no point in starting it up, just to immediately stop it.
 
-### Alfresco Install Notes
+### Ensure Alfresco is Accessible via JMX
+If you would like to be able to kick off some OC jobs at will, rather than waiting for each scheduled run, you must allow Alfresco to be accessible via JMX.  See [Alfresco's Documentation](http://docs.alfresco.com/) for more information:
+
+- [Instructions for 5.1](http://docs.alfresco.com/5.1/tasks/jmx-access.html)
+- [Instructions for 5.0](http://docs.alfresco.com/5.0/tasks/jmx-access.html)
+- [Instructions for 4.2](http://docs.alfresco.com/4.2/tasks/jmx-access.html)
+
+### Disable User Auto-Creation
 By default, alfresco allows users to be created on the fly if a client tries to access a user that doesn't exist.  Typically this is not desired.  It is recommended to disable this feature by making the following update in `alfresco-global.properties`:
 
 `create.missing.people=false`
