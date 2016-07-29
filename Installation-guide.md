@@ -140,7 +140,7 @@ If you would like to be able to kick off some OC jobs at will, rather than waiti
 
 - [Instructions for 5.1](http://docs.alfresco.com/5.1/tasks/jmx-access.html)
 - [Instructions for 5.0](http://docs.alfresco.com/5.0/tasks/jmx-access.html)
-- [Instructions for 4.2](http://docs.alfresco.com/4.2/tasks/jmx-access.html)
+- [Instructions for 4.2](http://docs.alfresco.com/4.2/tasks/jmx-disable.html)
 
 ### Disable User Auto-Creation
 By default, alfresco allows users to be created on the fly if a client tries to access a user that doesn't exist.  Typically this is not desired.  It is recommended to disable this feature by making the following update in `alfresco-global.properties`:
