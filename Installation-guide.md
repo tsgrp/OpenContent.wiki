@@ -146,7 +146,7 @@ If you would like to be able to kick off some OC jobs at will, rather than waiti
 To connect to Alfresco via JMX, insure that alfresco is started and follow these steps:
 
 1. Open up `jconsole.exe`, which is found in the bin directory of your Java installation directory.
-1. Depending on what type of system you are on (Linux vs. Windows) and how alfresco is started (command line vs. windows service), the Alfresco tomcat may display as a local java process.  Double click it
+1. Depending on what type of system you are on (Linux vs. Windows) and how Alfresco is started (command line vs. Windows service), the Alfresco tomcat may display as a local java process.  Double click it to launch the JMX console.
 1. If the alfresco Java process is not listed (typically on Windows when Alfresco is started as a service), you must connect via Remove Process:
   - URL: `service:jmx:rmi:///jndi/rmi://localhost:50500/alfresco/jmxrmi`
   - Username: `controlRole`
@@ -154,7 +154,8 @@ To connect to Alfresco via JMX, insure that alfresco is started and follow these
   - Click 'unsecure' if prompted
 
 #### TSG Notes
-On Alfresco 5.1.1, we have seen issues with connecting via JMX on a windows machine when alfresco is started as a service.
+On Alfresco 5.1.1, we have seen issues with connecting via JMX on a Windows machine when Alfresco is started as a service.
+
 - If you are following Alfresco's instructions only, you can connect to JMX only if the Alfresco tomcat is started from a command line.
   - Execute this statement to start up Alfresco in `${alfresco.home}/tomcat/bin`, replacing your alfresco tomcat service name appropriately: `tomcat7.exe //TS//alfrescoTomcat-1`
   - You should now be able to connect to alfresco tomcat via JMX
