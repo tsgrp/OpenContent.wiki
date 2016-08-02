@@ -142,6 +142,32 @@ If you would like to be able to kick off some OC jobs at will, rather than waiti
 - [Instructions for 5.0](http://docs.alfresco.com/5.0/tasks/jmx-access.html)
 - [Instructions for 4.2](http://docs.alfresco.com/4.2/tasks/jmx-disable.html)
 
+#### Connecting to Alfresco via JMX
+To connect to Alfresco via JMX, insure that alfresco is started and follow these steps:
+
+1. Open up `jconsole.exe`, which is found in the bin directory of your Java installation directory.
+1. Depending on what type of system you are on (Linux vs. Windows) and how alfresco is started (command line vs. windows service), the Alfresco tomcat may display as a local java process.  Double click it
+1. If the alfresco Java process is not listed (typically on Windows when Alfresco is started as a service), you must connect via Remove Process:
+  - URL: `service:jmx:rmi:///jndi/rmi://localhost:50500/alfresco/jmxrmi`
+  - Username: `controlRole`
+  - Password: `change_asap` (or whatever you changed it to)
+  - Click 'unsecure' if prompted
+
+#### TSG Notes
+On Alfresco 5.1.1, we have seen issues with connecting via JMX on a windows machine when alfresco is started as a service.
+- If you are following Alfresco's instructions only, you can connect to JMX only if the Alfresco tomcat is started from a command line.
+  - Execute this statement to start up Alfresco in `${alfresco.home}/tomcat/bin`, replacing your alfresco tomcat service name appropriately: `tomcat7.exe //TS//alfrescoTomcat-1`
+  - You should now be able to connect to alfresco tomcat via JMX
+- If you would like to start up Alfresco tomcat as a service, follow Alfresco's instructions for setting up JMX, but additional properties are needed in the Java options as well.  See below.  Additionally, the connection string changes to:
+  - `service:jmx:rmi:///jndi/rmi://localhost:50500/jmxrmi`
+
+*Additional Java Options needed for Alfreso 5.1.1*
+```
+-Dcom.sun.management.jmxremote.port=50500
+-Dcom.sun.management.jmxremote.authenticate=false
+-Dcom.sun.management.jmxremote.ssl=false
+```
+
 ### Disable User Auto-Creation
 By default, alfresco allows users to be created on the fly if a client tries to access a user that doesn't exist.  Typically this is not desired.  It is recommended to disable this feature by making the following update in `alfresco-global.properties`:
 
