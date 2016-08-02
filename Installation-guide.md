@@ -136,7 +136,7 @@ OpenContent is installed into Alfresco as an embedded sub-system:
   - The next step for the HPI/OA install would be to stop the server, so there's no point in starting it up, just to immediately stop it.
 
 ### Ensure Alfresco is Accessible via JMX
-If you would like to be able to kick off some OC jobs at will, rather than waiting for each scheduled run, you must allow Alfresco to be accessible via JMX.  See [Alfresco's Documentation](http://docs.alfresco.com/) for more information:
+For many installations, it is necessary to access Alfresco via JMX, for example so that you can kick off OC jobs at will. See [Alfresco's Documentation](http://docs.alfresco.com/) for more information on how to enable JMX access to Alfresco:
 
 - [Instructions for 5.1](http://docs.alfresco.com/5.1/tasks/jmx-access.html)
 - [Instructions for 5.0](http://docs.alfresco.com/5.0/tasks/jmx-access.html)
@@ -162,7 +162,7 @@ On Alfresco 5.1.1, we have seen issues with connecting via JMX on a Windows mach
 - If you would like to start up Alfresco tomcat as a service, follow Alfresco's instructions for setting up JMX, but additional properties are needed in the Java options as well.  See below.  Additionally, the connection string changes to:
   - `service:jmx:rmi:///jndi/rmi://localhost:50500/jmxrmi`
 
-*Additional Java Options needed for Alfreso 5.1.1*
+*Additional Java Options needed for Alfresco 5.1.1*
 ```
 -Dcom.sun.management.jmxremote.port=50500
 -Dcom.sun.management.jmxremote.authenticate=false
