@@ -41,7 +41,7 @@ Filters include:
 * transaction.user - specifies what user(s) actions will/will not be audited
   - Example: Actions from all users except for 'System' will be audited 
 * transaction.type - actions that are performed against the specified document type will be audited
-  - Example: Actions occurring on documents of type 'aw:controlledDocument' will be audited   
+  - Example: Actions occurring on documents of type `aw:controlledDocument` will be audited   
 * default.path - actions that occur on documents within the specified path will be audited
   - Example: Actions that occur on documents anywhere beneath /app:company_home/ will be audited
 * transaction.action - specifies what actions will and won't be audited
