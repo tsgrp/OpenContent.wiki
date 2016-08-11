@@ -20,7 +20,7 @@ Group based tasks fire differently than user tasks.  Here's why we have the list
   - User X acquires and delegates to User Y
   - User Y gets an email, notifying him/her of the task
 
-However, the downside of this is that User X will also get an email when he/she acquires the task.  See [this HPI enhancement](https://github.com/tsgrp/HPI/issues/1158) to check the status on this.  Perhaps this will no longer be an issue?
+However, the downside of this is that User X will also get an email when he/she acquires the task.  See [this HPI enhancement](https://github.com/tsgrp/HPI/issues/1158) to check the status on this.  Perhaps this will no longer be an issue in the future?
 
 ## Customizing
 There are a few options for customizing the task emails, depending on how fancy you want to get
