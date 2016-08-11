@@ -70,6 +70,10 @@ Welcome to the OpenContent wiki!
 
 [[Solr-5-Installation]]
 
+## Activiti Notes
+
+[[Configuring Task Emails]]
+
 ## Developer Documentation
 
 [[Actions]]
