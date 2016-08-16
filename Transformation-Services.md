@@ -5,9 +5,9 @@ OpenContent has two transformation service implementations: IcePDF and ImageMagi
 Modify your `project-bean-config.xml` file to include one of the following imports:
 
     <!-- (ImageMagick) -->
-    <import resource="classpath:@configBase@:transformation-imagemagick-bean-config.xml" />
+    <import resource="classpath:@configBase@transformation-imagemagick-bean-config.xml" />
     <!-- (IcePDF) -->
-    <import resource="classpath:@configBase@:transformation-icepdf-bean-config.xml" /> 
+    <import resource="classpath:@configBase@transformation-icepdf-bean-config.xml" /> 
 
 Update your project's `build.gradle` file to include the appropriate module. It should look something like one of the following two options:
 
