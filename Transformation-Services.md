@@ -14,13 +14,13 @@ Update your project's `build.gradle` file to include the appropriate module. It 
     <!-- (ImageMagick) -->
     project.ext.childProjectsToIncludeWar = [
         /* other modules... */,
-        "4.transformimagemagick"
+        ":4.transformimagemagick"
     ]
 
     <!-- (IcePDF) -->
     project.ext.childProjectsToIncludeWar = [
         /* other modules... */, 
-        "4.transformicepdf"
+        ":4.transformicepdf"
     ]
 
 ### ImageMagick Additional Installation
