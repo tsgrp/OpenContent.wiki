@@ -74,6 +74,8 @@ Welcome to the OpenContent wiki!
 
 [[Configuring Task Emails]]
 
+[[Configuring Workflow Completed or Aborted Emails]]
+
 ## Developer Documentation
 
 [[Actions]]
