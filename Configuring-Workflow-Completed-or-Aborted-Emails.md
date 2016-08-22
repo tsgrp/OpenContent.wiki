@@ -4,7 +4,7 @@ When building an Activiti template, you will probably want an email notification
 For out of the box configuration with no code updates, follow this process:
 
 1. Create your activiti process tempalte
-1. On the process itself, add the following task listened:
+1. On the process itself, add the following task listener:
   - Event: end
   - Class: `com.tsgrp.opencontent.activiti.listener.SendEndWorkflowEmailsListener`
 
