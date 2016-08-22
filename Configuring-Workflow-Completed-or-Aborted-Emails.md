@@ -16,4 +16,4 @@ See the task emails page referenced above for the general approach.
 - Extend this listener with your own.  This is also possible for more extensive changes.  For example, if you want to use different FTL templates based on the workflow process.
 
 #### Changing the end event name
-If you must change the `End` event name, you the out of the box code will not work.  In this case, extend the `SendEndWorkflowEmailsListener` and override the `getEndActivityName` method to return your end event name.
+If you must change the `End` event name, the out of the box code will not work properly.  In this case, extend the `SendEndWorkflowEmailsListener` and override the `getEndActivityName` method to return your end event name.
