@@ -6,8 +6,8 @@ For out of the box configuration with no code updates, follow this process:
 1. Create your activiti process template
   - Note - the end event must have the name `End`, which is Activiti's default.  If you change the name, code updates are necessary.  See below. 
 1. On the process itself, add the following task listener:
-  - Event: end
   - Class: `com.tsgrp.opencontent.activiti.listener.SendEndWorkflowEmailsListener`
+  - Event: end
 
 ### Customizing
 See the task emails page referenced above for the general approach.  
