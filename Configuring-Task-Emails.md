@@ -5,12 +5,12 @@ To configure this out of the box with no code updates, follow this process:
 
 1. Create your activiti template.
 1. For any user-based task you would like to send emails out for, add the following task listener:
+  - Class: `com.tsgrp.opencontent.activiti.listener.SendTaskEmailsListener`
   - Event: Assignment
     - Note - if you set this to the Create event, emails will send properly for any users assigned to the task; However, emails will _not_ be sent out if the user delegates to another user.  Putting this listener on the Assignment event handles both of these cases (initial task assignment and delegates).
-  - Class: `com.tsgrp.opencontent.activiti.listener.SendTaskEmailsListener`
 1. For any group-based task you would like to send emails out for, add *two* task listeners:
-  - Events: one for create, and one for assignment
   - Class: `com.tsgrp.opencontent.activiti.listener.SendTaskEmailsListener` (for both)
+  - Events: one for create, and one for assignment
 
 ### Group based tasks
 Group based tasks fire differently than user tasks.  Here's why we have the listener on there twice:
