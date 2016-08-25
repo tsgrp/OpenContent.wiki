@@ -95,3 +95,13 @@ Does it match **where your IDE is building .class files**?  It's common for this
 
 ### Code working without JRebel?
 If you still can't figure out what's going on, take JRebel out of the equation.  Stop your server and comment out or remove the `-javaagent:%REBEL_HOME%\jrebel.jar` from your `JAVA_OPTS`.  Rebuild OC and restart your server - do you still see issues?  If not, then likely JRebel was loading .class files from somewhere you're not expecting.  If you still see issues, then hey - don't shoot the messenger... It's your code.
+
+## Tips for debugging while JRebel is active
+If you're trying to debug and hot deploy code with JRebel at the same time, the debugger can get tripped up.  Try working this way when you're debugging and want to modify code:
+
+1. Disconnect the debugger
+1. Update your code
+1. Run the code again without the debugger so JRebel picks up the changes and hot deploys the new code
+1. Connect the debugger again
+
+After the hot deploy happens and you reconnect the debugger, you should be able to debug through your updated code.
