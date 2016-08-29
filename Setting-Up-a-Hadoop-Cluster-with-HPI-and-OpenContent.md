@@ -34,18 +34,14 @@ Some Helpful Tips:
 ### Installing Solr
 Solr is the fulltext index used by HPI/OpenContent to allow for fast attribute and fulltext searching of all of the content in your Hadoop repository. Solr must be installed on a server in your cluster for HPI/OpenContent to function. It is recommended that this server be separate from your HBase servers in a production environment, but can safely be co-located with your application server in small environments. It is also possible to deploy Solr on more than one server to replicate and/or shard your index. This guide will install a single node and single shard of Solr.
 
-Solr can be downloaded and installed in two simple commands:
+Solr can be downloaded and installed in three simple commands:
 ```shell
 wget http://apache.cs.utah.edu/lucene/solr/5.5.2/solr-5.5.2.tgz
-tar zxvf solr-5.5.2.tgz
+tar xzf solr-5.5.2.tgz solr-5.5.2/bin/install_solr_service.sh --strip-components=2
+sudo bash ./install_solr_service.sh solr-X.Y.Z.tgz
 ```
 
-Once extracted to the location you would like Solr installed to, run the following (making sure to substitute in the hostnames/ips of all of the zookeeper instances in your cluster):
-```shell
-./bin/solr start -c -z zookeeperl:2181,zookeeper2:2181,zookeeperN:2181
-```
-
-This will start a Solr with no collections and register it against your zookeeper ensemble. Once the Solr instance is up and running, run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). TSG's `solr-core-sample` configurations should be copied somewhere on the Solr server and the path updated in the below command.
+This will start a install Solr as a service and start it with no collections. Once the Solr instance is up and running, run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). TSG's `solr-core-sample` configurations should be copied somewhere on the Solr server and the path updated in the below command. Be sure you run this command as the 'solr' user that is created by the startup script as other users will not have permissions.
 
 ```shell
 solr create -c hadoop \home\ubuntu\solr-core-sample
@@ -208,4 +204,12 @@ Note that all of the following endpoints require a valid ticket from as session 
 - Generate timestamp key
     * Overview: Helper to get the current UTC time that can be used for the "key" parameter in all the endpoints above. Expires after 15 minutes to prevent accidental re-requests by the administrator.
     * URL: /hbase/generateKey
+
+
+*** Advanced Solr Installation Settings ***
+
+Starting a Solr cloud member (making sure to substitute in the hostnames/ips of all of the zookeeper instances in your cluster):
+```shell
+./bin/solr start -c -z zookeeperl:2181,zookeeper2:2181,zookeeperN:2181
+```
 
