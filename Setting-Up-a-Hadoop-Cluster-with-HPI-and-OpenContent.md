@@ -206,7 +206,7 @@ Note that all of the following endpoints require a valid ticket from as session 
     * URL: /hbase/generateKey
 
 
-*** Advanced Solr Installation Settings ***
+####Advanced Solr Installation Settings
 
 Starting a Solr cloud member (making sure to substitute in the hostnames/ips of all of the zookeeper instances in your cluster):
 ```shell
