@@ -124,7 +124,7 @@ The metadata and content stored in Hadoop needs to be stored in tables in HBase.
 
 To initialize your OpenContent instance, run the following commands:
 ```shell
-curl -X POST -d '<passwordForUser>' "http://<tomcatServer>:8080/OpenContent/rest/authentication/newSession?username=ldapUsername"
+curl -X POST "http://<tomcatServer>:8080/OpenContent/rest/authentication/newSessionSimple?username=ldapUsername&password=passwordForUser"
 ```
 
 This will return an OpenContent ticket that can be used to initialize the repository. Once you have a ticket, we can run the following command to initialize the repository, substituting in the ticket parameter and the ms since epoch for the current time. This number can be retrieved from this link: http://currentmillis.com. This extra work is to prevent an admin from accidently re-initializing the repository by running this command again later, which deletes everything in the repository.
