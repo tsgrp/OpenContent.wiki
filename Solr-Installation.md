@@ -8,7 +8,7 @@ In a standalone Solr environment, it is recommended to install Solr on a separat
 
 It is also possible to deploy Solr on more than one server to replicate and/or shard your index. This guide will install a single node and single shard of Solr.
 
-***Install Solr as a Service on Linux:***
+###Install Solr as a Service on Linux:
 
 ```
 wget http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.tgz
@@ -18,15 +18,16 @@ sudo bash ./install_solr_service.sh solr-5.5.3.tgz
 
 This will start a install Solr as a service and start it with no collections. 
 
-***Install Solr on Windows and run 'on-demand'***
+###Install Solr on Windows and run 'on-demand'
 
 1. Download http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.zip
 1. Extract somewhere on your filesystem (Ex: C:\Apache\solr-5.5.3)
 
+###Installing our 'collection'
+Once the Solr instance is up and running, run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). TSG's solr-core-sample configurations should be copied somewhere on the Solr server and the path updated in the below command. NOTE: **On Linux, be sure you run this command as the 'solr' user** that is created by the startup script as other users will not have permissions.
 
+```solr create -c hadoop /home/ubuntu/solr-core-sample```
 
-Once the Solr instance is up and running, run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). TSG's solr-core-sample configurations should be copied somewhere on the Solr server and the path updated in the below command. Be sure you run this command as the 'solr' user that is created by the startup script as other users will not have permissions.
-
-```solr create -c hadoop \home\ubuntu\solr-core-sample```
+where `/home/ubuntu/solr-core-sample` is the location of the TSG tuned schema
 
 This will create a collection named hadoop on the Solr server that is ready to be used to index your Hadoop data created through OpenContent.
