@@ -32,22 +32,7 @@ Some Helpful Tips:
 
 
 ### Installing Solr
-Solr is the fulltext index used by HPI/OpenContent to allow for fast attribute and fulltext searching of all of the content in your Hadoop repository. Solr must be installed on a server in your cluster for HPI/OpenContent to function. It is recommended that this server be separate from your HBase servers in a production environment, but can safely be co-located with your application server in small environments. It is also possible to deploy Solr on more than one server to replicate and/or shard your index. This guide will install a single node and single shard of Solr.
-
-Solr can be downloaded and installed in three simple commands:
-```shell
-wget http://apache.cs.utah.edu/lucene/solr/5.5.2/solr-5.5.2.tgz
-tar xzf solr-5.5.2.tgz solr-5.5.2/bin/install_solr_service.sh --strip-components=2
-sudo bash ./install_solr_service.sh solr-X.Y.Z.tgz
-```
-
-This will start a install Solr as a service and start it with no collections. Once the Solr instance is up and running, run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). TSG's `solr-core-sample` configurations should be copied somewhere on the Solr server and the path updated in the below command. Be sure you run this command as the 'solr' user that is created by the startup script as other users will not have permissions.
-
-```shell
-solr create -c hadoop \home\ubuntu\solr-core-sample
-```
-
-This will create a collection named `hadoop` on the Solr server that is ready to be used to index your Hadoop data created through OpenContent.
+Run directions for the [Solr Install](https://github.com/tsgrp/OpenContent/wiki/Solr-Installation) to ensure that you have a functioning Solr instance before moving on.
 
 ### Installing HPI and OpenContent onto your Hadoop Cluster
 OpenContent and HPI run on a Tomcat server. TSG recommends this Tomcat server be installed on a separate server than your Hadoop services. Once this server is up and running (and configured per the below instructions), we will be deploying hpi.war and OpenContent.war to this tomcat instance.
