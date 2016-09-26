@@ -22,12 +22,15 @@ This will start a install Solr as a service and start it with no collections.
 
 1. Download http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.zip
 1. Extract somewhere on your filesystem (Ex: C:\Apache\solr-5.5.3)
+1. Open a command prompt to \solr-5.5.3\bin, and run: `solr start` to start a solr server running on port 8983
 
 ###Installing our 'collection'
-Once the Solr instance is up and running, run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). TSG's solr-core-sample configurations should be copied somewhere on the Solr server and the path updated in the below command. NOTE: **On Linux, be sure you run this command as the 'solr' user** that is created by the startup script as other users will not have permissions.
+Once the Solr instance is up and running, run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). TSG's solr-core-sample configurations should be copied somewhere on the Solr server that is accessible for the script to copy from and the path updated in the below command. NOTE: **On Linux, be sure you run this command as the 'solr' user** that is created by the startup script as other users will not have permissions.
 
-```solr create -c hadoop /home/ubuntu/solr-core-sample```
+####Linux
+```solr create -c hadoop -d /home/ubuntu/solr-core-sample```
 
-where `/home/ubuntu/solr-core-sample` is the location of the TSG tuned schema
+####Windows
+```solr create -c hadoop -d C:\dev\HPI\hpiTrunk\demo-setup\solr\solr-core\solr-core-sample```
 
-This will create a collection named hadoop on the Solr server that is ready to be used to index your Hadoop data created through OpenContent.
+This will copy the schema into Solr and create a collection named hadoop on the Solr server that is ready to be used to index your data created through OpenContent.
