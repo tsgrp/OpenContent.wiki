@@ -23,8 +23,6 @@ Once the oc-audit.xml has been configured to accept all alfresco-access audits, 
 
 ```
 ### Audit Filter ###
-audit.enabled=true
-
 audit.filter.alfresco-access.default.enabled=true
 audit.filter.alfresco-access.transaction.user=~System;.*
 audit.filter.alfresco-access.transaction.type=aw:controlledDocument
