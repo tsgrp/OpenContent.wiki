@@ -1,7 +1,7 @@
 Gradle makes importing OpenContent to Eclipse easy!
 
 ## With the Gradle Plugin
-If you have a the Gradle plugin for Eclipse installed, follow these steps to import a project to Eclipse:
+If you have a the [STS Gradle Plugin](http://docs.spring.io/sts/docs/2.9.0.old/reference/html/gradle/installation.html) for Eclipse installed, follow these steps to import a project to Eclipse:
 
 1. In Eclipse, select File -> Import...
 1. Select Gradle -> Gradle Project and click 'Next'.
