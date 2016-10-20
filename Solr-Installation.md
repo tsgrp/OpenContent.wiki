@@ -29,7 +29,12 @@ Once the Solr instance is up and running, run the following command to create a 
 
 ####Linux
 Navigate to the solr install directory (Linux default: /opt/solr/bin)
+
+```sudo su - solr``` _to 'switch users' and become the solr user_
+
 ```solr create -c hadoop -d /home/ubuntu/solr-core-sample```
+
+```logout``` _to return to your existing user_
 
 ####Windows
 ```solr create -c hadoop -d C:\dev\HPI\hpiTrunk\demo-setup\solr\solr-core\solr-core-sample```
