@@ -28,6 +28,7 @@ This will start a install Solr as a service and start it with no collections.
 Once the Solr instance is up and running, run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). TSG's solr-core-sample configurations should be copied somewhere on the Solr server that is accessible for the script to copy from and the path updated in the below command. NOTE: **On Linux, be sure you run this command as the 'solr' user** that is created by the startup script as other users will not have permissions.
 
 ####Linux
+Navigate to the solr install directory (Linux default: /opt/solr/bin)
 ```solr create -c hadoop -d /home/ubuntu/solr-core-sample```
 
 ####Windows
