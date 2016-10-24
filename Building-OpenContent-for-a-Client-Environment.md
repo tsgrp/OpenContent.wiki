@@ -25,3 +25,16 @@ While [[Building OpenContent]], you may want to build for a client environment. 
 - Alfresco install path
 - Content Model(s)
 - Whether or not MSG emails should be converted to PDF by OpenContent.
+
+## JBoss / Weblogic Specific Information
+- Clients will sometimes use an Apache server other than Tomcat.
+- Some Apache server's other than tomcat use a shared classpath and include jar's of their own.
+- Thus jars included by the server itself, or other webapps can conflict with those we have in OC.
+- Because of this The following jars should be remove from the generated OpenContent build
+    - `xalan-x.x.x.jar`
+    - `xercesImpl-x.x.x.jar`
+    - `xml-apis-x.x.x.jar`
+    - `xmlbeans-x.x.x.jar`
+- The following .class files will need to be removed from their corresponding JARs
+    - `stax-api-x.x.x.jar` - `QName.class`
+    - `axis2-x.x.x.jar` - `QName.class`
