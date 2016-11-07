@@ -34,7 +34,7 @@ Adding a `~` before a value filters out all audits containing that value.
 
 Adding `.*` at the end of a filter will include all values that have not been specifically excluded
 
-'~' and '.*' are applicable for all filter transaction types (user, type, path, and action).
+`~` and `.*` are applicable for all filter transaction types (user, type, path, and action).
 
 Filters include:
 * default.enabled - specifies whether or not auditing events will be audited (In 4.2 and lower, this feature is already enabled, using the filtering settings in repository.properties).
