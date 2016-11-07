@@ -25,8 +25,8 @@ Once the oc-audit.xml has been configured to accept all alfresco-access audits, 
 ### Audit Filter ###
 audit.filter.alfresco-access.default.enabled=true
 audit.filter.alfresco-access.transaction.user=~System;.*
-audit.filter.alfresco-access.transaction.type=aw:controlledDocument
-audit.filter.alfresco-access.default.path=/app:company_home/.*
+audit.filter.alfresco-access.transaction.type=.*
+audit.filter.alfresco-access.default.path=/app:company_home/cm:Insurance/.*
 audit.filter.alfresco-access.transaction.action=~READ;.*
 ```
 
@@ -41,17 +41,20 @@ Filters include:
 * transaction.user - specifies what users' actions will or will not be audited
   - Example: Actions from all users except for 'System' will be audited 
 * transaction.type - actions that are performed against the specified document type will be audited
-  - Example: Actions occurring on documents of type `aw:controlledDocument` will be audited   
+  - Example: Actions occurring on all document types using the .* notation  
 * default.path - Actions that occur on documents within the specified path will be audited
-  - Example: Actions that occur on documents anywhere beneath /app:company_home/ will be audited
+  - Example: Actions that occur on documents anywhere beneath /app:company_home/cm:Insurance/ will be audited
 * transaction.action - specifies what actions will and won't be audited
   - Example: All actions except for READ events will be audited
+
+** Note
+  - In the example above all document types are set to be audited, which would normally be considered bad practice; however, because the configured path has been narrowed down to a relatively small subset of paths in the repository, we know that the types being audited will be limited by what we are managing within that path. In this case, inside the insurance folder and sub-folders will be the insurance document type. This can be handy when dealing with multiple types within your configured path, you can utilize the .* for document type when you know that everything inside the path is of the type you want to audit, saving on complexity of your filtering expression.
 
 ## List of Audit Events
 Below is a list of some (not all) audit events that are eligible to be enabled/disabled on the transaction.action property of the alfresco-global.properties file:
 * READ
 * MOVE
-* COPY
+* COP
 * CHECK IN
 * CHECK OUT
 * CANCEL CHECK OUT
