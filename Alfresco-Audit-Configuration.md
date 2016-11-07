@@ -34,12 +34,15 @@ Adding a `~` before a value filters out all audits containing that value.
 
 Adding `.*` at the end of a filter will include all values that have not been specifically excluded
 
+'~' and '.*' are applicable for all filter transaction types (user, type, path, and action).
+
 Filters include:
-* transaction.user - specifies what user(s) actions will/will not be audited
+* default.enabled - specifies whether or not auditing events will be audited (In 4.2 and lower, this feature is already enabled, using the filtering settings in repository.properties).
+* transaction.user - specifies what users' actions will or will not be audited
   - Example: Actions from all users except for 'System' will be audited 
 * transaction.type - actions that are performed against the specified document type will be audited
   - Example: Actions occurring on documents of type `aw:controlledDocument` will be audited   
-* default.path - actions that occur on documents within the specified path will be audited
+* default.path - Actions that occur on documents within the specified path will be audited
   - Example: Actions that occur on documents anywhere beneath /app:company_home/ will be audited
 * transaction.action - specifies what actions will and won't be audited
   - Example: All actions except for READ events will be audited
