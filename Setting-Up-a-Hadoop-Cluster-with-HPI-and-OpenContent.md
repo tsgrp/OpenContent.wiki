@@ -126,7 +126,7 @@ This will return an OpenContent ticket that can be used to initialize the reposi
 Once you have a ticket (grab the `1475845908026_220` portion of the return from your call), we can run the following command to initialize the repository, substituting in the ticket parameter and the ms since epoch for the current time. This number can be retrieved from this link: http://currentmillis.com. This extra work is to prevent an admin from accidently re-initializing the repository by running this command again later, which deletes everything in the repository.
 
 ```shell
-curl -X POST "http://tomcatServer:8080/OpenContent/rest/hbase/setupHBaseEnvironment?ticket=1475845908026_220&key=1467398080763&createGroups=true"
+curl -X POST "http://tomcatServer:8080/OpenContent/rest/hbase/setupHBaseEnvironment?ticket=1475845908026_220&key=1467398080763&createGroups=true&createUsers=true"
 ```
 
 Assuming a success message is returned, you are now ready to log into your HPI instance by going to the following URL:
