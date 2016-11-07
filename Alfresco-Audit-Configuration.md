@@ -48,7 +48,7 @@ Filters include:
   - Example: All actions except for READ events will be audited
 
 *** Note
-  - In the example above all document types are set to be audited, which would normally be considered bad practice; however, because the configured path has been narrowed down to a relatively small subset of paths in the repository, we know that the types being audited will be limited by what we are managing within that path. 
+  - In the example above all document types are set to be audited by using the '.*' value, which would normally be considered bad practice; however, because the configured path has been narrowed down to a relatively small subset of paths in the repository, we know that the types being audited will be limited by what we are managing within that path. 
   - In this case, inside the insurance folder and sub-folders will be the insurance document type. 
   - This can be handy when dealing with multiple types within your configured path, you can utilize the .* for document type when you know that everything inside the path is of the type you want to audit, saving on complexity of your filtering expression.
 
