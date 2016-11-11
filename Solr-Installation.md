@@ -18,6 +18,16 @@ sudo bash ./install_solr_service.sh solr-5.5.3.tgz
 
 This will start a install Solr as a service and start it with no collections. 
 
+###Install Solr on Linux and run 'on-demand' as a Cloud Cluster
+1. Download http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.tar.gz
+1. Extract somewhere on your filesystem (Ex: /opt/solr-5.5.3)
+1. Navigate to the bin directory (Ex: /opt/solr-5.5.3/bin)
+1. Run the command: `solr -e cloud`
+1. When prompted select: number of nodes, port (default 8983), shards, replicas/shard, configs (default basic_configs) 
+
+**NOTE**: You will be forced to make a collection during this process, you may delete this collection after the installation is complete.
+
+
 ###Install Solr on Windows and run 'on-demand'
 
 1. Download http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.zip
@@ -30,7 +40,7 @@ Once the Solr instance is up and running, run the following command to create a 
 ####Linux
 Navigate to the solr install directory (Linux default: /opt/solr/bin)
 
-```sudo su - solr``` _to 'switch users' and become the solr user_
+```sudo su - solr``` _to 'switch users' and become the solr user_ (Skip this step if you installed Solr as run on-demand)
 
 ```solr create -c hadoop -d /home/ubuntu/solr-core-sample```
 
