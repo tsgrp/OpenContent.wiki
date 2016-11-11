@@ -19,7 +19,7 @@ sudo bash ./install_solr_service.sh solr-5.5.3.tgz
 This will start a install Solr as a service and start it with no collections. 
 
 ###Install Solr on Linux and run 'on-demand' as a Cloud Cluster
-1. Download http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.tar.gz
+1. Download http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.tgz
 1. Extract somewhere on your filesystem (Ex: /opt/solr-5.5.3)
 1. Navigate to the bin directory (Ex: /opt/solr-5.5.3/bin)
 1. Run the command: `solr -e cloud`
