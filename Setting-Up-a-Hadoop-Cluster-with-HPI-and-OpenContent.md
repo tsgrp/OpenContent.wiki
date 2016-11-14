@@ -154,6 +154,11 @@ de7f | formInReviewACL | 3 | 6 | 5 | ...
 
 In order to configure custom ACL groups and group permissions, overwrite hbase-permission.xml. Note that at this time you should not change the permission paradigm after folder structure creation.
 
+In order to update custom ACL group permissions, update the permissions in the hbase-permission.xml, then run the following command (See above section on how to retrieve ticket and key):
+```shell
+curl -X POST "http://<tomcatServer>:8080/OpenContent/rest/hbase/updateAcls?ticket=1475845908026_220&key=1475845908026_220"
+```
+
 **Folder Structure**
 
 Upon running the environment setup script, the following folders will be created in Hadoop:
