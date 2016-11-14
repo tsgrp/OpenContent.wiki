@@ -5,12 +5,12 @@ In an effort to provide the ability to asynchronously transform content - both f
 To configure the asynchronous Alfresco embedded transformer, only a couple steps are required in your typical Alfresco OpenContent build.
  1. Open the alfrescoEmb-bean-config.xml and change the "rendition" bean from the "AlfrescoEmbInternalRenditionImpl" to the "AlfrescoEmbQueueRenditionImpl".
  2. In the project-bean-config.xml, add the following bean:
-    <bean id="alf-rendition-creator" class="com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionCreator" depends-on="SearchService">
-        <property name="serviceRegistry" ref="ServiceRegistry"/>
-        <property name="tenantAdminService" ref="TenantAdminService"/>
-        <property name="maxThreads" value="${max.num.renditioning.threads}"/>
-        <property name="maxNumRetries" value="${max.num.rendition.retries}"/>
-    </bean>
+     <bean id="alf-rendition-creator" class="com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionCreator" depends-on="SearchService">
+         <property name="serviceRegistry" ref="ServiceRegistry"/>
+         <property name="tenantAdminService" ref="TenantAdminService"/>
+         <property name="maxThreads" value="${max.num.renditioning.threads}"/>
+         <property name="maxNumRetries" value="${max.num.rendition.retries}"/>
+     </bean>
 This is the actual bean which queries for documents which need a rendition, and spins off threads to rendition them.
  3. In the same file, create the following beans to set Spring up to run the job:
         <bean id="renditionCreatorScheduler" class="org.springframework.scheduling.timer.MethodInvokingTimerTaskFactoryBean">
