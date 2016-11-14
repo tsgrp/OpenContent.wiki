@@ -3,17 +3,23 @@ In an effort to provide the ability to asynchronously transform content - both f
 
 # Configuring the Asynchronous Transformer
 To configure the asynchronous Alfresco embedded transformer, only a couple steps are required in your typical Alfresco OpenContent build.
+
  1. Open the alfrescoEmb-bean-config.xml and change the "rendition" bean from the "AlfrescoEmbInternalRenditionImpl" to the "AlfrescoEmbQueueRenditionImpl".
+
  2. In the project-bean-config.xml, add the following bean:
-     <bean id="alf-rendition-creator" class="com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionCreator" depends-on="SearchService">
-         <property name="serviceRegistry" ref="ServiceRegistry"/>
-         <property name="tenantAdminService" ref="TenantAdminService"/>
-         <property name="maxThreads" value="${max.num.renditioning.threads}"/>
-         <property name="maxNumRetries" value="${max.num.rendition.retries}"/>
-     </bean>
+```xml
+    <bean id="alf-rendition-creator" class="com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionCreator" depends-on="SearchService">
+       <property name="serviceRegistry" ref="ServiceRegistry"/>
+       <property name="tenantAdminService" ref="TenantAdminService"/>
+       <property name="maxThreads" value="${max.num.renditioning.threads}"/>
+       <property name="maxNumRetries" value="${max.num.rendition.
+    </bean>
+```
 This is the actual bean which queries for documents which need a rendition, and spins off threads to rendition them.
+
  3. In the same file, create the following beans to set Spring up to run the job:
-        <bean id="renditionCreatorScheduler" class="org.springframework.scheduling.timer.MethodInvokingTimerTaskFactoryBean">
+```xml
+    <bean id="renditionCreatorScheduler" class="org.springframework.scheduling.timer.MethodInvokingTimerTaskFactoryBean">
         <property name="targetObject" ref="alf-rendition-creator" />
         <property name="targetMethod" value="execute" />
     </bean>
@@ -31,10 +37,11 @@ This is the actual bean which queries for documents which need a rendition, and 
             </list>
         </property>
     </bean>
+```
  4. Finally, in your project-placeholders.properties, define the following properties:
- + max.num.renditioning.threads - This property is the maximum amount of threads renditioning documents which can run at once. For external Alfresco transformation servers, a good rule of thumb is N*2, where N is the number of cores on the server.
- + max.num.rendition.retries - This property is the maximum number of times the bean will try to rendition a particular document; if the document fails to rendition this number of times, it is marked as "Failed to Rendition" and the job will no longer pick it up. 
- + rendition.ms.delay - This property is the amount of time the job waits before querying again for new documents, in milliseconds. This is often set to 5000. 
+  + max.num.renditioning.threads - This property is the maximum amount of threads renditioning documents which can run at once. For external Alfresco transformation servers, a good rule of thumb is N*2, where N is the number of cores on the server.
+  + max.num.rendition.retries - This property is the maximum number of times the bean will try to rendition a particular document; if the document fails to rendition this number of times, it is marked as "Failed to Rendition" and the job will no longer pick it up. 
+  + rendition.ms.delay - This property is the amount of time the job waits before querying again for new documents, in milliseconds. This is often set to 5000. 
 
 You're done! HPI will no longer immediately rendition documents. Instead, the documents will be renditioned when the job next picks a document up.
 
@@ -43,9 +50,10 @@ Just follow the steps above! Because the Alfresco external transformation server
 
 # Configuring an external, third-party Transformer
 Support for other transformers at present is limited. If the transformer supports a filesystem-based approach - where you drop files in a folder, a job picks it up and places them in another folder when the renditioning is complete - then this support does exist. Follow the steps below.
-1. In the alfrescoEmb-bean-config.xml file, change the "rendition" bean to the "com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionImpl" class. 
-2. In your project-bean-config, import the "transformation-filesystem-bean-config.xml" file.
-3. Similar to the above step, add the following beans to your project-bean-config:
+ 1. In the alfrescoEmb-bean-config.xml file, change the "rendition" bean to the "com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionImpl" class. 
+ 2. In your project-bean-config, import the "transformation-filesystem-bean-config.xml" file.
+ 3. Similar to the above step, add the following beans to your project-bean-config:
+```xml
     	<task:annotation-driven/>
 	<bean id="alf-rendition-retrieve-job" class="com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionApplier" depends-on="SearchService">
 		<property name="serviceRegistry" ref="ServiceRegistry"/>
@@ -67,12 +75,13 @@ Support for other transformers at present is limited. If the transformer support
 			</list>
 		</property>
 	</bean>
-4. Define the following properties.
- + rendition.ms.delay - the delay between checks for documents which need a rendition applied. As this checks the file system, this may be a rather slow process, and a 1 or 2 second higher delay than normal might be desired.
- + filesystem.dropLocation - This is the place a document which needs to be renditioned should be placed on the filesystem. Note this can be a network drive, etc. 
- + filesystem.transformedLocation - This is the place where documents will be placed when transformed. 
- + filesystem.counterTries - This is the number of times the job will attempt to pick up a transformed document before giving up.
- + filesystem.millisBetweenTries - This is the number of milliseconds between trying to pick up a transformed document.
- + oc.rest.endpoint - This is a property which points to where one of the smaller, "receiver" OpenContents exists which can return transformed documents.
-5. A new "filesystemTransform" OpenContent project should be deployed to a server where the transformations take place; this will be in charge of receiving requests from the server we configured above, and simply serving the documents up when requested. **The above properties must also be defined in this project.**
-6. You're done! Please note that the server with the "primary" OpenContent deployed must be able to contact the servers which have the "filesystemTransform" OpenContents deployed, as this is how the transformed content is communicated.
+```
+ 4. Define the following properties.
+  + rendition.ms.delay - the delay between checks for documents which need a rendition applied. As this checks the file system, this may be a rather slow process, and a 1 or 2 second higher delay than normal might be desired.
+  + filesystem.dropLocation - This is the place a document which needs to be renditioned should be placed on the filesystem. Note this can be a network drive, etc. 
+  + filesystem.transformedLocation - This is the place where documents will be placed when transformed. 
+  + filesystem.counterTries - This is the number of times the job will attempt to pick up a transformed document before giving up.
+  + filesystem.millisBetweenTries - This is the number of milliseconds between trying to pick up a transformed document.
+  + oc.rest.endpoint - This is a property which points to where one of the smaller, "receiver" OpenContents exists which can return transformed documents.
+ 5. A new "filesystemTransform" OpenContent project should be deployed to a server where the transformations take place; this will be in charge of receiving requests from the server we configured above, and simply serving the documents up when requested. **The above properties must also be defined in this project.**
+ 6. You're done! Please note that the server with the "primary" OpenContent deployed must be able to contact the servers which have the "filesystemTransform" OpenContents deployed, as this is how the transformed content is communicated.
