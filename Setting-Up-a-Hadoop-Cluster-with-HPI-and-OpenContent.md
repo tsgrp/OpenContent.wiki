@@ -43,7 +43,7 @@ HPI configurations live on the filesystem of the application server that is runn
 #####OpenContent Configuration
 Update the following files in the OpenContent.war file before the war file is deployed (or changed in the exploded OpenContent instance and restarted).
 
-1. OpenContent/WEB-INF/classes/override-placeholders.properties:
+1. OpenContent/WEB-INF/classes/override-placeholders.properties (NOTE: If you are using the HBaseUserImpl you don't need to update the LDAP properties):
 
 ```properties
 #IPs or hostnames for each of the zookeeper servers in your cluster, comma separated (usually deployed in odd numbers)
@@ -107,7 +107,7 @@ ldap.usersInGroupSearchFilter=(&(objectClass=person)(memberof=CN={0},OU=company,
 ###Initialize HBase Tables/ACLs
 The metadata and content stored in Hadoop needs to be stored in tables in HBase. There are three tables that are used to store this information that need to be created.
 
-To initialize your OpenContent instance, run the following commands:
+**To initialize your OpenContent instance, run the following commands (Using LDAP):**
 ```shell
 curl -X POST "http://<tomcatServer>:8080/OpenContent/rest/authentication/newSessionSimple?username=ldapUsername&password=passwordForUser"
 ```
@@ -131,6 +131,11 @@ curl -X POST "http://tomcatServer:8080/OpenContent/rest/hbase/setupHBaseEnvironm
 
 Assuming a success message is returned, you are now ready to log into your HPI instance by going to the following URL:
 http://tomcatServer:8080/hpi
+
+**To initialize your OpenContent instance, run the following commands (Using HBaseUserImpl):**
+```shell
+curl -X POST "http://<tomcatServer>:8080/OpenContent/rest/hbase/initHBaseEnvironment?username=admin&password=admin&createGroups=true&createUsers=true"
+```
 
 **Table Structure**
 
