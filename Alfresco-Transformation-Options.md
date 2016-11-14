@@ -3,8 +3,8 @@ In an effort to provide the ability to asynchronously transform content - both f
 
 # Configuring the Asynchronous Transformer
 To configure the asynchronous Alfresco embedded transformer, only a couple steps are required in your typical Alfresco OpenContent build.
-1. Open the alfrescoEmb-bean-config.xml and change the "rendition" bean from the "AlfrescoEmbInternalRenditionImpl" to the "AlfrescoEmbQueueRenditionImpl".
-2. In the project-bean-config.xml, add the following bean:
+ 1. Open the alfrescoEmb-bean-config.xml and change the "rendition" bean from the "AlfrescoEmbInternalRenditionImpl" to the "AlfrescoEmbQueueRenditionImpl".
+ 2. In the project-bean-config.xml, add the following bean:
     <bean id="alf-rendition-creator" class="com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionCreator" depends-on="SearchService">
         <property name="serviceRegistry" ref="ServiceRegistry"/>
         <property name="tenantAdminService" ref="TenantAdminService"/>
@@ -12,7 +12,7 @@ To configure the asynchronous Alfresco embedded transformer, only a couple steps
         <property name="maxNumRetries" value="${max.num.rendition.retries}"/>
     </bean>
 This is the actual bean which queries for documents which need a rendition, and spins off threads to rendition them.
-3. In the same file, create the following beans to set Spring up to run the job:
+ 3. In the same file, create the following beans to set Spring up to run the job:
         <bean id="renditionCreatorScheduler" class="org.springframework.scheduling.timer.MethodInvokingTimerTaskFactoryBean">
         <property name="targetObject" ref="alf-rendition-creator" />
         <property name="targetMethod" value="execute" />
@@ -31,7 +31,7 @@ This is the actual bean which queries for documents which need a rendition, and 
             </list>
         </property>
     </bean>
-4. Finally, in your project-placeholders.properties, define the following properties:
+ 4. Finally, in your project-placeholders.properties, define the following properties:
  + max.num.renditioning.threads - This property is the maximum amount of threads renditioning documents which can run at once. For external Alfresco transformation servers, a good rule of thumb is N*2, where N is the number of cores on the server.
  + max.num.rendition.retries - This property is the maximum number of times the bean will try to rendition a particular document; if the document fails to rendition this number of times, it is marked as "Failed to Rendition" and the job will no longer pick it up. 
  + rendition.ms.delay - This property is the amount of time the job waits before querying again for new documents, in milliseconds. This is often set to 5000. 
