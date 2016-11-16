@@ -12,7 +12,7 @@ To configure the asynchronous Alfresco embedded transformer, only a couple steps
        <property name="serviceRegistry" ref="ServiceRegistry"/>
        <property name="tenantAdminService" ref="TenantAdminService"/>
        <property name="maxThreads" value="${max.num.renditioning.threads}"/>
-       <property name="maxNumRetries" value="${max.num.rendition.
+       <property name="maxNumRetries" value="${max.num.rendition.retries}"/>
     </bean>
 ```
 This is the actual bean which queries for documents which need a rendition, and spins off threads to rendition them.
