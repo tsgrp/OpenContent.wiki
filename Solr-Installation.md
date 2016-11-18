@@ -50,3 +50,11 @@ Navigate to the solr install directory (Linux default: /opt/solr/bin)
 ```solr create -c hadoop -d C:\dev\HPI\hpiTrunk\demo-setup\solr\solr-core\solr-core-sample```
 
 This will copy the schema into Solr and create a collection named hadoop on the Solr server that is ready to be used to index your data created through OpenContent.
+
+
+####Advanced Solr Installation Settings
+
+Starting a Solr cloud member (making sure to substitute in the hostnames/ips of all of the zookeeper instances in your cluster):
+```shell
+./bin/solr start -c -z zookeeperl:2181,zookeeper2:2181,zookeeperN:2181
+```
