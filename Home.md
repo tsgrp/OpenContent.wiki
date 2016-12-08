@@ -49,6 +49,8 @@ Welcome to the OpenContent wiki!
 
 [[Troubleshooting HBase]]
 
+[[Encryption in HBase]]
+
 ## Basics
 [[OpenContent Source Folder Structure]]
 
