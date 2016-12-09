@@ -1,3 +1,5 @@
+
+***
 There are two options for encryption in HBase: Storing key id's with each object and connecting to a server to get the actual keys or storing the keys in a config file and everything uses those keys. 
 
 ## Storing the keys locally
@@ -16,3 +18,5 @@ To set the Metadata Encryption Key, you need to go into your projects project-be
     </bean>`> 
 In this example OpenContent would encrypt the objectName of an object with the key "1234567890123456".
 NOTE: OpenContent expects the repo names of the attribute you wish to encrypt
+
+***
