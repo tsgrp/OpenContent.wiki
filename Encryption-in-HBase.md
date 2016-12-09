@@ -39,6 +39,6 @@ In this example OpenContent would encrypt the objectName of an object with the k
 NOTE: OpenContent expects the repo names of the attribute you wish to encrypt
 
 The next step is to create a config class that extends the HBaseConfig class. In this class you will need to override the:  
-`String getContentEncryptionKey(), String getContentEncryptionKey(String keyId), Map<String, String> getEncryptionAttrMap(), getEncryptionMetadataKey(String keyId), setEncryptionAttrMap(Map<String, String> encryptionAttrMap) `. You are then responsible for writing the code to connect to your specific server in this config class. There are example config class in trunk to look at.
+`String getContentEncryptionKey(), String getContentEncryptionKey(String keyId), Map<String, String> getEncryptionAttrMap(), getEncryptionMetadataKey(String keyId), setEncryptionAttrMap(Map<String, String> encryptionAttrMap) `. You are then responsible for writing the code to connect to your specific server in this config class. There are example config classes in trunk to look at.
 
 
