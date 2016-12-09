@@ -7,7 +7,7 @@ To set the Content Encryption Key, put in your override-placeholders.properties
 NOTE: KEYNAME's MUST be have a length that is a multiple of 16.
 
 To set the Metadata Encryption Key, you need to go into your projects project-bean-config.xml and set up the EncryptionAttrMap. Here is an example set up:
-        `> <bean id="EncryptionAttrMap" class="java.util.HashMap">
+        > `<bean id="EncryptionAttrMap" class="java.util.HashMap">
             <constructor-arg index="0">
               <map>
             	  <entry key="objectName_s" value="1234567890123456" />
