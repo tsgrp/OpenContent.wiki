@@ -18,7 +18,7 @@ sudo bash ./install_solr_service.sh solr-5.5.3.tgz
 
 This will start a install Solr as a service and start it with no collections. 
 
-###Install Solr on Linux and run 'on-demand' as a Cloud Cluster
+###Install Solr on Linux and run 'on-demand' as a Standalone SolrCloud cluster with an Embedded Zookeeper
 1. Download http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.tgz
 1. Extract somewhere on your filesystem (Ex: /opt/solr-5.5.3)
 1. Navigate to the bin directory (Ex: /opt/solr-5.5.3/bin)
@@ -54,7 +54,29 @@ This will copy the schema into Solr and create a collection named hadoop on the 
 
 ####Advanced Solr Installation Settings
 
-Starting a Solr cloud member (making sure to substitute in the hostnames/ips of all of the zookeeper instances in your cluster):
+####Install an external Zookeeper Quorum
+1. Download Zookeeper from https://zookeeper.apache.org/releases.html
+1. Extract somewhere on your filesystem (Ex: /opt/zookeeper-3.4.9)
+1. Navigate to the configdirectory (Ex: /opt/zookeeper-3.4.9/conf)
+1. Create a text file named zoo.cfg in this folder with the following
+    ```
+    dataDir=/var/lib/zookeeperdata/1
+    clientPort=2181
+    initLimit=5
+    syncLimit=2
+    server.1=serverIp1:2888:3888
+    server.2=serverIp2:2888:3888
+    server.3=serverIp3:2888:3888
+    ```
+1. Navigate to the bin directory (Ex: /opt/zookeeper-3.4.9/bin)
+1. Start the Zookeeper Instances by running the command:
+```./zkServer.sh start```
+1. Rinse and repeat for each server in the quorum
+
+
+####Starting a Solr cloud member
+This will start a SolrCloud member server:
+(make sure to substitute in the hostnames/ips of all of the zookeeper instances in your external Zookeeper cluster):
 ```shell
 ./bin/solr start -c -z zookeeperl:2181,zookeeper2:2181,zookeeperN:2181
 ```
