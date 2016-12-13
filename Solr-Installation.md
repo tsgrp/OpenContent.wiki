@@ -56,7 +56,8 @@ This will copy the schema into Solr and create a collection named hadoop on the 
 
 ##Advanced Solr Installation Settings
 
-####Install an external Zookeeper Quorum
+###Install an external Zookeeper Cluster
+Use this in a production environment that you would like to have three external zookeepers that run your SolrCloud cluster:
 1. Download Zookeeper from https://zookeeper.apache.org/releases.html
 1. Extract somewhere on your filesystem (Ex: /opt/zookeeper-3.4.9)
 1. Navigate to the configdirectory (Ex: /opt/zookeeper-3.4.9/conf)
@@ -76,8 +77,8 @@ This will copy the schema into Solr and create a collection named hadoop on the 
 1. Rinse and repeat for each server in the quorum
 
 
-##Starting a Solr cloud member
-This will start a SolrCloud member server as a member of a SolrCloud formation with an external Zookeeper:
+###Starting a Solr cloud member
+This will start a SolrCloud member server as a member of a SolrCloud formation (rather than running a standalone instance of Solr with its own collections) with an external Zookeeper:
 (make sure to substitute in the hostnames/ips of all of the zookeeper instances in your external Zookeeper cluster):
 ```shell
 ./bin/solr start -c -z zookeeperl:2181,zookeeper2:2181,zookeeperN:2181
