@@ -58,6 +58,7 @@ This will copy the schema into Solr and create a collection named hadoop on the 
 
 ###Install an external Zookeeper Cluster
 Use this in a production environment that you would like to have three external zookeepers that run your SolrCloud cluster:
+
 1. Download Zookeeper from https://zookeeper.apache.org/releases.html
 1. Extract somewhere on your filesystem (Ex: /opt/zookeeper-3.4.9)
 1. Navigate to the configdirectory (Ex: /opt/zookeeper-3.4.9/conf)
@@ -83,3 +84,4 @@ This will start a SolrCloud member server as a member of a SolrCloud formation (
 ```shell
 ./bin/solr start -c -z zookeeperl:2181,zookeeper2:2181,zookeeperN:2181
 ```
+Once you have started all SolrCloud members, run the "Installing our 'collection' to Solr" script steps to create your Solr collection.
