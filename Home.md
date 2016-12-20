@@ -46,6 +46,7 @@ Welcome to the OpenContent wiki!
 
 ##Hadoop/HBase
 [[Setting Up a Hadoop Cluster with HPI and OpenContent]]
+
 [[Encryption in HBase]]
 
 ## Basics
