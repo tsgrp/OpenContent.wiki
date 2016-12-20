@@ -46,9 +46,6 @@ Welcome to the OpenContent wiki!
 
 ##Hadoop/HBase
 [[Setting Up a Hadoop Cluster with HPI and OpenContent]]
-
-[[Troubleshooting HBase]]
-
 [[Encryption in HBase]]
 
 ## Basics
@@ -69,8 +66,6 @@ Welcome to the OpenContent wiki!
 [[Grouped Condition Evaluator]]
 
 [[Email Configuration]]
-
-[[Solr-5-Installation]]
 
 ## Activiti Notes
 
