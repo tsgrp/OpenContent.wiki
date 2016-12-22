@@ -10,35 +10,47 @@ It is also possible to deploy Solr on more than one server to replicate and/or s
 
 ##Installing Solr
 
-There are various ways to install/run solr, so pick one of the options that apply to your OS:
+There are various ways to install/run solr, so pick one of the options that apply to your OS. All require downloading the latest version of Solr from http://lucene.apache.org/solr/ (either zip or tgz)
 
-###(Linux Option 1) Install a single Solr instance (no SolrCloud) as a Service on Linux:
+###Option 1 [Linux Only] - Install and run Solr as a Service on Linux:
 
 ```
-wget http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.tgz
 tar xzf solr-5.5.3.tgz solr-5.5.3/bin/install_solr_service.sh --strip-components=2
 sudo bash ./install_solr_service.sh solr-5.5.3.tgz
 ```
 
-This will start a install Solr as a service and start it with no collections. 
+This will start a install Solr as a service and start it in standalone mode (not SolrCloud) with no collections. 
 
-###(Linux Option 2) Install Solr on Linux and run 'on-demand' as a Standalone SolrCloud cluster with an Embedded Zookeeper
-This will simply explode Solr somewhere and start it in "SolrCloud" mode with an embedded Zookeeper instance for testing purposes (not recommended for production).
+If you want to force the Solr service to start as a member of an external Zookeeper (recommended for production), just add the following ENV variables to Linux:
 
-1. Download http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.tgz
-1. Extract somewhere on your filesystem (Ex: /opt/solr-5.5.3)
-1. Navigate to the bin directory (Ex: /opt/solr-5.5.3/bin)
-1. Run the command: `solr -e cloud`
-1. When prompted select: number of nodes, port (default 8983), shards, replicas/shard, configs (default basic_configs) 
+```
+ZK_HOST=zk1,zk2,zk3
+```
 
-**NOTE**: You will be forced to make a collection during this process, you may delete this collection after the installation is complete.
+###Option 2 - Extract and run 'on-demand' standalone Solr
+This will simply explode Solr somewhere and start it as a standalone Solr instance (NO SolrCloud)
 
+1. Extract Solr somewhere on your filesystem (Ex: /opt/solr-5.5.3 or C:\Apache\solr-5.5.3)
+1. Navigate to the bin directory (Ex: /opt/solr-5.5.3/bin or C:\Apache\solr-5.5.3\bin)
+1. Run the command: `solr start`
 
-###(Windows Option 1) Install Solr on Windows and run 'on-demand'
+###Option 3 - Extract and run Solr 'on-demand' as SolrCloud and an Embedded Zookeeper
+This will explode Solr somewhere and start it in 'SolrCloud' mode with an embedded Zookeeper instance (not recommended for production).
 
-1. Download http://archive.apache.org/dist/lucene/solr/5.5.3/solr-5.5.3.zip
-1. Extract somewhere on your filesystem (Ex: C:\Apache\solr-5.5.3)
-1. Open a command prompt to \solr-5.5.3\bin, and run: `solr start` to start a solr server running on port 8983
+1. Extract somewhere on your filesystem (Ex: /opt/solr-5.5.3 or C:\Apache\solr-5.5.3)
+1. Navigate to the bin directory (Ex: /opt/solr-5.5.3/bin or C:\Apache\solr-5.5.3\bin)
+1. Run the command: `solr start -c`
+1. You now have a running Solr server with just one server, but it is running as a SolrCloud instance with an embedded Zookeeper.
+
+###Option 4 - Extract and run Solr 'on-demand' as SolrCloud leveraging an External Zookeeper
+This will explode Solr somewhere and start it in "SolrCloud" mode, connecting to an external Zookeeper quorum (see https://github.com/tsgrp/OpenContent/wiki/Solr-Installation#install-an-external-zookeeper-cluster)
+
+1. Extract somewhere on your filesystem (Ex: /opt/solr-5.5.3 or C:\Apache\solr-5.5.3)
+1. Navigate to the bin directory (Ex: /opt/solr-5.5.3/bin or C:\Apache\solr-5.5.3\bin)
+1. Run the command: `solr start -c -z zk1:2181,zk2:2181,zk3:2181` where zk1, zk2, zk3 is the IP/Server Name of each of the RUNNING external zookeeper instances.
+1. Solr will start and join this Zookeeper quorum as a member Solr server.
+1. You must start ALL separate Solr instances with the `-z` command BEFORE creating any collections to allow for Zookeeper to properly balance with your requested replication factor and sharding 
+
 
 ##Installing our 'collection' to Solr
 Once the Solr instance is up and running (regardless of if it is standalone, SolrCloud Embedded, SolrCloud External Zookeeper), run the following command to create a collection (using TSG's tuned schema for performance and full-text search configurations). Note, it is best practice to spin up all of the members of a SolrCloud instance prior to installing the collection as it will balance the replicas/shards in the most efficient manner if all instances are up when the collection is installed. TSG's solr-core-sample configurations should be copied somewhere on the Solr server that is accessible for the script to copy from and the path updated in the below command. NOTE: **On Linux, be sure you run this command as the 'solr' user** if you used the service install, as other users will not have permissions.
@@ -50,12 +62,13 @@ Navigate to the solr install directory (Linux default: /opt/solr/bin)
 
 ```solr create -c hadoop -d /home/ubuntu/solr-core-sample``` 
 
-Note: if you are running a SolrCloud instance, and want to use replication/sharding, you will run the following, which will force a replicationFactor of 2 in your SolrCloud instance: ```solr create -c hadoop -d /home/ubuntu/solr-core-sample -rf 2``` 
 
 ```logout``` _to return to your existing user_
 
 ###Windows
 ```solr create -c hadoop -d C:\dev\HPI\hpiTrunk\demo-setup\solr\solr-core\solr-core-sample```
+
+Note: if you are running a SolrCloud instance, and want to use replication/sharding, you will run the following, which will force a replicationFactor of 2 in your SolrCloud instance: ```solr create -c hadoop -d /home/ubuntu/solr-core-sample -rf 2``` 
 
 This will copy the schema into Solr and create a collection named hadoop on the Solr server that is ready to be used to index your data created through OpenContent.
 
@@ -83,12 +96,3 @@ Where server.x is the IP address of each server in your zookeeper quorum.
 1. Start the Zookeeper Instances by running the command:
 `./zkServer.sh start`
 1. Rinse and repeat for each server in the quorum
-
-
-###Starting a Solr cloud member
-This will start a SolrCloud member server as a member of a SolrCloud formation (rather than running a standalone instance of Solr with its own collections) with an external Zookeeper:
-(make sure to substitute in the hostnames/ips of all of the zookeeper instances in your external Zookeeper cluster):
-```shell
-./bin/solr start -c -z zookeeperl:2181,zookeeper2:2181,zookeeperN:2181
-```
-Once you have started all SolrCloud members, run the "Installing our 'collection' to Solr" script steps to create your Solr collection.
