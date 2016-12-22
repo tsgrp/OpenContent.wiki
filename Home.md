@@ -49,6 +49,12 @@ Welcome to the OpenContent wiki!
 
 [[Encryption in HBase]]
 
+##Solr
+[[Solr Installation]]
+
+[[Solr Authentication]]
+
+
 ## Basics
 [[OpenContent Source Folder Structure]]
 
