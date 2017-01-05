@@ -68,6 +68,8 @@ Welcome to the OpenContent wiki!
 
 ## Configuration
 
+[[External Properties]]
+
 [[Transformation Services]]
 
 [[Grouped Condition Evaluator]]
