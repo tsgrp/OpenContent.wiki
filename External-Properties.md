@@ -39,7 +39,7 @@ To enable external properties, include `opencontent-override-placeholders.proper
                 <value>classpath:@propBase@universal-defaults.properties</value>
                 <value>classpath:@propBase@project-placeholders.properties</value>
                 <value>classpath:@propBase@override-placeholders.properties</value>
-                <!--  OC overrides  -->
+                <!--  External overrides  -->
                 <value>classpath:@externalPropBase@opencontent-override-placeholders.properties</value>
             </list>
         </property>
