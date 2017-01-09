@@ -136,7 +136,7 @@ OpenContent is installed into Alfresco as an embedded sub-system:
   - The next step for the HPI/OA install would be to stop the server, so there's no point in starting it up, just to immediately stop it.
 
 ### Ensure Alfresco is Accessible via JMX
-For many installations, it is necessary to access Alfresco via JMX, for example so that you can kick off OC jobs at will. See [Alfresco's Documentation](http://docs.alfresco.com/) for more information on how to enable JMX access to Alfresco:
+For some installations, it is necessary to access Alfresco via JMX, for example so that you can kick off Active Wizard jobs at will. See [Alfresco's Documentation](http://docs.alfresco.com/) for more information on how to enable JMX access to Alfresco:
 
 - [Instructions for 5.1](http://docs.alfresco.com/5.1/tasks/jmx-access.html)
 - [Instructions for 5.0](http://docs.alfresco.com/5.0/tasks/jmx-access.html)
