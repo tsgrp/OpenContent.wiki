@@ -17,13 +17,21 @@ Or open regedit, find your service name, and edit the Java Options.
 ### Configuring JRebel
 If you want to use JRebel on your Alfresco Tomcat, add the following lines to the bottom of the Java Options textarea:
 
+**JRebel 7.x or above**
+```
+-Xverify:none
+-agentpath:C:/jrebel/lib/jrebel64.dll
+-Drebel.properties=C:\Users\{your-user}\.jrebel\jrebel.properties
+```
+
+**JRebel 5.x or 6.x**
 ```
 -Xverify:none
 -javaagent:C:/jrebel/jrebel.jar
 -Drebel.properties=C:\Users\{your-user}\.jrebel\jrebel.properties
 ```
 
-Replace the path to your jrebel.jar with the actual path. Note that unlike a normal catalina.bat file, you cannot use your %REBEL_HOME% environment variable. You must include the entire path to your jrebel.jar.
+Replace the path to your jrebel jar or dll with the actual path. Note that unlike a normal catalina.bat file, you cannot use your %REBEL_HOME% environment variable. You must include the entire path.
 
 Obviously, the path to your jrebel.properties is just an example.  Replace it with the actual path.
 
@@ -34,6 +42,13 @@ After saving your changes, restart your Alfresco Tomcat and you should be good t
 ### Configuring JRebel
 Ensure JRebel is installed and you have a %REBEL_HOME% environment variable.  Edit your ${tomcat.home}/bin/catalina.bat file and add the following lines below the big comment at the top:
 
+**JRebel 7.x or above**
+```
+rem use JRebel
+set JAVA_OPTS=-agentpath:%REBEL_HOME%\lib\jrebel64.dll %JAVA_OPTS%
+```
+
+**JRebel 5.x or 6.x**
 ```
 rem use JRebel
 set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar %JAVA_OPTS%
