@@ -147,7 +147,7 @@ To connect to Alfresco via JMX, insure that alfresco is started and follow these
 
 1. Open up `jconsole.exe`, which is found in the bin directory of your Java installation directory.
 1. Depending on what type of system you are on (Linux vs. Windows) and how Alfresco is started (command line vs. Windows service), the Alfresco tomcat may display as a local java process.  Double click it to launch the JMX console.
-1. If the alfresco Java process is not listed (typically on Windows when Alfresco is started as a service), you must connect via Remove Process:
+1. If the alfresco Java process is not listed (typically on Windows when Alfresco is started as a service), first try connecting to the process with a blank Process Name.  If this doesn't work, you must connect via Remote Process:
   - URL: `service:jmx:rmi:///jndi/rmi://localhost:50500/alfresco/jmxrmi`
   - Username: `controlRole`
   - Password: `change_asap` (or whatever you changed it to)
@@ -159,7 +159,7 @@ On Alfresco 5.1.1, we have seen issues with connecting via JMX on a Windows mach
 - If you are following Alfresco's instructions only, you can connect to JMX only if the Alfresco tomcat is started from a command line.
   - Execute this statement to start up Alfresco in `${alfresco.home}/tomcat/bin`, replacing your alfresco tomcat service name appropriately: `tomcat7.exe //TS//alfrescoTomcat-1`
   - You should now be able to connect to alfresco tomcat via JMX
-- If you would like to start up Alfresco tomcat as a service, follow Alfresco's instructions for setting up JMX, but additional properties are needed in the Java options as well.  See below.  Additionally, the connection string changes to:
+- If you would like to start up Alfresco tomcat as a service, follow Alfresco's instructions for setting up JMX, but additional properties are needed in the Java options as well.  See below.  Additionally, if the blank Process Name doesn't work for you, the connection string changes to:
   - `service:jmx:rmi:///jndi/rmi://localhost:50500/jmxrmi`
 
 *Additional Java Options needed for Alfresco 5.1.1*
