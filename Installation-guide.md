@@ -147,7 +147,7 @@ To connect to Alfresco via JMX, insure that alfresco is started and follow these
 
 1. Open up `jconsole.exe`, which is found in the bin directory of your Java installation directory.
 1. Depending on what type of system you are on (Linux vs. Windows) and how Alfresco is started (command line vs. Windows service), the Alfresco tomcat may display as a local java process.  Double click it to launch the JMX console.
-1. If the alfresco Java process is not listed (typically on Windows when Alfresco is started as a service), first try connecting to the process with a blank Process Name.  If this doesn't work, you must connect via Remote Process:
+1. If the alfresco Java process is not listed (typically on Windows when Alfresco is started as a service), first try connecting to the process with a blank Process Name.  If this doesn't work, you must connect via Remote Process.  Obviously, you must connect using this Remote Process method if Alfresco is running on another machine - just swap `localhost` and the port for the target alfresco host and port.
   - URL: `service:jmx:rmi:///jndi/rmi://localhost:50500/alfresco/jmxrmi`
   - Username: `controlRole`
   - Password: `change_asap` (or whatever you changed it to)
