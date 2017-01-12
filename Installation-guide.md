@@ -162,6 +162,8 @@ On Alfresco 5.1.1, we have seen issues with connecting via JMX on a Windows mach
 - If you would like to start up Alfresco tomcat as a service, follow Alfresco's instructions for setting up JMX, but additional properties are needed in the Java options as well.  See below.  Additionally, if the blank Process Name doesn't work for you, the connection string changes to:
   - `service:jmx:rmi:///jndi/rmi://localhost:50500/jmxrmi`
 
+Note - if you connect via the blank Process Name on windows, but do no see the Alfresco item in the MBeans tab, you must connect with the Remote Process method.
+
 *Additional Java Options needed for Alfresco 5.1.1*
 ```
 -Dcom.sun.management.jmxremote.port=50500
