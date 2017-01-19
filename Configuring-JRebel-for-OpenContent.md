@@ -35,7 +35,7 @@ Replace the path to your jrebel jar or dll with the actual path. Note that unlik
 
 Obviously, the path to your jrebel.properties is just an example.  Replace it with the actual path.
 
-After saving your changes, restart your Alfresco Tomcat and you should be good to go!
+After saving your changes, restart your Alfresco Tomcat.  The first time you start up your server with JRebel 7.x, Jrebel will send you an activation URL.  You need to activate your license by clicking the link before JRebel will work properly.  Activate using the link and restart your server to start using JRebel.
 
 ## OC for Anything Else
 
@@ -53,6 +53,8 @@ set JAVA_OPTS=-agentpath:%REBEL_HOME%\lib\jrebel64.dll %JAVA_OPTS%
 rem use JRebel
 set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar %JAVA_OPTS%
 ```
+
+As with above, the first time you start up your server with JRebel 7.x, Jrebel will send you an activation URL.  You need to activate your license by clicking the link before JRebel will work properly.  Activate using the link and restart your server to start using JRebel.
 
 ## Example rebel.xml for OpenContent
 JRebel works by recognizing a `rebel.xml` file on the classpath that points to where classes should be loaded from.  In general, this will be the default output folder for any project in Eclipse or IntelliJ.  
