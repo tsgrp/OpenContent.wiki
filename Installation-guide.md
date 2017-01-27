@@ -25,7 +25,7 @@ OpenContent requires Java 1.6 or above. Consult your repository of choice for mo
 Before installing OpenContent, it's important that you understand how OC is configured.  Please see the [OpenContent Configuration Guide](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files) for more information.
 
 ## Memory Requirements
-JVM tuning can be a balancing act and ultimately depends on the expected server load and the number of running applications.  One thing to keep in mind when tuning OpenContent's JVM is that OC typically needs a higher PermGen space in the JVM due to the number of loaded classes.  We typically recommend that 256 MB are set aside for PermGen space and at least 2GB of total heap space for light load, and 4GB for normal production load.  4GB is required based on server load or if OpenContent is deployed along with other applications on the same server such as HPI and/or Apache Solr.  Some example settings from Tomcat:
+JVM tuning can be a balancing act and ultimately depends on the expected server load and the number of running applications.  One thing to keep in mind when tuning OpenContent's JVM is that OC typically needs a higher PermGen space in the JVM due to the number of loaded classes.  We typically recommend that 256 MB are set aside for PermGen space (when running Java 7 or lower) and at least 2GB of total heap space for light load, and 4GB for normal production load.  4GB is required based on server load or if OpenContent is deployed along with other applications on the same server such as HPI and/or Apache Solr.  Some example settings from Tomcat:
 
 **2 GB max heap with 256 MB of PermGen**
 
@@ -51,7 +51,9 @@ Linux:
 export CATALINA_OPTS="$CATALINA_OPTS -Xms256m -Xmx4096m -XX:MaxPermSize=256m"
 ```
 
-Note that in the 4GB examples above, we did not increase the MaxPermSize over the 2GB examples.  This is because the PermGen space only needs to be large enough to hold the loaded classes.  Adding more PermGen space will only waste heap space.
+PermGen Notes:
+- Java 8 removed the need for PermGen space in the heap.
+- In the 4GB examples above, we did not increase the MaxPermSize over the 2GB examples.  This is because the PermGen space only needs to be large enough to hold the loaded classes.  Adding more PermGen space will only waste heap space.
 
 Note that for Alfresco on Windows, you cannot edit the `CATALINA_OPTS` directly.  You must modify the service properties by following these steps:
 
