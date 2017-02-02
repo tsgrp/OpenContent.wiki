@@ -19,7 +19,7 @@ Apache Solr | 4.0 and above
 Hadoop / HBase | 2.4.x / 0.98.x 
 
 ### Java
-OpenContent requires Java 1.6 or above. Consult your repository of choice for more detailed requirements.  For example, Alfresco 4.0 and 4.1 require Java 1.6.  Alfresco 4.2 requires Java 1.7.
+OpenContent requires Java 1.7 or above. Consult your repository of choice for more detailed requirements.  For example ALfresco 4.2 supports Java 1.7, Alfresco 5.1 supports Java 1.7 or 1.8, etc.
 
 ## Understand Configuration Files
 Before installing OpenContent, it's important that you understand how OC is configured.  Please see the [OpenContent Configuration Guide](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files) for more information.
