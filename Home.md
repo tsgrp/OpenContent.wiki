@@ -44,7 +44,7 @@ Welcome to the OpenContent wiki!
 
 [[Alfresco Audit Configuration]]
 
-[[Logging Database Calls]]
+[[Logging Database Calls in Alfresco]]
 
 ##Hadoop/HBase
 [[Setting Up a Hadoop Cluster with HPI and OpenContent]]
