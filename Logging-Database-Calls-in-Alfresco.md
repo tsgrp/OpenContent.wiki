@@ -7,7 +7,7 @@ Sometimes, we really need to see what is going on at the DB level, which isn't a
 3. Open up **spy.properties** and un-comment the line reading `driverlist` and add in your DB driver
           eg for OOTB PostGres: `driverlist=org.postgresql.Driver`
 
-4. Open up <ALFRESCO_HOME>\tomcat\shared\classes\***alfresco-global.properties*** and modify both your `db.driver` and `db.url` properties to include P6Spy
+4. Open up <ALFRESCO_HOME>\tomcat\shared\classes\\**alfresco-global.properties** and modify both your `db.driver` and `db.url` properties to include P6Spy
           eg: `db.driver=com.p6spy.engine.spy.P6SpyDriver`
               `db.url=jdbc:p6spy:postgresql://localhost:5432/${db.name}`
 
