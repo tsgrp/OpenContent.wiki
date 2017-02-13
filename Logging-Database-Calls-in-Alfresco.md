@@ -1,4 +1,4 @@
-Sometimes, we really need to see what is going on at the DB level, which isn't always the easiest to setup in Alfresco. Luckily, P6Spy makes setting this is extremely simple for Tomcat setups.
+Sometimes, we really need to see what is going on at the DB level, which isn't always the easiest to setup in Alfresco. Luckily, P6Spy makes setting this up extremely simple for Tomcat.
 
 1. Download [P6Spy from Maven.](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22p6spy%22) If you are using Java 1.6 or later, you will need P6Spy 1.3.
 
