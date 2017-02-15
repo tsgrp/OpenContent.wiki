@@ -11,4 +11,4 @@ Sometimes, we really need to see what is going on at the DB level, which isn't a
 <br>          eg: `db.driver=com.p6spy.engine.spy.P6SpyDriver`
               `db.url=jdbc:p6spy:postgresql://localhost:5432/${db.name}`
 
-5. When you startup Alfresco, there should now be a spy.log in the same directory as alfresco.log (\<ALFRESCO_HOME\> be default) which contains all of your DB statements getting run.
+5. When you startup Alfresco, there should now be a spy.log in the same directory as alfresco.log (\<ALFRESCO_HOME\> by default) which contains all of your DB statements getting run.
