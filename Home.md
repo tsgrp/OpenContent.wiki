@@ -78,6 +78,8 @@ Welcome to the OpenContent wiki!
 
 [[Email Configuration]]
 
+[Enhanced Logging](https://github.com/tsgrp/OpenContent/wiki/Enhanced-Logging)
+
 ## Activiti Notes
 
 [[Configuring Task Emails]]
