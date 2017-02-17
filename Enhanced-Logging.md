@@ -1,6 +1,5 @@
 # Overview:
 
-***
 Enhanced Logging is a feature in OpenContent that records metrics for certain events that occur, These events consist of: 
 * A document being versioned, (version)
 * A document being updated (update)
@@ -13,6 +12,23 @@ Enhanced Logging is a feature in OpenContent that records metrics for certain ev
 The metrics included in these events include how long the task took, on what document the event took place on, what properties that document had, and what user called the event (except for the login and logout events), All of this data is stored in a JSON file that is specified with its bean. That JSON file can then be uploaded to Kibana for analytics. 
 # Enabling:
 To enable Enhanced Logging insert the following bean into the project-bean-config.xml. 
+
+`<bean id="EnhancedLogging" class="com.tsgrp.opencontent.core.logging.EnhancedLogging">
+		<property name="events">
+			<list>
+			 <value>getContent</value>
+				<value>update</value>
+				<value>checkout</value>
+				<value>cancekCheckout</value>
+				<value>create</value>
+				<value>login</value>
+				<value>logout</value>
+			</list>
+		</property>
+		<property name="timeZone" value="America/Chicago"/>
+		<property name="maxThreads" value="6"/>
+		<property name="pathTologFile" value="C:\logging\log.json"/>
+	</bean>`
 
 The events list contains the events you wish to take metrics on. The possible events are version, update, getContent, cancelCheckout, checkout, login, and logout. The timeZone property should match what timezone the Kibana instance is in. The pathToLogFile should be the exact path to the json file that we are logging to. If no path is given then the file will be created in the the tomcat bin folder with the name oc-enhancedLogging,json. The maxThreads property indicates how many threads the logger should have active at once, by default the value is 5.
 
@@ -43,6 +59,12 @@ The events list contains the events you wish to take metrics on. The possible ev
   -From here you can import the file “sample-configs.json” file
 
 # Rest Endpoint Time Tracking
+Enhanced Logging as allows the ability to time how long a REST endpoint takes from start to finish and logs it to the oc-debug.log. To enable it add the following property to the authenticationHandlerInterceptor bean in the oc-rest-spring.xml.
 
+`<property name="restCallsToTime">
+			<list>
+                           <value>/content/</value>
+			</list>
+		</property>`
 
-
+The above example would log any endpoint containing the /content/ string in its url. These values can be as specific or general as needed.
