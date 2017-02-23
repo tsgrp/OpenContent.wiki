@@ -20,6 +20,13 @@ Visit the Ambari Web GUI at http://ambariserverip:8080
 
 Walk through the guide for setting up your Cluster. Once the install is complete, ensure that you are seeing a healthy Ambari dashboard status for your HDFS and HBase services.
 
+Once the Cluster has been initialized, we must update the following setting in the Ambari HBase Configs:
+
+![](https://github.com/tsgrp/OpenContent/blob/master/wiki-images/hbase-max-filesize.png?raw=true)
+
+Maximum Record Size = max filesize in bytes that you need to support in the repository.
+
+
 Some Helpful Tips:
 
 1. TSG's OpenContent/HPI solution requires ONLY the following services to be installed:
@@ -101,6 +108,10 @@ ldap.usersInGroupSearchFilter=(&(objectClass=person)(memberof=CN={0},OU=company,
     <name>hbase.zookeeper.quorum</name>
     <!--IPs/hostnames of the Zookeeper servers -->
     <value>ip-172-31-5-193.ec2.internal:2181,ip-172-31-5-192.ec2.internal:2181,ip-172-31-5-195.ec2.internal:2181</value>
+  </property>
+  <property>
+    <name>hbase.client.keyvalue.maxsize</name>
+    <value>50000000</value>
   </property>
 ```
 
