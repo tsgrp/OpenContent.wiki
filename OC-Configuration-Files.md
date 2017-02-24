@@ -8,7 +8,7 @@ Spring loads properties files into the system in a specific order to allow overr
 1. override-placeholders.properties
 1. opencontent-override-placeholders.properties (This file is stored outside of open content.  see [[External Properties]])
 
-Therefore, if you you want to override a property in one of the defaults, you should place the overridden value in one of the two higher level properties files.  Technically, it doesn't matter which, as long as the final value is correct for your system.  However, TSG uses the following strategy:
+Therefore, if you you want to override a property in one of the defaults, you should place the overridden value in one of the higher level properties files.  Technically, it doesn't matter which, as long as the final value is correct for your system.  However, TSG uses the following strategy:
 
 - use `project-placeholders.properties` for values that do not change between project builds.
 - use `override-placeholders.properties` for values that will change between builds using an overlay.
