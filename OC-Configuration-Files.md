@@ -10,8 +10,9 @@ Spring loads properties files into the system in a specific order to allow overr
 
 Therefore, if you you want to override a property in one of the defaults, you should place the overridden value in one of the two higher level properties files.  Technically, it doesn't matter which, as long as the final value is correct for your system.  However, TSG uses the following strategy:
 
-- use project-placeholders.properties for values that do not change between environments (ex: DEV, QA, PROD).
-- use override-placeholders.properties for values that will change between environments.
+- use `project-placeholders.properties` for values that do not change between project builds.
+- use `override-placeholders.properties` for values that will change between builds using an overlay.
+- use `opencontent-override-placeholders.properties` for environment specific values (ex: paths, server names, etc.)
 
 Since all OC properties are available to the entire OC application by default, follow the naming convention for any new property keys: {ocModule}.{package}.{moreSpecificPackage}....{propertyName}
 
