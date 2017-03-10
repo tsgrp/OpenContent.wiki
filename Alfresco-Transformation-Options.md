@@ -48,6 +48,37 @@ You're done! HPI will no longer immediately rendition documents. Instead, the do
 # Configuring the Alfresco External Transformer
 Just follow the steps above! Because the Alfresco external transformation server utilizes the same Alfresco API, the steps above will work with a correctly configured external transformation server. Steps for configuring the external Alfresco transformation server can be found in the Alfresco documentation.
 
+# Configuring the JodConverter Tranformer File Size Limits
+The JodConverter has default size limits on several file extensions that prevent files larger than the defaults from being transformed. These defaults are embedded in the transformer.properties file in the alfresco repository jar. If you would like to override these place the appropriate line in your alfresco-global.properties override with the size value you deem correct.
+
+```
+content.transformer.JodConverter.extensions.xlsm.pdf.maxSourceSizeKBytes=1536
+content.transformer.JodConverter.extensions.pptm.pdf.maxSourceSizeKBytes=4096
+content.transformer.JodConverter.extensions.xls.pdf.maxSourceSizeKBytes=10240
+content.transformer.JodConverter.extensions.sldm.pdf.maxSourceSizeKBytes=4096
+content.transformer.JodConverter.extensions.xltx.pdf.maxSourceSizeKBytes=1536
+content.transformer.JodConverter.extensions.potx.pdf.maxSourceSizeKBytes=4096
+content.transformer.JodConverter.extensions.docx.pdf.maxSourceSizeKBytes=768
+content.transformer.JodConverter.extensions.xlsx.pdf.maxSourceSizeKBytes=1536
+content.transformer.JodConverter.extensions.pptx.pdf.maxSourceSizeKBytes=4096
+content.transformer.JodConverter.extensions.xlam.pdf.maxSourceSizeKBytes=1536
+content.transformer.JodConverter.extensions.ppt.pdf.maxSourceSizeKBytes=6144
+content.transformer.JodConverter.extensions.docm.pdf.maxSourceSizeKBytes=768
+content.transformer.JodConverter.extensions.xltm.pdf.maxSourceSizeKBytes=1536
+content.transformer.JodConverter.extensions.dotx.pdf.maxSourceSizeKBytes=768
+content.transformer.JodConverter.extensions.xlsb.pdf.maxSourceSizeKBytes=1536
+content.transformer.JodConverter.extensions.sldx.pdf.maxSourceSizeKBytes=4096
+content.transformer.JodConverter.extensions.ppsm.pdf.maxSourceSizeKBytes=4096
+content.transformer.JodConverter.extensions.potm.pdf.maxSourceSizeKBytes=4096
+content.transformer.JodConverter.extensions.txt.pdf.maxSourceSizeKBytes=5120
+content.transformer.JodConverter.extensions.ppam.pdf.maxSourceSizeKBytes=4096
+content.transformer.JodConverter.extensions.dotm.pdf.maxSourceSizeKBytes=768
+content.transformer.JodConverter.extensions.doc.pdf.maxSourceSizeKBytes=10240
+content.transformer.JodConverter.extensions.vsd.pdf.maxSourceSizeKBytes=4096
+content.transformer.JodConverter.extensions.vsdx.pdf.maxSourceSizeKBytes=4096
+content.transformer.JodConverter.extensions.ppsx.pdf.maxSourceSizeKBytes=4096
+```
+
 # Configuring an external, third-party Transformer
 Support for other transformers at present is limited. If the transformer supports a filesystem-based approach - where you drop files in a folder, a job picks it up and places them in another folder when the renditioning is complete - then this support does exist. Follow the steps below.
  1. In the alfrescoEmb-bean-config.xml file, change the "rendition" bean to the "com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionImpl" class. 
