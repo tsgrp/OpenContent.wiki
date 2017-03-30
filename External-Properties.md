@@ -1,3 +1,5 @@
+When deploying to a client environment, it's beneficial to have the OC WAR/AMP be environmentally agnostic.  That is, you should be able to deploy the OC WAR/AMP to any environment without making any changes.  This is achieved by taking any environment specific properties out of the deployed WAR/AMP and putting them in an external properties file.  Note, to learn how to do the same thing with other TSG projects [see here](https://github.com/tsgrp/HPI/wiki/Creating-Environmentally-Agnostic-Deployments).
+
 By default Tomcat's classpath only extends to the WARs in the ```webapps``` directory. To pass the `shared/classes` and `shared/jars` directories on the classpath, add the following configuration to ```TOMCAT_HOME/conf/catalina.properties```:
 
 ```bash
