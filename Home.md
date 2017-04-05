@@ -10,7 +10,8 @@ Welcome to the OpenContent wiki!
 [[OpenContent Issue and Enhancement Management]]
 
 
-##Javadocs
+## Javadocs
+
 **Latest Release (2.4)**
 
 [OC API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/2.4/)
