@@ -25,7 +25,7 @@ Welcome to the OpenContent wiki!
 | [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/edge/)
 
 ## TSG Development Practices
-[README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
+[README before starting development](https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
 
 ## Development Tools
 [[Importing an OC Project to Eclipse]]
