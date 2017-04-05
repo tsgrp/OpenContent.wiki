@@ -44,10 +44,10 @@ Run directions for the [Solr Install](https://github.com/tsgrp/OpenContent/wiki/
 ### Installing HPI and OpenContent onto your Hadoop Cluster
 OpenContent and HPI run on a Tomcat server. TSG recommends this Tomcat server be installed on a separate server than your Hadoop services. Once this server is up and running (and configured per the below instructions), we will be deploying hpi.war and OpenContent.war to this tomcat instance.
 
-#####HPI Configurations
+##### HPI Configurations
 HPI configurations live on the filesystem of the application server that is running HPI. These configurations drive the HPI admin interface and control items such as the object types that are configured, as well as how search and the stage are configured amongst other things. Once you have installed your tomcat server, we need to copy over the HPI sample configurations to jumpstart your HPI configurations. Copy the `hpi-sample-configs` directory to a location on the filesystem of your application server. 
 
-#####OpenContent Configuration
+##### OpenContent Configuration
 Update the following files in the OpenContent.war file before the war file is deployed (or changed in the exploded OpenContent instance and restarted).
 
 1. OpenContent/WEB-INF/classes/override-placeholders.properties (NOTE: If you are using HBaseUserImpl/HBaseAuthenticationImpl you don't need to update the LDAP properties):
@@ -115,10 +115,10 @@ ldap.usersInGroupSearchFilter=(&(objectClass=person)(memberof=CN={0},OU=company,
   </property>
 ```
 
-###Initialize HBase Tables/ACLs
+### Initialize HBase Tables/ACLs
 The metadata and content stored in Hadoop needs to be stored in tables in HBase. There are three tables that are used to store this information that need to be created.
 
-###To initialize your OpenContent instance, run the following command to initialize the repository:
+### To initialize your OpenContent instance, run the following command to initialize the repository:
 
 ```shell
 curl -X POST "http://tomcatServer:8080/OpenContent/rest/hbase/initHBaseEnvironment?username=admin&password=admin&createGroups=true&createUsers=true"
