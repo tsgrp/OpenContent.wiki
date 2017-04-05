@@ -47,12 +47,13 @@ Welcome to the OpenContent wiki!
 
 [[Logging Database Calls in Alfresco]]
 
-##Hadoop/HBase
+## Hadoop/HBase
+
 [[Setting Up a Hadoop Cluster with HPI and OpenContent]]
 
 [[Encryption in HBase]]
 
-##Solr
+## Solr
 [[Solr Installation]]
 
 [[Solr Authentication]]
