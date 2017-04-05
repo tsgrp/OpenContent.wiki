@@ -30,7 +30,7 @@ The following files in core OC modules hold the action beans:
 * wizard-alfresco-action-bean-config-overrides.xml (Alfresco Active Wizard projects only)
 * wizardDctm-action-bean-config.xml (Documentum Active Wizard projects only)
 
-##Overriding an Action Bean
+## Overriding an Action Bean
 Clients may want different conditions for a specific action, or have custom code that needs to be run when an action is executed. In these cases, you will need to override an action bean in your project-bean-config.xml (or project-action-bean-config.xml if your project has one). Copy and paste the action bean you want to override.
 
 ### Running Custom Code
@@ -41,5 +41,5 @@ Some clients may want to change the conditions that must be met for an action to
 
 To change the conditions on an action, in the condition list, add the name of the condition bean that you want to be required to the list of requiredConditionEvaluatorList.
 
-##Group Condition Evaluators
+## Group Condition Evaluators
 [Read Here](https://github.com/tsgrp/OpenContent/wiki/Grouped-condition-evaluator)
