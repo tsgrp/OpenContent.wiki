@@ -23,3 +23,6 @@ This query will format the 'modifiedDate_dt' column as a date:
 ```
 scan 'documents', {COLUMNS => 'P:modifiedDate_dt:c(com.tsgrp.opencontent.hbase.utilities.HBaseShellFormatters).formatDate'}
 ```
+
+## Filters
+```scan 'documents', {FILTER => "SingleColumnValueFilter ('p', 'objectId_s', =, 'binary:1')"}```
