@@ -1,8 +1,8 @@
-What are Alfresco Behaviors?
+## What are Alfresco Behaviors?
 
 Alfresco behaviors, otherwise known as Alfresco Policies, are methods that are run at pre-defined times inside core Alfresco code. For instance, if a user updates properties from Share, or from HPI, or through code, a corresponding onUpdateProperties behavior can trigger. Alfresco uses behaviors in its own code and in its own extensions. TSG utilizes behaviors to enforce additional extension points for client and core needs. Behaviors are typically considered as the custom code entry point for Alfresco clients for when repository level rules are not enough.
 
-How do I use Alfresco behaviors?
+## How do I use Alfresco behaviors?
 
 1) Determine what you need to happen
 2) Look at available behavior timings and find best fit
@@ -18,7 +18,7 @@ C) Behavior timing (First event, every event, transaction commit)
 D) Suppress other behaviors
 E) Retry mechanisms
 
-What behavior timings are available?
+## What behavior timings are available?
 
 In Alfresco source, see all files that end with "*ServicePolicies":
 
@@ -37,11 +37,11 @@ Some popular behaviors:
 - onAddAspect
 - onContentUpdate
 
-What are some examples of code that we'd want to implement in behaviors?
+### What are some examples of code that we'd want to implement in behaviors?
 
 - Autofile documents
 - Updating properties 
 
-What are some examples of code that we don't want to, or can't, implement in behaviors?
+### What are some examples of code that we don't want to, or can't, implement in behaviors?
 
 - Custom version number policy (have to use registerContentVersionPolicy (sp?) )
