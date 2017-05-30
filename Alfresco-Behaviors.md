@@ -12,11 +12,11 @@ Alfresco behaviors, otherwise known as Alfresco Policies, are methods that are r
 
 Your tuning options will include
 
-A) Changing your behavior name
-B) Changing who executes the behavior code (system, admin, user)
-C) Behavior timing (First event, every event, transaction commit)
-D) Suppress other behaviors
-E) Retry mechanisms
+- Changing your behavior name
+- Changing who executes the behavior code (system, admin, user)
+- Behavior timing (First event, every event, transaction commit)
+- Suppress other behaviors
+- Retry mechanisms
 
 ## What behavior timings are available?
 
