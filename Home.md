@@ -43,6 +43,8 @@ Welcome to the OpenContent wiki!
 ## Alfresco
 [[js-console]]
 
+[[Alfresco Behaviors]]
+
 [[Alfresco Audit Configuration]]
 
 [[Logging Database Calls in Alfresco]]
