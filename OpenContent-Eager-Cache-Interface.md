@@ -21,4 +21,8 @@ When implementing the Abstract Eager Cache, you should provide the types you exp
 Note that the only necessary function to define is the doGenerateCache method; the remaining methods have basic implementations provided. 
 
 ## Example of Cache Use and Definition
-An example of the implementation of this cache is available in the AlfrescoEmbEagerUserCacheImpl ; this implementation provides a definition for the doGenerateCache, as well as the 
+An example of the implementation of this cache is available in the AlfrescoEmbEagerUserCacheImpl; this implementation provides a definition for the doGenerateCache, as well as overrides of getValue and the like.
+
+It's use is typically of more interest. In AlfrescoEmbPicklistImpl#getGroupPicklistItems , the code tries to get the cache and, if it exists, tries to get the group from it, before it even attempts a Lucene search or getContainedAuthorities call against Alfresco; since these calls can take a significant amount of time, this provides huge savings in large environments.
+
+As well, this helps to solidify an interface; note that using this cache allows **all****** the information to be available at runtime, rather than needing to go back to the API to populate usernames, as the default implementation performs.
