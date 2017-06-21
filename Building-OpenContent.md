@@ -1,5 +1,7 @@
 This guide overviews how to build OpenContent from source into an OpenContent.war.  Note that for Alfresco, you do not build an OpenContent.war file - OpenContent is an [Alfresco subsystem](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent-as-an-Alfresco-Subsystem) deployed via an AMP file.
 
+Note - as of June 2017, OC utilizes Gradle 4.0.  See [[Upgrading Builds to Gradle 4.x]] for more information.
+
 ## Source
 **Pull down OpenContent from SVN:**
 * Repo: http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode/OpenContent  - can be placed in C:\Projects\OC\trunk\ for instance.  We will refer to this directory throughout this guide as `$OC_HOME`.
@@ -16,7 +18,7 @@ To configure your build environment within your project folder, follow these ste
 
 1. Create a build properties for your machine in the format: `build-<COMPUTERNAME>.properties`.
 1. Create a setenv for your machine in the format: `setenv-<COMPUTERNAME>.bat`.  This file is not needed for Alfresco builds and is only necessary for non-Alfresco builds if you would like Gradle to automatically deploy the `OpenContent.war` file.
-1. Create an overlay folder for your machine in the 'overlay' folder.  Your overlay folder should have at least a 'classes' subfolder.  After creating, the folder structure should be: ./overlay/${your-overlay-name}/classes.  Alternatively, you can use an existing overlay.
+1. Create an overlay folder for your machine in the 'overlay' folder.  Your overlay folder should have at least a 'classes' subfolder.  After creating, the folder structure should be: `./overlay/${your-overlay-name}/classes`.  Alternatively, you can use an existing overlay.
 
 ## Build Properties
 Create your build-{computername}.properties` file using your computer’s given name (e.g., CLIFTON, NEWPORT, OHARE).  In the `.properties` file, the only required property is `overlay`.  Set this value to the overlay you would like to use during the build.  If you do not define an overlay, you must do so at build time with an -Poverlay switch in the gradle command.
@@ -41,14 +43,18 @@ If your project was setup with a build batch file, building OpenContent can be a
 
     build-oc
 
-By default, the build-oc script calls the current machine's setenv and then executes the following gradle command:
+If you do not have a build script or prefer to call Gradle directly, typical commands include:
 
-    gradle -x test clean build war deploy
+**Generate and deploy OpenContent.war**:
+```
+gradle clean build war deploy
+```
+**Generate tsgrp-opencontent.amp**:
+```
+gradle clean build amp
+```
+Special Alfresco AMP targets include::
 
-
-If you would like to run the gradle command directly, there are some other helpful tasks that you may want to use, including:
-
-* `jettyRunWar` - build and run OC in Jetty
 * `amp` - build OC to an Alfresco AMP.  For the amp target to work properly, you must also include an `alfrescoHome` value your build properties file that points to the path to the root Alfresco install directory.
   * Note - since these are set in a properties file, remember to use forward slashes (or `\\`) in all path values.
 * `installAmp` - build OC into an Alfresco AMP and install it.  `alfrescoHome` is required as well.
@@ -67,17 +73,17 @@ By default, OpenContent defaults certain version properties, contained within `$
 
 **Note - may not be up to date - check in SVN for actual defaults**
 ```properties
-springVersion=3.0.5.RELEASE
+springVersion=3.2.14.RELEASE
 dfcVersion=7.1
-alfrescoVersion=4.2.3
-alfrescoHome=C:/Alfresco/alfresco-enterprise-4.2.3
-activitiVersion=5.13-alf-20140107
+alfrescoVersion=5.1.2
+alfrescoHome=C:/Alfresco/alfresco-enterprise-5.1.2
+activitiVersion=5.13-alf-20140708
 ```
 
 However, the `build.gradle` in your project can override these versions as needed.  Some notes about this process for core TSG projects:
 
-1. We must build against the Spring version for the lowest version of Alfresco that is supported by OpenContent.  At the time of this writing, that is Alfresco 4.2, so the spring version must be 3.0.5.RELEASE.  This goes for Documnentum and Hbase projects as well since all generic code needs to work on all three ECM platforms.
-1. Similarly, the Activiti version should be set to the version of Activiti that is deployed with alfresco 4.2.
+1. We must build against the Spring version for the lowest version of Alfresco that is supported by OpenContent.  At the time of this writing, that is Alfresco 5.1, so the spring version must be 3.2.14.RELEASE.  This goes for Documentum and Hbase projects as well since all generic code needs to work on all three ECM platforms.
+1. Similarly, the Activiti version should be set to the version of Activiti that is deployed with alfresco 5.1.
 
 Here are a few examples:
 
