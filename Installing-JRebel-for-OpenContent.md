@@ -5,7 +5,7 @@ Check out the [presentations here](http://zeroturnaround.com/software/jrebel/lea
 Here's how to install JRebel for use with OpenContent:
 
 ## Install JRebel
-There are two options for installing JRebel - you can either install as a plugin to your IDE, or install JRebel as a standalone tool.  
+There are two options for installing JRebel - you can either install as a plugin to your IDE, or install JRebel as a standalone tool. The Standalone installation is recommended for OpenContent.
 
 ### Install JRebel Standalone
 1. Download JRebel from: https://zeroturnaround.com/software/jrebel/download/
@@ -24,6 +24,8 @@ There are two options for installing JRebel - you can either install as a plugin
 TODO
 
 Note (8/2014) - I prefer installing it as a standalone tool - if anyone would like to update this guide for IDE installation, have at it.  Just make sure one of the steps is to set the rebel.user.
+
+Note (6/2017) - I installed the IDE version and had to follow almost all of the standalone steps. Changed title to recommend standalone installation.
 
 ## Configure Your Server
 See the [[Configuring JRebel for OpenContent]] page to get started using JRebel!
