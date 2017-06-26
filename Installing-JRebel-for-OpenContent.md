@@ -12,8 +12,7 @@ There are two options for installing JRebel - you can either install as a plugin
 1. Unzip the archive to an empty folder.  For example: `C:\jrebel`
 1. Optionally, create a `REBEL_HOME` environment variable, pointing to the root JRebel install folder.
 1. Open a command prompt in the bin folder.  Run the `activate-gui.cmd` or `activate-gui.sh` file.
-1. Type of license: License Server URL
-  - Contact the TSG JRebel admin (George as of 8/2014) for the license server URL.
+1. Type of license: License Server URL.  Contact the TSG JRebel admin (George as of 8/2014) for the license server URL.
 1. Follow the prompts to activate your license.  If it asks you for a license server email address, use your TSG email
 1. Set your JRebel username:
 
