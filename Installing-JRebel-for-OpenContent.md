@@ -15,8 +15,6 @@ There are two options for installing JRebel - you can either install as a plugin
 1. Type of license: License Server URL.  Contact the TSG JRebel admin (George as of 8/2014) for the license server URL.
 1. Follow the prompts to activate your license.  If it asks you for a license server email address, use your TSG email
 1. Set your JRebel username:
-
-
   - Edit the `C:\Users\<your-user\.jrebel\jrebel.properties` (Windows) or `~/.jrebel/jrebel.properties` (Linux) file
   - Add a `rebel.user` property and set the value to your TSG email address
   - Save the file
