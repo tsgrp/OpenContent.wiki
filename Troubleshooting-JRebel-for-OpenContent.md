@@ -64,6 +64,14 @@ First, ensure that you ran the licensing tool as described on the [[Installing J
 set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar -Drebel.properties=C:\Users\gsteimer\.jrebel\jrebel.properties %JAVA_OPTS%
 ```
 
+You may also see a message like this:
+```
+2017-06-27 10:23:16 JRebel:  UNABLE TO INITIALIZE LICENSING - NO LICENSE FOUND
+2017-06-27 10:23:16 JRebel:  Failed to acquire a seat from License Server!
+```
+
+If this is the case, and you are on Alfresco with two Tomcats (one for alfresco, another for HPI/OA/WizardAdmin), whichever server you start up first will get the JRebel seat.  Given that you probably want to have JRebel for OC, be sure to start up your Alfresco tomcat _before_ the external Tomcat.
+
 If this doesn't fix your problem, generate the `jrebel.log` file as described above to get more information.
 
 ## JRebel is wiring up my Alfresco Behaviors multiple times
