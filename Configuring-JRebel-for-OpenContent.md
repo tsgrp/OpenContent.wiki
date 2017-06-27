@@ -56,7 +56,7 @@ set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar %JAVA_OPTS%
 
 As with above, the first time you start up your server with JRebel 7.x, Jrebel will send you an activation URL.  You need to activate your license by clicking the link before JRebel will work properly.  Activate using the link and restart your server to start using JRebel.
 
-**Alfresco OC on Mac Example
+**Alfresco OC on Mac Example**
 ```
 $ cat tomcat/bin/setenv-jrebel.sh
 #!/bin/bash
