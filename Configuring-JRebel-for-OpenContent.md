@@ -56,6 +56,15 @@ set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar %JAVA_OPTS%
 
 As with above, the first time you start up your server with JRebel 7.x, Jrebel will send you an activation URL.  You need to activate your license by clicking the link before JRebel will work properly.  Activate using the link and restart your server to start using JRebel.
 
+** Alfresco OC on Mac Example
+
+```
+$ cat tomcat/bin/setenv-jrebel.sh
+#!/bin/bash
+export REBEL_HOME=/Applications/alfresco-content-services/tomcat/jrebel
+export JAVA_OPTS="-agentpath:$REBEL_HOME/lib/libjrebel64.dylib -Drebel.log=true $JAVA_OPTS"
+```
+
 ## Example rebel.xml for OpenContent
 JRebel works by recognizing a `rebel.xml` file on the classpath that points to where classes should be loaded from.  In general, this will be the default output folder for any project in Eclipse or IntelliJ.  
 
