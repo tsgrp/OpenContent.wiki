@@ -75,11 +75,27 @@ If this is the case, and you are on Alfresco with two Tomcats (one for alfresco,
 If this doesn't fix your problem, generate the `jrebel.log` file as described above to get more information.
 
 ## JRebel is wiring up my Alfresco Behaviors multiple times
-If you're using JRebel with Alfresco behavior classes, the behaviors will get re-initialized each time JRebel reloads the jar file.  This causes behaviors to run multiple times - 1 + the number of times JRebel has reloaded the jar.  For some behavior classes, this is ok.  For others, like `TSGControlledDocBehaviors` it can cause security `Access Denied` errors.
+If you're using JRebel with Alfresco behavior classes, the behaviors will get re-initialized each time JRebel reloads the jar file.  This causes behaviors to run multiple times - 1 + the number of times JRebel has reloaded the jar.  For some behavior classes, this is ok.  For others, like `TSGControlledDocBehaviors` it can cause errors or other serious issues (Ex: document lifecycle out of sync).
 
-Long term, it would be good for us to handle this in the code somehow.  For example - Write some sort of "teardown" method that unregisters the behavior when the class is unloaded.
+There are two ways to get around this problem
 
-In the short term, you can either deal with the behavior running multiple times or exclude behaviors from JRebel.  For example:
+### Account for class reloading in code
+To account for this in code, ensure that the behaviour's `init()` method handles the case where the class is initialized more than once.  For example:
+
+```java
+    private static boolean initialized = false;	
+	public void init()
+	{		
+	    logger.info("in init");
+	    if (initialized) { return; } else { initialized = true; }
+	    logger.info("still in init - behaviours will be bound");
+	    //normal initialize code follows...
+        }
+```
+
+
+### Exclude behaviours from JRebel
+To exclude behaviours from JRebel reloading, ignore the correct packages in your `rebel.xml`.  For example:
 
 ```xml
 <dir name="C:\projects\OpenContent\webservices\SourceCode\OpenContent\modules\tsg\2.alfrescoEmb\bin">
