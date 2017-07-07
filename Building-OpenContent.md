@@ -6,7 +6,7 @@ Note - as of June 2017, OC utilizes Gradle 4.0.  See [[Upgrading Builds to Gradl
 **Pull down OpenContent from SVN:**
 * Repo: http://svn.tsgrp.com/repos/tsg/webservices/trunk/SourceCode/OpenContent  - can be placed in C:\Projects\OC\trunk\ for instance.  We will refer to this directory throughout this guide as `$OC_HOME`.
 
-**Required resources:** Java JDK (min version 1.6), Apache Tomcat 6.x or above, Gradle
+**Required resources:** Java JDK version 1.7+, Apache Tomcat version 6+, Gradle version 4.x
 
 ## OC Projects
 OpenContent is not built from the root directory.  Instead, a project folder is created for every OC build and the build originates from this folder.  All projects are either stored in `$OC_HOME/projects/clients` or `$OC_HOME/projects/tsg`.
