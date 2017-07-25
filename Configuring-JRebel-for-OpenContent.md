@@ -23,19 +23,15 @@ If you want to use JRebel on your Alfresco Tomcat, add the following lines to th
 -agentpath:C:/jrebel/lib/jrebel64.dll
 -Drebel.properties=C:\Users\{your-user}\.jrebel\jrebel.properties
 ```
+Note - if you start up your Alfresco server using the Windows service (either using the `manager-windows.exe` or the windows service directly), you also should add the following property:
 
-**JRebel 5.x or 6.x**
 ```
--Xverify:none
--javaagent:C:/jrebel/jrebel.jar
--Drebel.properties=C:\Users\{your-user}\.jrebel\jrebel.properties
+-Drebel.base=C:\Users\{your-user}\.jrebel
 ```
 
 Replace the path to your jrebel jar or dll with the actual path. Note that unlike a normal catalina.bat file, you cannot use your %REBEL_HOME% environment variable. You must include the entire path.
 
 Obviously, the path to your jrebel.properties is just an example.  Replace it with the actual path.
-
-After saving your changes, restart your Alfresco Tomcat.  The first time you start up your server with JRebel 7.x, Jrebel will send you an activation URL.  You need to activate your license by clicking the link before JRebel will work properly.  Activate using the link and restart your server to start using JRebel.
 
 ## OC for Anything Else
 
@@ -47,14 +43,6 @@ Ensure JRebel is installed and you have a %REBEL_HOME% environment variable.  Ed
 rem use JRebel
 set JAVA_OPTS=-agentpath:%REBEL_HOME%\lib\jrebel64.dll %JAVA_OPTS%
 ```
-
-**JRebel 5.x or 6.x**
-```
-rem use JRebel
-set JAVA_OPTS=-javaagent:%REBEL_HOME%\jrebel.jar %JAVA_OPTS%
-```
-
-As with above, the first time you start up your server with JRebel 7.x, Jrebel will send you an activation URL.  You need to activate your license by clicking the link before JRebel will work properly.  Activate using the link and restart your server to start using JRebel.
 
 **Alfresco OC on Mac Example**
 ```
