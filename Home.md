@@ -40,6 +40,8 @@ Welcome to the OpenContent wiki!
 
 [[FindBugs Installation and Usage Guide]]
 
+[[Localization]]
+
 ## Alfresco
 [[js-console]]
 
