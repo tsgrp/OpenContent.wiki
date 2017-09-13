@@ -35,26 +35,26 @@ Update your project's `build.gradle` file to include the appropriate module. It 
 
 ImageMagick relies on the Ghostscript software for rendering PDF documents into images files, so for both the Ghostscript and ImageMagick transformers, the Ghostscript software must be downloaded and installed. You can download the Ghostscript software [here](http://www.ghostscript.com/download/gsdnld.html).
 
-#### ImageMagick Configuration Options
+#### Ghostscript Configuration Options
 
 The settings for the Ghostscript installation's location must be configured via a Spring OC property `ghostscript.path` that is the absolute path of your Ghostscript installation (for more information on creating OC Spring properties, see this [wiki page](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files)). 
 
 If you are using the `ghostscript.path` Spring property, be sure to escape your backslashes. Your property definition should look something like the following:
 
-    `ghostscript.path=C:\\Program Files\\gs\\gs9.18\\bin`
+    ghostscript.path=C:\\Program Files\\gs\\gs9.18\\bin
 
 ***
 
 Ghostscript transformations can be tweaked and tuned via several parameters.  Parameter that should be placed on everything Ghostscript transformation can be specified an changed via the `ghostscript.options` variable.  `-dTextAlphaBits=4`, for example specifies the amount of anti-aliasing to do on text.  For more info on potential options see https://www.ghostscript.com/doc/current/Use.htm#Options for more info. :
 
-    `ghostscript.options=-sDEVICE=png16m,-dGraphicsAlphaBits=4,-dTextAlphaBits=4,-dShowAnnots=false,-dShowAcroForm=true,-q,-dNOPAUSE`
+    ghostscript.options=-sDEVICE=png16m,-dGraphicsAlphaBits=4,-dTextAlphaBits=4,-dShowAnnots=false,-dShowAcroForm=true,-q,-dNOPAUSE
 
 
 ***
 
 A configuration option useful for debugging forces a file to be written out that contains the command script that Ghostscript command runs when performing the PDF to PNG transformation, whichs very useful for debug purposes. To enable this functionality, configure the Spring property `ghostscript.debugMode` like the following:
 
-    `ghostscript.debugMode=true`
+    ghostscript.debugMode=true
 
 This functionality is turned off by default. **NOTE: This should not be used in a deployment as it is very thread UN-safe.**
 
