@@ -1,4 +1,4 @@
-# EhCache for Caching in OpenContent
+# EhCache
 ## Overview
 Some times to cutdown on the load times of key operations, or operations that cause the user to wait longer it makes sense to cache the results of those operations to memory.  EhCache gives us the convenient ability to do this by specifying parameters of a method we should cache based on, and how much memory at max the cache should hold.  Neat!
 
