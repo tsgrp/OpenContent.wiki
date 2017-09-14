@@ -22,4 +22,28 @@ The above is an example `@Cacheable` EhCache annotation for a `CacheImpl.java`. 
 Should second call to the method match the arguments called out in the "expression", the cached value will be automatically returned, rather than evaluating the method.
 
 ## EhCache Configuration Options
-[Coming Soon]
+
+After adding the `@Cacheable` annotation in code, the final step to get your cache going
+
+    <cache name="oc-content"
+        eternal="true"
+        maxBytesLocalHeap="150M"
+        maxBytesLocalDisk="5G"
+        memoryStoreEvictionPolicy="LRU">
+        <persistence strategy="localTempSwap" />
+    </cache>
+
+For more information of different configuration options, see : http://www.ehcache.org/apidocs/2.9/net/sf/ehcache/config/CacheConfiguration.html
+
+## Cautions with EhCache
+
+**Clearing out cache** - Testing methods cached with EhCache presents some challenges, as the method with not be called twice with the same values, instead seeing the second call returned directly from cache.  More difficult still the cache will persist across restarts, as tomcat will load it to disk memory when shutting down.
+
+The two workarounds for this dilligent caching, to either: 
+1. Clear out the disk cache on tomcat restart, which is done by deleting the contents of the `<TOMCAT_HOME>/temp` directory.   
+2. Ensure one of the parameters used as the cache-hash (see above annotation section) that is easy to fake out or override, such as "lastModified".  When testing document transformations for example, we simply fake out a different last modified date each time we want to ensure the method is actually run.
+
+**Memory Leaks ** - Certain configuration options in our older EhCache can lead to memory leaks.  You should also be on the look out for these, and a few have been identified so far.
+* We've seen problems with setting global cache maximum (limits for all caches in total).  As such you should take cache to size all your caches inidividually and ensure the total doesn't clash with your environment's memory constraints.
+
+If you find any sources of EhCache memory leaks, please update this wiki!
