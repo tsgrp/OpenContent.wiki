@@ -33,6 +33,14 @@ After adding the `@Cacheable` annotation in code, the final step to get your cac
         <persistence strategy="localTempSwap" />
     </cache>
 
+Some of attributes used here are : 
+
+`maxBytesLocalHeap` - The amount of heap memory that will be reserved for this cache.  This memory will be reserved from the tomcat's memory, which should be taken into account to ensure the cache isn't starving other memory hungery OC processes.  The cache will always attempt to use available heap space first, as it is the fastest to retrieve from.  The parameter can be defined as a numeric string in terms of Kilobytes (K), Megabytes (M) or Gigabytes (G).
+
+`maxBytesLocalDisk` - The amount of disk memory that will be reserved for this cache.  This memory will is disk space that will be consumed on the server machine for caching.  As this is slower to retrieve from than Heap Memory, EhCache will only begin to use disk space after it has reached its maximum configured heap space.  The parameter can be defined as a numeric string in terms of Kilobytes (K), Megabytes (M) or Gigabytes (G).
+
+`memoryStoreEvictionPolicy` - The policy used to determine which cache entry gets evacuated or downgrade from Heap to Disk when it must make space for a new cache entry.  The most common options are "LRU", "Least Recently Used" entry gets outed, and "LFU" "Least Frequently Used" entry gets outed.  
+
 For more information of different configuration options, see : http://www.ehcache.org/apidocs/2.9/net/sf/ehcache/config/CacheConfiguration.html
 
 ## Cautions with EhCache
