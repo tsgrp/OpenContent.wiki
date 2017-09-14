@@ -4,15 +4,18 @@ OpenContent has three PDF->PNG transformation service implementations: Ghostscri
 
 Modify your `project-bean-config.xml` file to include one of the following imports:
 
+```xml
     <!-- (ImageMagick) -->
     <import resource="classpath:@configBase@transformation-imagemagick-bean-config.xml" />
     <!-- (ImageMagick) -->
     <import resource="classpath:@configBase@transformation-imagemagick-bean-config.xml" />
     <!-- (IcePDF) -->
     <import resource="classpath:@configBase@transformation-icepdf-bean-config.xml" /> 
+```
 
 Update your project's `build.gradle` file to include the appropriate module. It should look something like one of the following two options:
 
+```groovy
     <!-- (Ghostscript) -->
     project.ext.childProjectsToIncludeWar = [
         /* other modules... */,
@@ -30,6 +33,7 @@ Update your project's `build.gradle` file to include the appropriate module. It 
         /* other modules... */, 
         ":4.transformicepdf"
     ]
+```
 
 ### ImageMagick And Ghostscript Additional Installation
 
@@ -67,17 +71,19 @@ In order to use the ImageMagick transformation service, you need to first instal
 
 For Linux / Unix environments, it is generally better to compile ImageMagick from source. You can download ImageMagick's source [here](http://www.imagemagick.org/script/binary-releases.php#unix).  To unpackage and build the ImageMagick source, run the following commands:
 
-`sudo tar xvzf ImageMagick.tar.gz`
+```shell
+sudo tar xvzf ImageMagick.tar.gz
 
-`sudo rm –rf ImageMagick.tar.gz`
+sudo rm –rf ImageMagick.tar.gz
 
-`cd ImageMagick-6.9.2-6`
+cd ImageMagick-6.9.2-6
 
-`sudo ./configure --prefix=/opt/ImageMagick-6.9.2-6`
+sudo ./configure --prefix=/opt/ImageMagick-6.9.2-6
 
-`sudo make`
+sudo make
 
-`sudo make install`
+sudo make install
+```
 
 #### ImageMagick Configuration Options
 
