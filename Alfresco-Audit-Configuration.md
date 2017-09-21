@@ -55,9 +55,10 @@ This can be handy when dealing with multiple types within your configured path, 
 
 ## List of Audit Events
 Below is a list of some (not all) audit events that are eligible to be enabled/disabled on the transaction.action property of the alfresco-global.properties file:
+* CREATE
 * READ
 * MOVE
-* COP
+* COPY
 * CHECK IN
 * CHECK OUT
 * CANCEL CHECK OUT
