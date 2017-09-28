@@ -5,8 +5,8 @@ OpenContent has three PDF->PNG transformation service implementations: Ghostscri
 Modify your `project-bean-config.xml` file to include one of the following imports:
 
 ```xml
-    <!-- (ImageMagick) -->
-    <import resource="classpath:@configBase@transformation-imagemagick-bean-config.xml" />
+    <!-- (Ghostscript) -->
+    <import resource="classpath:@configBase@transformation-ghostscript-bean-config.xml" />
     <!-- (ImageMagick) -->
     <import resource="classpath:@configBase@transformation-imagemagick-bean-config.xml" />
     <!-- (IcePDF) -->
