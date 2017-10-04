@@ -4,23 +4,23 @@ If you are looking to set your project up to use Logstash there are a couple imp
 
 If you want to start logging out events in HPI all you have to do is reference the logstashservice.js and create a log event. An example of being able to log out in HPI is:
     
-    var logEvent = new LogstashService.LogEvent({'event': 'Super Sweet Log Event'});
+    var logEvent = new LogstashService.LogEvent({'event': 'SuperSweetLogEvent'});
     LogstashService.sendMetrics(logEvent);
 
 This will create a generic log in oc-logstash.log by default. that will look like this.
 
-    OCMS-PERFORMANCE: 2017-10-04T09:46:51,718 DEBUG [com.tsgrp.opencontent.core.logstash.RESTLogstash] 2017-10-04T13:46:47.753Z username Super Sweet Log Event 0 [Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.113 Safari/537.36]
+    OCMS-PERFORMANCE: 2017-10-04T09:46:51,718 DEBUG [com.tsgrp.opencontent.core.logstash.RESTLogstash] 2017-10-04T13:46:47.753Z username SuperSweetLogEvent 0 [Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.113 Safari/537.36]
 
 Out of the box this will give you some metrics on when a certain event is called, by who, and what browser they are using.
 
 If you want something additional (I.E a Claim Number for an Insurance Scenario) or favorite color you can add strings "ad-hoc" by including a 'keys' String array.
 
-    var logEvent = new LogstashService.LogEvent({'event': 'Super Sweet Log Event', 'keys': ["123456", "Red"]});
+    var logEvent = new LogstashService.LogEvent({'event': 'SuperSweetLogEvent', 'keys': ["123456", "Red"]});
     LogstashService.sendMetrics(logEvent);
 
 Your log will now look like this
 
-    OCMS-PERFORMANCE: 2017-10-04T09:46:51,718 DEBUG [com.tsgrp.opencontent.core.logstash.RESTLogstash] 2017-10-04T13:46:47.753Z username Super Sweet Log Event 0 [Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.113 Safari/537.36] 123456 Red
+    OCMS-PERFORMANCE: 2017-10-04T09:46:51,718 DEBUG [com.tsgrp.opencontent.core.logstash.RESTLogstash] 2017-10-04T13:46:47.753Z username SuperSweetLogEvent 0 [Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.113 Safari/537.36] 123456 Red
 
 # OpenContent
 
@@ -57,7 +57,7 @@ After you unzip and before you run it you will need to create a logstash.conf fi
             # Parsing the unreadable logstash data into something more structured and queryable, using the patterns defined in the parents_dir.
             patterns_dir => ["../patterns"]
             match => [
-                # OCMS-PERFORMANCE: 2017-10-04T09:46:51,718 DEBUG [com.tsgrp.opencontent.core.logstash.RESTLogstash] 2017-10-04T13:46:47.753Z username Super Sweet Log Event 0 [Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.113 Safari/537.36]
+                # OCMS-PERFORMANCE: 2017-10-04T09:46:51,718 DEBUG [com.tsgrp.opencontent.core.logstash.RESTLogstash] 2017-10-04T13:46:47.753Z username SuperSweetLogEvent 0 [Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.113 Safari/537.36]
                 "message","OCMS-PERFORMANCE:\s+%{TIMESTAMP_ISO8601:log_server_timestamp}\s+%{LOGLEVEL:log_level}\s+%{JAVACLASSLONG:log_class}\s+%{TIMESTAMP_ISO8601:log_client_timestamp}\s+%{USERNAME:log_user}\s+%{CHARSNUMSDASHESPARENSFWDSLASHES:log_event}\s+%{NONNEGINT:log_event_duration:int}\s+\[%{ANYCHAR:log_browser}\]"
             ]
         }
