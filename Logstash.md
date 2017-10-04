@@ -28,6 +28,8 @@ In OpenContent by default all actions are logged to oc-logstash.log
 
 If you want to access it in a 5. module or any other place you can make a call to LogstashUtil.createLogstashLog.
 
+## Note at this point you will be collecting data that is usable for Logstash, you can either continue or install later on.
+
 # Logstash
 
 You will need to download Logstash from Elastic. As well as Elastic Search. 
@@ -110,3 +112,15 @@ https://www.elastic.co/downloads/kibana
 After downloading, kibana can be run by executing kibana.bat from the %KIBANA_HOME%/bin folder. 
 
 You can access Kibana by going to localhost:5601.
+
+https://files.slack.com/files-pri/T04UA5NRT-F7CLU2PPA/pasted_image_at_2017_10_04_10_44_am.png
+
+Insert an index pattern (for this configuration it should be logstash-stats and click Create.
+
+It will bring you to a page with fields, and you should see some of the fields you defined in your logstash.conf file listed.
+
+https://files.slack.com/files-pri/T04UA5NRT-F7CM09056/pasted_image_at_2017_10_04_10_52_am.png
+
+From there you should be able to go to the Discover tab and see a print out of your logs.
+
+https://files.slack.com/files-pri/T04UA5NRT-F7CM24W1E/pasted_image_at_2017_10_04_10_54_am.png
