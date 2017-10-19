@@ -1,6 +1,6 @@
 ## Supported Versions
 ### Document Repository
-OpenContent (v2.3+) is supported on the following ECM platforms:
+OpenContent is supported on the following ECM platforms:
 
 ECM Platform | Minimum Version
 --- | ---
