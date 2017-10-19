@@ -15,15 +15,28 @@ Tweak the following settings to setup your project:
 ### settings.gradle
 Set the root project name by changing the rootProject.name setting.  This will change the names of the generated jar files as well as the project name in your IDE.  
 
-**Do not change any other lines in this file without bringing the change to the weekly OC meeting.**
-
 ### classes/project-bean-config.xml
-Update this file to pull in the spring bean configs for the modules you are using in OpenContent.  See similar projects for more detail. 
+Update this file to pull in the spring bean configs for the modules you are using in OpenContent.  See similar projects for more detail. Also be sure to TAKE OUT beans for features that are not included for your project (Ex. Workshare Compare, HotDocs, etc).
 
 ## Repository-specific actions
 
+### Alfresco
+If you choose to copy the "hpi-demo-alf" project or an existing project, there are a few things you should be sure you visit before just copying it over blindly:
+
+1. `\classes\alfresco\module\com.tsgrp.opencontent\module-context.xml` - You should visit this file and remove any beans, configurations, behaviours below that you aren't using:
+    1. engineeringProjectFolderBehavior
+    1. awPsiPolicy
+    1. securityPolicy
+    1. com.tsgrp.wizard.workflowBootstrap
+1. `\classes\alfresco\module\com.tsgrp.opencontent\alfresco-global.properties`
+    1. Auditing
+    1. Etc
+
+1. `\classes\alfresco\module\com.tsgrp.opencontent\ocDictionaryBootstrap.xml` - take out the models you aren't using and delete them from `\classes\alfresco\extension\model` as well
+
 ### Documentum
 Before running OC against Documentum, place the correct dfc.properties in the classes folder of your project.
+
 
 ## svn:ignore
 After building your project and importing it to eclipse, ensure that the following directories and files are ignored by SVN.  We do not want these paths in our source control:
