@@ -29,11 +29,11 @@ scan 'documents', {COLUMNS => 'P:modifiedDate_dt:c(com.tsgrp.opencontent.hbase.u
 
 ## Queries
 #### dump a the properties of a particular column family (just the P column family in the below example)
-scan 'documents' {COLUMN => ['P']}
+```scan 'documents', {COLUMN => ['P']}```
 
 #### dump a table of the objectId_s and objectName_s columns of the documents table and format it as a string:
-scan 'documents', {COLUMN => ['P:objectId_s:toString','P:objectName_s:toString']}
+```scan 'documents', {COLUMN => ['P:objectId_s:toString','P:objectName_s:toString']}```
 
 ## Deleting Documents
 #### delete an entire row:
-deleteall 'documents', '50faaece-71db-42aa-9306-856be9884dee-0.1'
+```deleteall 'documents', '50faaece-71db-42aa-9306-856be9884dee-0.1'```
