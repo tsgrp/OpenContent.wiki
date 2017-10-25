@@ -44,7 +44,7 @@ gradle clean build war deploy
 ```
 **Generate tsgrp-opencontent.amp**:
 ```
-gradle clean build amp
+gradle clean build amp 
 ```
 Special Alfresco AMP targets include::
 
