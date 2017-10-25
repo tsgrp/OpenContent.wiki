@@ -34,6 +34,12 @@ If you choose to copy the "hpi-demo-alf" project or an existing project, there a
 
 1. `\classes\alfresco\module\com.tsgrp.opencontent\ocDictionaryBootstrap.xml` - take out the models you aren't using and delete them from `\classes\alfresco\extension\model` as well
 
+If you are not planning to use Chain Versionable, also take the following steps:
+1. `alfresco.chained.version.enabled` needs to be set to false.
+1. Remove `com.tsgrp.alfresco.chained.versionable` from the ocDictionaryBootstrap.
+1. Remove the `tsgControlledDocBehaviours`, `tsgQualityDocBehaviours`, `tsgControlledDocVersionPolicies`, and `registerContentWithVersionService` beans - the new Controlled Document solution uses Chain Versionable.
+1. If you intend to use older Wizard models, so want to leave `awModel.xml`, remove the references to the `cvn` namespace in that XML.
+
 ### Documentum
 Before running OC against Documentum, place the correct dfc.properties in the classes folder of your project.
 
