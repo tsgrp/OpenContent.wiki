@@ -50,9 +50,7 @@ HPI configurations live on the filesystem of the application server that is runn
 ##### OpenContent Configuration
 Update the following files in the OpenContent.war file before the war file is deployed (or changed in the exploded OpenContent instance and restarted).
 
-1. OpenContent/WEB-INF/classes/override-placeholders.properties (NOTE: If you are using HBaseUserImpl/HBaseAuthenticationImpl you don't need to update the LDAP properties):
-
-1. OpenContent/WEB-INF/classes/project-bean-config.xml:
+##### OpenContent/WEB-INF/classes/project-bean-config.xml:
 
 Inject the correct User Implementation for your setup:
 
@@ -68,6 +66,8 @@ HBaseUserImpl - Uses HBase tables to store users/passwords and groups/group memb
    <bean id="User" class="com.tsgrp.opencontent.hbase.user.HBaseUserImpl">
    </bean>
 ```
+
+##### OpenContent/WEB-INF/classes/override-placeholders.properties (NOTE: If you are using HBaseUserImpl/HBaseAuthenticationImpl you don't need to update the LDAP properties):
 
 ```properties
 #IPs or hostnames for each of the zookeeper servers in your cluster, comma separated (usually deployed in odd numbers)
@@ -113,7 +113,9 @@ ldap.userSearchFilter=(&(objectClass=person)({1}={0}))
 ldap.usersInGroupSearchFilter=(&(objectClass=person)(memberof=CN={0},OU=company,DC=tsg,DC=office))
 ```
 
-1. You will also need to edit the `hbase-site.xml` file to allow HBase to talk to the Zookeeper ensemble (which communicates with HBase to get/put data). Ensure that the following two properties are set correctly:
+##### hbase-site.xml
+
+You will also need to edit the `hbase-site.xml` file to allow HBase to talk to the Zookeeper ensemble (which communicates with HBase to get/put data). Ensure that the following two properties are set correctly:
 
 ```xml
   <property>
