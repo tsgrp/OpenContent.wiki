@@ -1,6 +1,8 @@
 # Securing Your Solr
 Generally, firewall rules are enough to secure your Solr instance to prevent any old end user from being able to hit your Solr Instance. If you require more security, Solr can be configured with Basic Authentication (or Kerbros, which is out of scope for this document). You will want to enable SSL on this Solr instance if you intend to use this since passwords will be passed in plain text if you don't (https://cwiki.apache.org/confluence/display/solr/Enabling+SSL)
 
+**NOTE:** Not all authentication plugins are supported for all Solr versions and deployment types. For example, the basic auth plugin is supported only in a Solr Cloud deployment until version 6.5. As of 6.5, it's supported in a standalone deployment.
+
 ## security.json
 To use Authentication in Solr, the first thing we have to do is upload a security.json file to our Zookeeper instance that will be shared for all of the Solr instances. 
 
