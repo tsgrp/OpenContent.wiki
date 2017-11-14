@@ -22,7 +22,7 @@ As of this writing, this is configuraded around line ~76. You'll notice that Alf
 
 # Doocumentum / Hadoop
 
-Create this file: `shared/classes/opencontent-override-placeholders.properties' and add any properties there as you would to `project-placeholders.properties`. This file wins in terms of precedence when overriding properties.
+Create this file: `shared/classes/opencontent-override-placeholders.properties` and add any properties there as you would to `project-placeholders.properties`. This file wins in terms of precedence when overriding properties.
 
 # Alfresco
 
