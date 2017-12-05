@@ -61,7 +61,16 @@ Note that for Alfresco on Windows, you cannot edit the `CATALINA_OPTS` directly.
 1. cd to `${alfresco.home}\tomcat\bin`
 1. Execute the following command, replacing the token as appropriate: `tomcat7w.exe //ES//{alfresco-service-name}`
 1. In the Java tab, modify the `-Xms`, `-Xmx` and `-XX:MaxPermSize` values as appropriate
-1. Click OK 
+1. Click OK
+
+## Weblogic Deployments
+When deploying to weblogic, there may be conflicts with the XML parsing jar files included in in OpenContent.  To fix these, simply remove the following jar files from OpenContent prior to deployment:
+
+- `slf4j-api-*.jar`
+- `xalan-*.jar`
+- `xercesImpl-*.jar`
+- `xml-apis-*.jar`
+- `xmlbeans-*.jar`
 
 ## Documentum Install
 Before installing OpenContent, you must [build OpenContent](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent) based the target environment.  TSG typically performs this task for our clients.  The build will generate the necesary deployment files (a WAR file, or an AMP file for Alfresco).  
