@@ -105,6 +105,16 @@ msg | application/vnd.ms-outlook | This format should exist, but we have seen in
 
 To manage formats in the repository, login to DA as a repository administrator (typically dmadmin). Navigate to Administration / Formats.  Search for the desired format, right click it and choose 'Properties' to manage the format's values.
 
+### Shared DFC
+In some client deployments, the DFC is located in a shared location on the server classpath rather than located within the individual war files.  If this is the case for your environment, the following jar files should be removed from the `OpenContent.war`:
+
+- `dfc-*.jar`
+- `aspectjrt-*.jar`
+- `certj-*.jar`
+- `cryptojce-*.jar`
+- `cryptojcommon-*.jar`
+- `jcmFIPS-*.jar`
+
 ## Alfresco Install
 OpenContent is installed into Alfresco as an embedded sub-system:
 
