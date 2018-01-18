@@ -73,13 +73,6 @@ renditioning.is.primary.server=true
        <property name="queueQuery" value="${queue.query}"/>
     </bean>
 ```
-### external transformation server connection properties ###
-transformserver.username=alfresco
-transformserver.password=tsg
-transformserver.url=http://tsgdevalftrans2:8080/transformation-server
-
-content.transformer.remoteServer.extensions.msg.pdf.supported=true
-renditioning.is.primary.server=true
 ```
 # Configuring the JodConverter Tranformer File Size Limits
 The JodConverter has default size limits on several file extensions that prevent files larger than the defaults from being transformed. These defaults are embedded in the transformer.properties file in the alfresco repository jar. If you would like to override these place the appropriate line in your alfresco-global.properties override with the size value you deem correct.
