@@ -13,6 +13,7 @@ To configure the asynchronous Alfresco embedded transformer, only a couple steps
        <property name="tenantAdminService" ref="TenantAdminService"/>
        <property name="maxThreads" value="${max.num.renditioning.threads}"/>
        <property name="maxNumRetries" value="${max.num.rendition.retries}"/>
+       <property name="queueQuery" value="${queue.query}"/>
     </bean>
 ```
 This is the actual bean which queries for documents which need a rendition, and spins off threads to rendition them.
@@ -38,7 +39,11 @@ This is the actual bean which queries for documents which need a rendition, and 
         </property>
     </bean>
 ```
- 4. Finally, in your project-placeholders.properties, define the following properties:
+4. In alfresco-defaults.properties Make sure you have the query property configured:
+```
+  queue.query=ASPECT:tsg\\:renditioning AND -ASPECT:tsg\\:renditionFailed
+``` 
+5. Finally, in your project-placeholders.properties, define the following properties:
   + max.num.renditioning.threads - This property is the maximum amount of threads renditioning documents which can run at once. For external Alfresco transformation servers, a good rule of thumb is N*2, where N is the number of cores on the server.
   + max.num.rendition.retries - This property is the maximum number of times the bean will try to rendition a particular document; if the document fails to rendition this number of times, it is marked as "Failed to Rendition" and the job will no longer pick it up. 
   + rendition.ms.delay - This property is the amount of time the job waits before querying again for new documents, in milliseconds. This is often set to 5000. 
@@ -46,8 +51,36 @@ This is the actual bean which queries for documents which need a rendition, and 
 You're done! HPI will no longer immediately rendition documents. Instead, the documents will be renditioned when the job next picks a document up.
 
 # Configuring the Alfresco External Transformer
-Just follow the steps above! Because the Alfresco external transformation server utilizes the same Alfresco API, the steps above will work with a correctly configured external transformation server. Steps for configuring the external Alfresco transformation server can be found in the Alfresco documentation.
+Just follow the steps above, and then add a few more properties. Because the Alfresco external transformation server utilizes the same Alfresco API, the steps above will work with a correctly configured external transformation server. Steps for configuring the external Alfresco transformation server can be found in the Alfresco documentation.
+1. Make sure you have these properties configured in your alfresco-global.properties:
+```
+### external transformation server connection properties ###
+transformserver.username=alfresco
+transformserver.password=tsg
+transformserver.url=http://<server>:<port>/transformation-server
 
+content.transformer.remoteServer.extensions.msg.pdf.supported=true
+renditioning.is.primary.server=true
+```
+2. Add the primaryServer property to your project-bean-config:
+```xml
+    <bean id="alf-rendition-creator" class="com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionCreator" depends-on="SearchService">
+       <property name="serviceRegistry" ref="ServiceRegistry"/>
+       <property name="tenantAdminService" ref="TenantAdminService"/>
+       <property name="maxThreads" value="${max.num.renditioning.threads}"/>
+       <property name="maxNumRetries" value="${max.num.rendition.retries}"/>
+       <property name="primaryServer" value="${renditioning.is.primary.server}"/>
+       <property name="queueQuery" value="${queue.query}"/>
+    </bean>
+```
+### external transformation server connection properties ###
+transformserver.username=alfresco
+transformserver.password=tsg
+transformserver.url=http://tsgdevalftrans2:8080/transformation-server
+
+content.transformer.remoteServer.extensions.msg.pdf.supported=true
+renditioning.is.primary.server=true
+```
 # Configuring the JodConverter Tranformer File Size Limits
 The JodConverter has default size limits on several file extensions that prevent files larger than the defaults from being transformed. These defaults are embedded in the transformer.properties file in the alfresco repository jar. If you would like to override these place the appropriate line in your alfresco-global.properties override with the size value you deem correct.
 
