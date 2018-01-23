@@ -10,7 +10,11 @@ To configure the asynchronous Alfresco embedded transformer, only a couple steps
 ```xml
     <bean id="alf-rendition-creator" class="com.tsgrp.opencontent.alfresco.rendition.AlfrescoEmbRenditionCreator" depends-on="SearchService">
        <property name="serviceRegistry" ref="ServiceRegistry"/>
-       <property name="tenantAdminService" ref="TenantAdminService"/>
+       <!--
+           <property name="tenantAdminService" ref="TenantAdminService"/>
+           Only inject the tenant admin service if you are in a multi-tenant environment and this is one of the servers that needs to run this.
+       -->
+       <property name="primaryServer" value="${renditioning.primary.server}"/>
        <property name="maxThreads" value="${max.num.renditioning.threads}"/>
        <property name="maxNumRetries" value="${max.num.rendition.retries}"/>
        <property name="queueQuery" value="${queue.query}"/>
@@ -26,8 +30,8 @@ This is the actual bean which queries for documents which need a rendition, and 
     </bean>
 
     <bean id="scheduledRenditionTask" class="org.springframework.scheduling.timer.ScheduledTimerTask">
-        <property name="delay" value="150000" />
-        <property name="period" value="${rendition.ms.delay}" />
+        <property name="delay" value="${rendition.ms.delay}" />
+        <property name="period" value="${rendition.ms.period}" />
         <property name="timerTask" ref="renditionCreatorScheduler" />
     </bean>
 
@@ -46,8 +50,9 @@ This is the actual bean which queries for documents which need a rendition, and 
 5. Finally, in your project-placeholders.properties, define the following properties:
   + max.num.renditioning.threads - This property is the maximum amount of threads renditioning documents which can run at once. For external Alfresco transformation servers, a good rule of thumb is N*2, where N is the number of cores on the server.
   + max.num.rendition.retries - This property is the maximum number of times the bean will try to rendition a particular document; if the document fails to rendition this number of times, it is marked as "Failed to Rendition" and the job will no longer pick it up. 
-  + rendition.ms.delay - This property is the amount of time the job waits before querying again for new documents, in milliseconds. This is often set to 5000. 
-
+  + rendition.ms.period - This property is the amount of time the job waits before querying again for new documents, in milliseconds. This is often set to 5000. 
+  + rendition.ms.delay - This property is the amount of time between server startup (when the bean is bootstrapped) and it begins running.
+  + renditioning.primary.server - This property is to allow multiple servers to potentially be configured for fallbacks when renditioning. Set this to 'true' in single server environments, or for the server that will be responsible for transformations.
 You're done! HPI will no longer immediately rendition documents. Instead, the documents will be renditioned when the job next picks a document up.
 
 # Configuring the Alfresco External Transformer
