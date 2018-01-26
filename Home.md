@@ -49,6 +49,8 @@ Welcome to the OpenContent wiki!
 
 [[Logging Database Calls in Alfresco]]
 
+[[Alfresco Services Have Disappeared]]
+
 ## Hadoop/HBase
 
 [[Setting Up a Hadoop Cluster with HPI and OpenContent]]
