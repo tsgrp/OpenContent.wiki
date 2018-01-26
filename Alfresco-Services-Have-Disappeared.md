@@ -7,6 +7,12 @@ The NAME_OF_SERVICE variable should match up with the PostgreSQL Service name th
 
  For more information on this command and other parameters available, please look at: https://www.postgresql.org/docs/9.0/static/app-pg-ctl.html
 
+##  How to Recover the Alfresco Tomcat Service
+To recover the Alfresco tomcat service, navigate to <ALFRESCO_HOME>\tomcat\bin and open a command prompt. Run the following command:
+
+`service.bat install NAME_OF_SERVICE`
+
+NAME_OF_SERVICE will be the name displayed on the Windows Services page. Use whatever was the original name of service.
 
 ## Updating Tomcat Java OPTS
 Please make sure that your tomcat has the following JAVA OPTS:
