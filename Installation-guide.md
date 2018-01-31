@@ -99,7 +99,7 @@ OpenContent relies on mime types rather than content types to ensure HPI and oth
 
 Format Name | Mime Type | Notes
 --- | --- | ---
-json | application/json | Ensure the json format exists.  It should be installed with the hpi.dar.  In HPI 2.2 and below, a format with the name of `application/json` and mime type `application/json` is required as well.  This is only needed if you are using the Active Wizard.
+json | application/json | Ensure the json format exists.  It should be installed with the hpi.dar.  In HPI 2.2 and below, a format with the name of `application/json` and mime type `application/json` is required as well.
 msg | application/vnd.ms-outlook | This format should exist, but we have seen instances where a mime type is not set
 ?? | ?? | Inspect the file formats in the `WEB-INF/classes/oc-config-dctm.xml` file.  Ensure that any formats your users will work with are present and match values in your repository's `dm_format` table.
 
