@@ -6,7 +6,7 @@ If you have a the [STS Gradle Plugin](http://docs.spring.io/sts/docs/2.9.0.old/r
 1. In Eclipse, select File -> Import...
 1. Select Gradle -> Gradle Project and click 'Next'.
 1. Browse to the project root folder.  For OC, this will be the project folder under projects/tsg or projects/client.  Once you've selected the root folder, click the 'Build Model' button.
-1. Gradle will do it's thing.  Once it's done, make sure that all projects (the parent project and all child projects) are selected.  Accept all defaults and click 'Finish'.
+1. Gradle will do its thing.  Once it's done, make sure that all projects (the parent project and all child projects) are selected.  Accept all defaults and click 'Finish'.
 
 If dependencies change, you can pull in the new jar files by right clicking the project and choosing Gradle -> Refresh Dependencies
 
