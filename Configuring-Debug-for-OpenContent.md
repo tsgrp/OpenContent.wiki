@@ -9,9 +9,9 @@ Since Alfresco's tomcat instance is installed as a service, configuring it to de
 1. Navigate to `$ALFRESCO_HOME/tomcat/bin`
 1. Find the `{alfrescoServiceName}w.exe` file By default it's `alfrescoTomcatw.exe`, but can be something different if you have more than one alfresco installed. For example: `alfrescoTomcat-2w.exe`
 1. Execute: `{alfrescoServiceName}w.exe //ES/{service-name}`, changing the parts in brackets as necessary.
-  - Default: `alfrescoTomcatw.exe //ES/alfrescoTomcat` 
-  - Another Example: `alfrescoTomcat-2w.exe //ES/alfrescoTomcat-2`
-  - Note, on Alfresco 4.x, this changes to `tomcat6w.exe //ES/{alfresco-service-name}`.  For example: `tomcat6w.exe //ES/alfrescoTomcatnum1`
+    - Default: `alfrescoTomcatw.exe //ES/alfrescoTomcat` 
+    - Another Example: `alfrescoTomcat-2w.exe //ES/alfrescoTomcat-2`
+    - Note, on Alfresco 4.x, this changes to `tomcat6w.exe //ES/{alfresco-service-name}`.  For example: `tomcat6w.exe //ES/alfrescoTomcatnum1`
 1. This will launch the alfrescoTomcat Properties dialog
 
 ### Configuring Debug
