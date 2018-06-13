@@ -35,6 +35,22 @@ Update your project's `build.gradle` file to include the appropriate module. It 
     ]
 ```
 
+For each transformer, you can control the mimetypes that it transforms by editting the individual transformer's `transformation-{TRANSFORMER}-bean-config.xml` file, editing the following attributes: 
+
+```xml
+<property name="supportedSourceMimetypes">
+	<list>
+		<!-- doc/dot, docx, docm -->
+		<value>image/tiff</value>
+	</list>
+</property>
+<property name="supportedTargetMimetypes">
+	<list>
+		<value>image/png</value>
+	</list>
+</property>
+```
+
 ### ImageMagick And Ghostscript Additional Installation
 
 ImageMagick relies on the Ghostscript software for rendering PDF documents into images files, so for both the Ghostscript and ImageMagick transformers, the Ghostscript software must be downloaded and installed. You can download the Ghostscript software [here](http://www.ghostscript.com/download/gsdnld.html).
