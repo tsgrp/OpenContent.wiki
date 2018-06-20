@@ -24,6 +24,8 @@ As of this writing, this is configuraded around line ~76. You'll notice that Alf
 
 Create this file: `shared/classes/opencontent-override-placeholders.properties` and add any properties there as you would to `project-placeholders.properties`. This file wins in terms of precedence when overriding properties.
 
+For Documentum specifically, you'll need to create a copy of `dfc.properties` in the shared folder.  Additionally ensure that `dfc.properties` doesn't exist within the war, or it will override the `dfc.properties` we put in the shared folder.  This is because the DFC references this file directly, and we can't change the classpath override order for the DFC.
+
 # Alfresco
 
 Create this file: ```ALFRESCO_HOME/tomcat/shared/classes/alfresco/extension/module/com.tsgrp.opencontent/opencontent-override-placeholders.properties```
