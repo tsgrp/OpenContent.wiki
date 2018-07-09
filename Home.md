@@ -5,25 +5,30 @@ Welcome to the OpenContent wiki!
 
 [[OC Configuration Files]]
 
-[REST Documentation (3.0 Release)](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/3.0.1/)
-
-[REST Documentation (Nightly Build)](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/edge/)
-
 [[Encrypting a Password]]
 
 [[OpenContent Issue and Enhancement Management]]
 
 
-## Javadocs
+## API Documentation
+
+### Rest Apidoc
+OpenContent's Rest API utilizes Apidoc for documentation.  See http://apidocjs.com/ for more documentation and installation instructions. 
+
+#### Latest Release (3.0)
+[OpenContent Apidoc](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/3.0.1/)
+
+#### Edge (built nightly)
+[OpenContent Apidoc](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/edge/)
+
+### Javadoc
 Note - the Full API includes all OpenContent APIs, including the client API.  The Client API docs include only the code contained in the `oc-*-client` jar files.
 
-**Latest Release (3.0)**
-
+#### Latest Release (3.0)
 [Full API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/3.0/)
 | [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/3.0/)
 
-**Edge (built nightly)**
-
+#### Edge (built nightly)
 [Full API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/edge/)
 | [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/edge/)
 
