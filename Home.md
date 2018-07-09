@@ -15,15 +15,16 @@ Welcome to the OpenContent wiki!
 
 
 ## Javadocs
+Note - the Full API includes all OpenContent APIs, including the client API.  The Client API docs include only the code contained in the `oc-*-client` jar files.
 
 **Latest Release (3.0)**
 
-[OC API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/3.0/)
+[Full API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/3.0/)
 | [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/3.0/)
 
 **Edge (built nightly)**
 
-[OC API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/edge/)
+[Full API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/edge/)
 | [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/edge/)
 
 ## TSG Development Practices
