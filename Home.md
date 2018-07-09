@@ -5,6 +5,14 @@ Welcome to the OpenContent wiki!
 
 [[OC Configuration Files]]
 
+[REST Documentation (3.0 Release)](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/3.0.1/)
+
+[REST Documentation (Nightly Build)](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/edge/)
+
+[Javadoc (3.0 Release)](https://www.tsgrp.com/OpenSource/javadocs/opencontent/3.0/)
+
+[Javadoc (Nightly Build)](https://www.tsgrp.com/OpenSource/javadocs/opencontent/edge/)
+
 [[Encrypting a Password]]
 
 [[OpenContent Issue and Enhancement Management]]
