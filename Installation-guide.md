@@ -176,7 +176,7 @@ To connect to Alfresco via JMX, insure that alfresco is started and follow these
   - Click 'unsecure' if prompted
 
 #### TSG Notes
-On Alfresco 5.1.1, we have seen issues with connecting via JMX on a Windows machine when Alfresco is started as a service.
+On Alfresco 5.1.1, we have seen issues with connecting via JMX on a Windows machine when Alfresco is started as a service.  Note that this seems to be fixed with Alfresco 5.2.x.
 
 - If you are following Alfresco's instructions only, you can connect to JMX only if the Alfresco tomcat is started from a command line.
   - Execute this statement to start up Alfresco in `${alfresco.home}/tomcat/bin`, replacing your alfresco tomcat service name appropriately: `tomcat7.exe //TS//alfrescoTomcat-1`
