@@ -159,6 +159,7 @@ OpenContent is installed into Alfresco as an embedded sub-system:
 ### Ensure Alfresco is Accessible via JMX
 For some installations, it is necessary to access Alfresco via JMX, for example so that you can kick off Active Wizard jobs at will. See [Alfresco's Documentation](http://docs.alfresco.com/) for more information on how to enable JMX access to Alfresco:
 
+- [Instructions for 5.2](http://docs.alfresco.com/5.2/tasks/jmx-access.html)
 - [Instructions for 5.1](http://docs.alfresco.com/5.1/tasks/jmx-access.html)
 - [Instructions for 5.0](http://docs.alfresco.com/5.0/tasks/jmx-access.html)
 - [Instructions for 4.2](http://docs.alfresco.com/4.2/tasks/jmx-disable.html)
