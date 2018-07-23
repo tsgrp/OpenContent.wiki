@@ -1,6 +1,6 @@
 # Writing your own OCEvent. 
 
-There is an interface class named OCEvent where you must implement OCEvent.CreateObjectEvent, OCEvent.UpdateObjectEvent, or OCEvent.DeleteObjectEvent. 
+There is an interface class named OCEvent where you must implement OCEvent.CreateObjectEvent, OCEvent.UpdateObjectEvent, or OCEvent.DeleteObjectEvent. You can wire your event beans up from anywhere as long as you reference ocPolicyComponent that will automatically get attached.
 
 Other properties that are necessary.
 
@@ -37,7 +37,7 @@ Example Bean of an Event.
 There is a OCEventFilter interface where you must implement an #evaluate() method that returns a boolean. We currently have a couple OOTB filters that are nice to use.
 
 ## RegexFilter
-Here is an example bean setup for a non-redacted document. We look for all documents that have "REDACTED" in the name and then take the 'invert' (testPDF-REDACTED.pdf)
+Here is an example bean setup for a non-redacted document. We look for all documents that have **REDACTED** in the name and then take the **invert** (testPDF-REDACTED.pdf)
 
      <bean id="nonRedactedFilter" class="com.tsgrp.opencontent.core.event.RegexFilter">
     	<property name="invert" value="true" />
@@ -53,3 +53,44 @@ Here is an example bean setup for a non-redacted document. We look for all docum
 	     </constructor-arg>
      </bean>
 
+## ObjectTypeFilter
+
+Here is an example of bean setup for an objectType filter looking for a tsg:controlledDocument. You can pass in a list of ObjectTypes that can be keyed off of it. 
+
+    <bean id="objectTypeTsgControlled" class="com.tsgrp.opencontent.core.event.ObjectTypeFilter">
+    	<property name="invert" value="false" />
+    	<property name="objectTypes">
+    		<list value-type="java.lang.String">
+    			<value>tsg:controlledDocument</value>
+    		</list>
+    	</property>	
+    </bean>
+
+## MimeTypeFilter
+
+Here is an example of bean setup for a mimetype filter. (sample one used for thumbnailing right now)
+
+	<bean id="thumbnailMimeTypeFilter" class="com.tsgrp.opencontent.core.event.MimeTypeFilter">
+    	<property name="invert" value="false" />
+		<property name="mimeTypeWhiteList">
+			<list>
+				<value>image/jpeg</value>
+				<value>image/jpg</value>
+				<value>image/gif</value>
+				<value>image/tiff</value>
+				<value>image/png</value>
+				<value>image/bmp</value>
+				<value>application/pdf</value>
+			</list>
+		</property>
+    </bean>
+
+## ContentLengthFilter
+
+Here is an example bean for measuring documents over 5MB of size. Size is in bytes and inclusive means (>=) (note this should only be used on CREATES)
+
+    <bean id="fileGreaterThan5MBFilter" class="com.tsgrp.opencontent.core.event.ContentLengthFilter">
+    	<property name="contentSizeThreshold" value="5242880" />
+    	<property name="invert" value="false" />
+    	<property name="inclusive" value="true" />
+    </bean>
