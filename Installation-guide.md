@@ -131,6 +131,7 @@ OpenContent is installed into Alfresco as an embedded sub-system:
 1. Open the web-fragment.xml directly inside the new alfresco.war, and verify that the xml file exists and appears correctly.:
   * Open `${alfresco.home}/tomcat/webapps/alfresco.war/WEB-INF/lib/{2.alfrescoEmb_jar}\META-INF\web_fragment.xml`
   * Verify the file appears as:
+
         ```xml
         <web-fragment>
             <servlet>
