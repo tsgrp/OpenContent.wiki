@@ -43,7 +43,7 @@ see **Note on Alfresco Version Overlays** for details.
   * `gradle installDevelopmentAmp` - Deploys files directly into your exploded webapp. Does **not** backup the old webapp or war. Use only for development.
   * `gradle amp` - Packages the amp into the build/distributions folder. You can manually install the amp using the [instructions found here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide#alfresco-install).
 1. Startup Alfresco to explode your war if it is not already exploded.  Make sure there are no errors in the alfresco.log during startup.
-1. Ensure that the alfresco web.xml has the OpenContent servlet and servlet mapping as described [here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide#alfresco-install).  If not, manually add the servlet mapping to OC's REST API:
+1. Ensure that the OpenContent web-fragment.xml exists inside the exploded alfresco war as described [here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide#alfresco-install).  If not, build your project with the deployWebFragmentXML set to "true"
   * Shutdown Alfresco.
   * Open ALFRESCO_HOME/tomcat/webapps/alfresco/WEB-INF/web.xml
   * Open OC_TRUNK/war/WEB-INF/web.xml.
