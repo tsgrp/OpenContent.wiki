@@ -128,27 +128,35 @@ OpenContent is installed into Alfresco as an embedded sub-system:
       - `java -jar bin/alfresco-mmt.jar install amps/tsgrp-opencontent.amp tomcat/webapps/alfresco.war -force -verbose`
 1. Verify the original alfresco.war in the ${alfresco.home}/tomcat/webapps directory was backed up to a file named alfresco.war-1234567890123.bak and a file called alfresco.war exists with a date modified of today.
 
-1. Open the web.xml directly inside the new alfresco.war, and verify that OC's REST API was added to the servlet mappings:
-  * Open `${alfresco.home}/tomcat/webapps/alfresco.war/WEB-INF/web.xml`
-  * Verify the OpenContent servlet was added:
+1. Open the web-fragment.xml directly inside the new alfresco.war, and verify that the xml file exists and appears correctly.:
+  * Open `${alfresco.home}/tomcat/webapps/alfresco.war/WEB-INF/lib/{2.alfrescoEmb_jar}\META-INF\web_fragment.xml`
+  * Verify the file appears as:
 
         ```xml
-        <!-- TSG OpenContent -->
-        <servlet>
-            <servlet-name>OpenContent</servlet-name>
-            <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <web-fragment>
+            <servlet>
+                <servlet-name>OpenContent</servlet-name>
+                <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
                 <init-param>
                     <param-name>contextConfigLocation</param-name>
                     <param-value>/WEB-INF/classes/alfresco/module/com.tsgrp.opencontent/config/oc-rest-spring.xml</param-value>
                 </init-param>
-            <load-on-startup>1</load-on-startup>
-        </servlet>
-    
-        <servlet-mapping>
-            <servlet-name>OpenContent</servlet-name>
-            <url-pattern>/OpenContent/*</url-pattern>
-        </servlet-mapping>
-        <!-- End TSG OpenContent -->
+                <load-on-startup>1</load-on-startup>
+            </servlet>
+            <servlet-mapping>
+                <servlet-name>OpenContent</servlet-name>
+                <url-pattern>/OpenContent/*</url-pattern>
+            </servlet-mapping>
+
+            <filter>
+                <filter-name>OCTimingFilter</filter-name>
+                <filter-class>com.tsgrp.opencontent.rest.filter.OCTimingFilter</filter-class>
+            </filter>
+            <filter-mapping>
+                <filter-name>OCTimingFilter</filter-name>
+                <url-pattern>/OpenContent/*</url-pattern>
+            </filter-mapping>
+        </web-fragment>
         ```
 1. Navigate to the `${alfresco.home}/tomcat/webapps/alfresco/WEB-INF/classes` folder
     - `project-placeholders.properties` and `override-placholders.propertes` (remember that override-placeholders has precedence). Verify the following properties:
