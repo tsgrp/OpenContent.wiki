@@ -8,7 +8,7 @@
 	<property name="eventType" value="BEFORE_CREATE" />
 	<property name="eventFilters">
 		<list value-type="com.tsgrp.opencontent.core.event.OCEventFilter">
-		        <ref bean="objectTypeKabiDoc" />
+		        <ref bean="objectTypeDoc" />
 		</list>
 	</property>
 	<property name="autoNumberFormat" value="${app_department~deptLabelMap}-${objectType~docTypeMap}-${AutoNumber}" />
@@ -28,14 +28,14 @@ Other Examples:
 ## (Optional) Add the Lookup Maps
 **Add an entry to the ProjectPicklists bean for each lookup map you included in the autoNumberFormat.**
 ```xml
-<entry key="deptLabelMap" value="Government Administration,GA;Information Technology,IT;Human Resource,HR;Safety,SA;Environmental,EN;Internal Audit,IA;Ethics &amp; Compliance,EC;Contract Administration,CA;Chargeback Management,CR;Training Document,TRAIN" />
-<entry key="docTypeMap" value="ncgmp_policy,01;ncgmp_sop,02;ncgmp_supporting_doc,03" />
+<entry key="deptLabelMap" value="Government Administration,GA;Information Technology,IT;Human Resource,HR;Safety,SA;Environmental,EN;Internal Audit,IA;Ethics &amp; Compliance,EC" />
+<entry key="docTypeMap" value="Claims Document,CLD;Controlled Document,COD;Policy,PO" />
 ```
 
 ## Setup a Filter on Object Types
 **Add an objectTypeFilter bean to your project-bean-config.xml. This bean determines the object types that will not be auto numbered.**
 ```xml
-<bean id="objectTypeKabiDoc" class="com.tsgrp.opencontent.core.event.filters.ObjectTypeFilter">
+<bean id="objectTypeDoc" class="com.tsgrp.opencontent.core.event.filters.ObjectTypeFilter">
         <property name="invert" value="true" />
 	<property name="objectTypes">
 		<list value-type="java.lang.String">
