@@ -30,39 +30,30 @@ Note (6/2017) - I installed the IDE version and had to follow almost all of the 
 See the [[Configuring JRebel for OpenContent]] page to get started using JRebel!
 
 ## Offline Access
-You may have noticed that the JRebel license server is inside the TSG firewall.  If you need to develop outside the office and you'd like to use JRebel, you have two options:
+You may have noticed that JRebel has a license server (https://licenses.zeroturnaround.com).  If you need to develop without an internet connection, you'll have to generate an Offline license while you _do_ have an internet connection. 
 
-1. VPN into the TSG network
-1. Generate an offline JRebel license token
-
-VPN access to the TSG network should be self explanatory.  If you'd like to generate an offline access token, follow these steps:
-
-1. Verify you can access the license server.  You should be able to if you're in the office, or you're connected to the TSG network via VPN.  Note that if you're on VPN, you must access the server using the full path: `${servername}.tsg.office`
-1. Generate an offline token by running the following command (replacing the license URL with the correct value) from the root JRebel install folder:
+Generate an offline token by running the following command (replacing the license URL with the correct value) from the root JRebel install folder:
 ```
-java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-offline
+java -Drebel.license.url={the-license-url} -jar jrebel.jar -go-offline
 ```
 
 Note that the default offline period is 24 hours.  If you'd like a token for additional time, you can request up to 15 days by specifying a number 2-15 at the end of the command.  For example:
 
 ```
-java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-offline 7
+java -Drebel.license.url={the-license-url} -jar jrebel.jar -go-offline 7
 ```
 
-Generating an offline token will keep one seat occupied on the server for the amount of time you're offline.  If you're back in the office before the time expires, you can release your offline token by executing:
+Generating an offline token will keep one seat occupied on the server for the amount of time you're offline.  If get internet access before the time expires, you can release your offline token by executing:
 
 ```
-java -Drebel.license.url=http://your.server:9000/01234abcd01234abcd -jar jrebel.jar -go-online
+java -Drebel.license.url={the-license-url} -jar jrebel.jar -go-online
 ```
 
-## License Analytics
-If you're interested in how many licenses are in use or how much time we're saving, you can log into the JRebel License Server as the read-only user `tsguser@tsgrp.com`.  Talk to the OC PM to get the password.
-
-### What to do if no licenses are available
+## What to do if no licenses are available
 Hopefully we don't run into this issue, but if we're out of licenses you have a couple options:
 
-#### Ask someone to stop using JRebel
-Look at the list of people using JRebel at TSG.  Perhaps there's someone with a Tomcat up, but they're not actively developing.  That person should remove JRebel from their `JAVA_OPTS` and restart their Tomcat, freeing a license up for you.
+### Ask someone to stop using JRebel
+Look at the list of people using JRebel at TSG.  Perhaps there's someone taking a seat, but they're not actively developing.  That person should remove JRebel from their `JAVA_OPTS` and restart their Tomcat, freeing a license up for you.
 
 If that doesn't work, we can us the following priority order for dibs on the licenses:
 
@@ -75,5 +66,5 @@ If that doesn't work, we can us the following priority order for dibs on the lic
 1. Anyone else
   - Restart time ~ ???
 
-#### Request a trial license
+### Request a trial license
 If all else fails, you can always request to receive [a trial license](https://zeroturnaround.com/software/jrebel/trial/us/) from ZeroTurnaround
