@@ -35,8 +35,8 @@ The TSG wiki has a nice article on how to configure debug in Eclipse.  [Check it
 ## Configuring Eclipse to Debug
 
 1. Open the Debug Configurations dialog
-1. Create a new Remote Java Application debugger
-1. Set the project to 1.core (or any other oc project - it doesn't really matter)
-1. Set the port to your JPDA_ADDRESS port, typically either 8000 or 9999
-1. In the source tab, add anything running on the target tomcat that you'd like to debug.  Typically, this is all of the OC projects along with everything else you need.
-1. Save and debug!
+2. Create a new Remote Java Application debugger
+3. Set the project to 1.core (or any other oc project - it doesn't really matter)  If none of your projects are showing up, go back and confirm that you followed the steps to import the project into Eclipse correctly.  You should see the modules listed in your package explorer.
+4. Set the port to your JPDA_ADDRESS port, typically either 8000 or 9999
+5. In the source tab, add anything running on the target tomcat that you'd like to debug.  Typically, this is all of the OC projects along with everything else you need.
+6. Save and debug!
