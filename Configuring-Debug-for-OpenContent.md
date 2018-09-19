@@ -1,7 +1,7 @@
 Debugging allows you to step through your code as it's running.  It's immensely helpful.
 
 ## OC for Alfresco on Windows
-Since Alfresco's tomcat instance is installed as a service, configuring it to debug can be difficult.  Follow the steps below to setup Alfresco for debugging:
+Since Alfresco's tomcat instance is installed as a service, configuring it to debug can be difficult.  Follow the steps below to set up Alfresco for debugging:
 
 ### Launch Tomcat Properties Dialog
 1. Make sure your Alfresco server is down.
@@ -25,7 +25,7 @@ Source: http://www.bytefoundry.co.uk/blog/?p=54
 
 Note that if you have multiple tomcats on your machine, you may need to change the socket address to another value other than 8000.  For example, your Tomcat that hosts OpenAnnotate/HPI/AW Admin may already be using port 8000.  You can tell for sure in either place by looking in the following file: `$tomcat.home/bin/catalina.bat`.  Then look for what the `JPDA_ADDRESS` variable is set to.
 
-[Check out this article on the TSG wiki](http://wiki.tsgrp.com/index.php/Debugging_a_Tomcat_runtime_in_Eclipse) for instructions on how to setup Eclipse to debug.  See below for instructions specific to OpenContent.
+[Check out this article on the TSG wiki](http://wiki.tsgrp.com/index.php/Debugging_a_Tomcat_runtime_in_Eclipse) for instructions on how to set up Eclipse to debug.  See below for instructions specific to OpenContent.
 
 ## OC for Anything Else
 
