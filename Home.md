@@ -1,4 +1,4 @@
-Welcome to the OpenContent wiki!
+Welcome to the OpenContent Services wiki!
 
 ## Official Documentation
 [[Installation Guide]]
@@ -15,22 +15,20 @@ Welcome to the OpenContent wiki!
 ### Rest Apidoc
 OpenContent's Rest API utilizes Apidoc for documentation.  See http://apidocjs.com/ for more documentation and installation instructions. 
 
-#### Latest Release (3.0)
-[OpenContent Apidoc](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/3.0.1/)
+#### Latest Release (3.1)
+[OpenContent Apidoc](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/3.1/)
 
 #### Edge (built nightly)
 [OpenContent Apidoc](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/edge/)
 
 ### Javadoc
-Note - the Full API includes all OpenContent APIs, including the client API.  The Client API docs include only the code contained in the `oc-*-client` jar files.
+Note - the Full API includes all OpenContent APIs, including the client API.  The Client API is contained in the `oc-*-client` jar files.
 
-#### Latest Release (3.0)
-[Full API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/3.0/)
-| [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/3.0/)
+#### Latest Release (3.1)
+[OpenContent API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/3.1/)
 
 #### Edge (built nightly)
-[Full API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/edge/)
-| [Client API](http://www.tsgrp.com/OpenSource/javadocs/oc-client/edge/)
+[OpenContent API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/edge/)
 
 ## TSG Development Practices
 [README before starting development](https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
