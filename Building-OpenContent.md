@@ -106,3 +106,8 @@ alfrescoVersion=5.2.0
 activitiVersion=5.19.0.3
 springVersion=3.2.17.RELEASE
 ```
+
+***Additional Build Options***
+If there is a need to isolate the Gradle dependencies for OpenContent, Gradle supports a `-g` command line option to specify a different filesystem location for the Gradle cache for that build. If you specify this option, Gradle will re-fetch dependencies and store them in that particular filesystem location. To use this in OC, here is an example command:
+
+`gradle amp -g /Users/testuser/newgradlecachefolder`
