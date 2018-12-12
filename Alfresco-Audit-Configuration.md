@@ -19,15 +19,24 @@ The first step is to configure the ocAudit application to accept alfresco-access
 If you would like to enable Login/Logout audits, copy the oc-audit.xml into your overlay and uncomment the "login", "loginFailure", and "logout" AuditPath configurations.  
 
 ### Enabling and Configuring Alfresco-access audits
-Once the oc-audit.xml has been configured to accept all alfresco-access audits, we can apply a filter to only capture what we are interested in. To configure auditing, add the following to your alfresco-global.properties file.
+Once the oc-audit.xml has been configured to accept all alfresco-access audits, we can apply a filter to only capture what we are interested in. Properties in your `alfresco-global.properties` determin audit behavior.  Example settings from the `hpi-demo-alf` project are below.  Work with your client to determine the appropriate audit settings for your project.
 
-```
-### Audit Filter ###
+```properties
+### Audit Filter Settings ###
+audit.ocaudit.enabled=true
 audit.filter.alfresco-access.default.enabled=true
+
+#Do not audit System user actions
 audit.filter.alfresco-access.transaction.user=~System;.*
-audit.filter.alfresco-access.transaction.type=.*
-audit.filter.alfresco-access.default.path=/app:company_home/cm:Insurance/.*
-audit.filter.alfresco-access.transaction.action=~READ;.*
+
+#Only audit nodes under company home
+audit.filter.alfresco-access.default.path=/app:company_home/.*
+
+#Only audit certain types
+audit.filter.alfresco-access.transaction.type=aw:controlledDocument;aw:qualityDocument;aw:contractDocument;insuranceDemo:underwritingDocument;insuranceDemo:claimsDocument
+
+#Events to audit - whitelist approach (preferred)
+audit.filter.alfresco-access.transaction.action=CREATE;CREATE VERSION;CHECK IN;CHECK OUT;CANCEL CHECK OUT;updateNodeProperties
 ```
 
 Adding a `~` before a value filters out all audits containing that value. 
