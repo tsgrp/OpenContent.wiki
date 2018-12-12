@@ -19,7 +19,7 @@ The first step is to configure the ocAudit application to accept alfresco-access
 If you would like to enable Login/Logout audits, copy the oc-audit.xml into your overlay and uncomment the "login", "loginFailure", and "logout" AuditPath configurations.  
 
 ### Enabling and Configuring Alfresco-access audits
-Once the oc-audit.xml has been configured to accept all alfresco-access audits, we can apply a filter to only capture what we are interested in. Properties in your `alfresco-global.properties` determin audit behavior.  Example settings from the `hpi-demo-alf` project are below.  Work with your client to determine the appropriate audit settings for your project.
+Once the oc-audit.xml has been configured to accept all alfresco-access audits, we can apply a filter to only capture what we are interested in. Properties in your `alfresco-global.properties` determine audit behavior.  Example settings from the `hpi-demo-alf` project are below.  Work with your client to determine the appropriate audit settings for your project.
 
 ```properties
 ### Audit Filter Settings ###
