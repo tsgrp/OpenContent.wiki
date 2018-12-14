@@ -85,12 +85,12 @@ Some common endpoints are (using `ocAudit` application in examples below, but co
 
 - List of audit applications /alfresco/s/api/audit/control
 - Get audit events (only returns 100 by default) /alfresco/s/api/audit/query/ocAudit - params are below
-  - `verbose=true`
-  - `user={userId}`
-  - `limit=1000` (defaults to 100)
+  - verbose=true
+  - user={userId}
+  - limit=1000 (defaults to 100)
   - Date based queries work with Epoch timestamps.  Use something like https://www.epochconverter.com/
-    - `fromTime=timestamp`
-    - `toTime=timestamp`
+    - fromTime=timestamp
+    - toTime=timestamp
   - forward={forward}
   - fromId={fromId}
   - toId={toId}
