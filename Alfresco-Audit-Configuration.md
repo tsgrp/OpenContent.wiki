@@ -97,7 +97,7 @@ Some common endpoints are (using `ocAudit` application in examples below, but co
   - value={value}
     - Search on any values in the "values" object
   - valueType={valueType}
-    - Defines Java type of the value you are searching on, must be the fully qualified class name! (Ex. when searching on NodeRef, _valueType_ must be *org.alfresco.service.cmr.repository.NodeRef* 
+    - Defines Java type of the value you are searching on, must be the fully qualified class name! (Ex. when searching on NodeRef, _valueType_ must be `org.alfresco.service.cmr.repository.NodeRef`
    
 For more information regarding Alfresco Audits, please visit the [Alfresco Audit Documentation Page](http://docs.alfresco.com/5.0/concepts/audit-intro.html)
 
