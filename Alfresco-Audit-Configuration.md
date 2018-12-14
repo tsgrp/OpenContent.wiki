@@ -84,29 +84,21 @@ Alfresco contains REST endpoints that allow administrators to access the content
 Some common endpoints are (using `ocAudit` application in examples below, but could be any audit application):
 
 - List of audit applications /alfresco/s/api/audit/control
-
-### Audit Event Search Params (DES 12/2018)
-- value={value}
-  - Search on any values in the "values" object
-- valueType={valueType}
-  - Defines Java type of the value you are searching on. MUST BE FULL CLASS PATH! (Ex. when searching on NodeRef, _valueType_ must be *org.alfresco.service.cmr.repository.NodeRef* 
-- fromId={fromId}
-- toId={toId}
-- fromTime={fromTime}
-- toTime={toTime}
-- user={user}
-- forward={forward}
-- limit={limit}
-- verbose={verbose}
-
-- Get audit events (only returns 100 by default) /alfresco/s/api/audit/query/ocAudit
-  - Use param `verbose=true` to return detailed entries
-  - Use param `user={userId}` to return audits by a given user
-  - Use param `limit=1000` to change the number of audits returned
+- Get audit events (only returns 100 by default) /alfresco/s/api/audit/query/ocAudit - params are below
+  - `verbose=true`
+  - `user={userId}`
+  - `limit=1000` (defaults to 100)
   - Date based queries work with Epoch timestamps.  Use something like https://www.epochconverter.com/
-    - Use param `fromTime=timestamp` to return results past a certain time
-    - Is there a `toTime` param?  I tried it, but it doesn't seem to work.... (GGS 12/2018)
- 
+    - `fromTime=timestamp`
+    - `toTime=timestamp`
+  - forward={forward}
+  - fromId={fromId}
+  - toId={toId}
+  - value={value}
+    - Search on any values in the "values" object
+  - valueType={valueType}
+    - Defines Java type of the value you are searching on, must be the fully qualified class name! (Ex. when searching on NodeRef, _valueType_ must be *org.alfresco.service.cmr.repository.NodeRef* 
+   
 For more information regarding Alfresco Audits, please visit the [Alfresco Audit Documentation Page](http://docs.alfresco.com/5.0/concepts/audit-intro.html)
 
 
