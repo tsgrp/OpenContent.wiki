@@ -79,10 +79,21 @@ Below is a list of some (not all) audit events that are eligible to be enabled/d
 
 
 ## Accessing the ocAudit Application
-Alfresco contains REST endpoints that allow administrators to access the contents of audit applications, including the ocAudit. The list of REST endpoints can be found at `<HOSTNAME>:<PORT>/alfresco/service/index/package/org/alfresco/repository/audit`
+Alfresco contains REST endpoints that allow administrators to access the contents of audit applications, including the ocAudit. The list of REST endpoints can be found at `<HOSTNAME>:<PORT>/alfresco/s/index/package/org/alfresco/repository/audit`
 
+Some common endpoints are (using `ocAudit` application in examples below, but could be any audit application):
 
+- List of audit applications /alfresco/s/api/audit/control
+- Get audit events (only returns 100 by default) /alfresco/s/api/audit/query/ocAudit
+  - Use param `verbose=true` to return detailed entries
+  - Use param `user={userId}` to return audits by a given user
+  - Use param `limit=1000` to change the number of audits returned
+  - Date based queries work with Epoch timestamps.  Use something like https://www.epochconverter.com/
+    - Use param `fromTime=timestamp` to return results past a certain time
+    - Is there a `toTime` param?  I tried it, but it doesn't seem to work.... (GGS 12/2018)
+ 
 For more information regarding Alfresco Audits, please visit the [Alfresco Audit Documentation Page](http://docs.alfresco.com/5.0/concepts/audit-intro.html)
+
 
 
 ## Configuring Action Audits in HPI
