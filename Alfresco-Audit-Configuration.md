@@ -84,6 +84,21 @@ Alfresco contains REST endpoints that allow administrators to access the content
 Some common endpoints are (using `ocAudit` application in examples below, but could be any audit application):
 
 - List of audit applications /alfresco/s/api/audit/control
+
+### Audit Event Search Params (DES 12/2018)
+- value={value}
+  - Search on any values in the "values" object
+- valueType={valueType}
+  - Defines Java type of the value you are searching on. MUST BE FULL CLASS PATH! (Ex. when searching on NodeRef, _valueType_ must be *org.alfresco.service.cmr.repository.NodeRef* 
+- fromId={fromId}
+- toId={toId}
+- fromTime={fromTime}
+- toTime={toTime}
+- user={user}
+- forward={forward}
+- limit={limit}
+- verbose={verbose}
+
 - Get audit events (only returns 100 by default) /alfresco/s/api/audit/query/ocAudit
   - Use param `verbose=true` to return detailed entries
   - Use param `user={userId}` to return audits by a given user
