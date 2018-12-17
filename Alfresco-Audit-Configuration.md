@@ -70,6 +70,7 @@ Below is a list of some (not all) audit events that are eligible to be enabled/d
 * COPY
 * CHECK IN
 * CHECK OUT
+  - Note that the `CHECK OUT` audit event is placed on the *working copy* node.  The primary node simply has an `addNodeAspect` event for the `checkedOut` aspect.
 * CANCEL CHECK OUT
 * CREATE VERSION
 * readContent
