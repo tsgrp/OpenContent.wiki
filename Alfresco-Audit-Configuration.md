@@ -88,7 +88,7 @@ Some common endpoints are (using `ocAudit` application in examples below, but co
   - verbose=true
   - user={userId}
   - limit=1000 (defaults to 100)
-  - Date based queries work with Epoch timestamps.  Use something like https://www.epochconverter.com/
+  - Date based queries work with Epoch timestamps.  Use something like https://www.epochconverter.com/.  Note that many online converters use epoch time in **seconds**, whereas Alfresco is expecting **milliseconds**.  For example, Epoch Converter gives `1543622400` as 12/1/2018.  Alfresco would expect `1543622400000` (three extra 0's).
     - fromTime=timestamp
     - toTime=timestamp
   - forward={forward}
