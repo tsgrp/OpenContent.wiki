@@ -83,8 +83,8 @@ Alfresco contains REST endpoints that allow administrators to access the content
 
 Some common endpoints are (using `ocAudit` application in examples below, but could be any audit application):
 
-- List of audit applications /alfresco/s/api/audit/control
-- Get audit events (only returns 100 by default) /alfresco/s/api/audit/query/ocAudit - params are below
+- List of audit applications `/alfresco/s/api/audit/control`
+- Get audit events (only returns 100 by default) `/alfresco/s/api/audit/query/ocAudit` - params are below
   - verbose=true
   - user={userId}
   - limit=1000 (defaults to 100)
