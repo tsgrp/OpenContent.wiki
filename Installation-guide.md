@@ -62,7 +62,8 @@ PermGen Notes:
 - Java 8 removed the need for PermGen space in the heap.
 - When using a larger heap size (ex: 8 GB instead of 4 GB), there is generally no need to increase the MaxPermSize over recommended 256 MB amount.  This is because the PermGen space only needs to be large enough to hold the loaded classes.  Adding more PermGen space will only waste heap space.
 
-Note that for Alfresco on Windows, you cannot edit the `CATALINA_OPTS` directly.  You must modify the service properties by following these steps:
+### Alfresco Memory Settings
+For Alfresco on Windows, you cannot edit the `CATALINA_OPTS` directly.  You must modify the service properties by following these steps:
 
 1. Open a command prompt as an administrator
 1. cd to `${alfresco.home}\tomcat\bin`
