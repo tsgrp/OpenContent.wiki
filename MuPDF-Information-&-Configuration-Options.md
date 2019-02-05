@@ -1,5 +1,5 @@
 ## Information
-Ghostscript was originally the primary PDF->PNG transformer of choice for OCMS. In commits 21162 & 21165, an enhancement was made to default MuPDF, a faster and better command line transformer. See: https://github.com/tsgrp/HPI/issues/1832
+Ghostscript was originally the primary PDF->PNG transformer of choice for OCMS. In commits 21162-21167, an enhancement was made to default MuPDF, a faster and better command line transformer. See: https://github.com/tsgrp/HPI/issues/1832
 
 Additions/changes:
 
