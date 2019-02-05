@@ -1,5 +1,5 @@
 ## Information
-Ghostscript was originally the primary PDF->PNG transformer of choice for OCMS. In commits 21162-21172, an enhancement was made to default MuPDF, a faster and better command line transformer. See: https://github.com/tsgrp/HPI/issues/1832
+Ghostscript was originally the primary PDF->PNG transformer of choice for OCMS. In commits 21162-21173, an enhancement was made to default MuPDF, a faster and better command line transformer. See: https://github.com/tsgrp/HPI/issues/1832
 
 Additions/changes:
 
@@ -19,8 +19,6 @@ Additions/changes:
 ## Configuration Instructions/Options
 1) If applicable, update your project's build.gradle- replacing the ghostscript line with ":4.transformMuPdf" 
 2) Install muPDF: \\\TSGSNAPSERVER\install\MuPDF
-3) Add the path of your environment-specific MuPDF installation to opencontent-override-placeholders.properties.
--Ex: mu.path=C:/mupdf-1.14.0
-4) Optional: inject any additional transformation configuration options via muOptions, a comma-separated list of options to be passed into the mupdf command
--Ex: mu.options=-A 0
+3) Add the path of your environment-specific MuPDF installation to opencontent-override-placeholders.properties. Ex: mu.path=C:/mupdf-1.14.0
+4) Optional: inject any additional transformation configuration options via muOptions, a comma-separated list of options to be passed into the mupdf command. Ex: mu.options=-A 0
 * See documentation for additional options to configure: https://mupdf.com/docs/index.html
