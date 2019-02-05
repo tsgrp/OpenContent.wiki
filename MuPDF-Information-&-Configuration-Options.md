@@ -25,7 +25,7 @@ Additions/changes:
 ## Configuration Options
 The following are the configurable properties for MuPDF Transformation:
 
-### muPath
+**muPath**
 The path to the installation of MuPDF to use to transform PDFs to PNGs.
 Default Value="C:/mupdf-1.14.0"
 
