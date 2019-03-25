@@ -1,6 +1,6 @@
 ### Common Transformation Service Configuration
 
-OpenContent has three PDF->PNG transformation service implementations: Ghostscript, IcePDF and ImageMagick. Any of the transformation services may be used to transform a PDF document into a PNG image file. To use a PDF -> Transformer, you must follow the below steps. **_If you are using Ghostscript, ImageMagick, there is additional installation required that is detailed below._**
+OpenContent has four PDF->PNG transformation service implementations: Ghostscript, IcePDF, ImageMagick, and MuPDF. Any of the transformation services may be used to transform a PDF document into a PNG image file. To use a PDF -> Transformer, you must follow the below steps. **_If you are using Ghostscript, ImageMagick, there is additional installation required that is detailed below._**
 
 Modify your `project-bean-config.xml` file to include one of the following imports:
 
@@ -11,6 +11,9 @@ Modify your `project-bean-config.xml` file to include one of the following impor
     <import resource="classpath:@configBase@transformation-imagemagick-bean-config.xml" />
     <!-- (IcePDF) -->
     <import resource="classpath:@configBase@transformation-icepdf-bean-config.xml" /> 
+    <!-- (MuPDF) -->
+    <import resource="classpath:@configBase@transformation-mupdf-bean-config.xml" />
+
 ```
 
 Update your project's `build.gradle` file to include the appropriate module. It should look something like one of the following two options:
@@ -33,9 +36,15 @@ Update your project's `build.gradle` file to include the appropriate module. It 
         /* other modules... */, 
         ":4.transformicepdf"
     ]
+
+    <!-- (MuPDF) -->
+    project.ext.childProjectsToIncludeWar = [
+        /* other modules... */, 
+        ":4.transformMuPdf"
+    ]
 ```
 
-For each transformer, you can control the mimetypes that it transforms by editting the individual transformer's `transformation-{TRANSFORMER}-bean-config.xml` file, editing the following attributes: 
+For each transformer, you can control the mimetypes that it transforms by editing the individual transformer's `transformation-{TRANSFORMER}-bean-config.xml` file, editing the following attributes: 
 
 ```xml
 <property name="supportedSourceMimetypes">
@@ -124,3 +133,5 @@ This functionality is turned off by default. **NOTE: This should not be used in 
 To limit the amount of time allowed for ImageMagick to complete an image transformation operation, specify the timeout (in seconds) using the `imageMagickTransformationTimeout` property. This limit is in place to prevent ImageMagick from freezing the system when attempting to transform large images.
 
     imageMagickTransformationTimeout=120
+
+#### MuPDF Installation and Configuration Options
