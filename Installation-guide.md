@@ -83,7 +83,7 @@ When deploying to weblogic, there may be conflicts with the XML parsing jar file
 ## License File
 OpenContent must be able to locate either a floating or a text-based license file in order to start up properly.  For client deployments, the license files are typically provided as part of the deployment process.
 
-License files can be deployed via the OCMS webapp location, or can be placed manually in a local or shared classpath folder.  For Alfresco, the location is: `${alfresco.home}/tomcat/shared/classes/alfresco/extension/module/com.tsgrp.opencontent/license`.  For all other implementations, the location is a `license` folder.  Ex: `${tomcat.home}/shared/classes/license`
+License files can be deployed via the OCMS webapp location, or can be placed manually in a local or shared classpath folder.  For Alfresco, the location is: `${alfresco.home}/tomcat/shared/classes/alfresco/extension/module/com.tsgrp.opencontent/license`.  For all other implementations, the location is a `license` folder in the classpath.  For example: `${tomcat.home}/shared/classes/license`
 
 ## Documentum Install
 Before installing OpenContent, you must [build OpenContent](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent) based the target environment.  TSG typically performs this task for our clients.  The build will generate the necesary deployment files (a WAR file, or an AMP file for Alfresco).  
