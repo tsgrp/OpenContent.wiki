@@ -20,13 +20,13 @@ shared.loader=${catalina.base}/shared/classes,${catalina.base}/shared/lib/*.jar
 
 As of this writing, this is configuraded around line ~76. You'll notice that Alfresco has this configured by default. That's how alfresco-global.properties is loaded onto the classpath. This is useful for configuring [Single Sign-On](https://github.com/tsgrp/HPI/wiki/Single-Sign-On) in HPI as well as OpenContent.
 
-# Doocumentum / Hadoop
+# Deploying OC as an OpenContent.war
 
 Create this file: `shared/classes/opencontent-override-placeholders.properties` and add any properties there as you would to `project-placeholders.properties`. This file wins in terms of precedence when overriding properties.
 
 For Documentum specifically, you'll need to create a copy of `dfc.properties` in the shared folder.  Additionally ensure that `dfc.properties` doesn't exist within the war, or it will override the `dfc.properties` we put in the shared folder.  This is because the DFC references this file directly, and we can't change the classpath override order for the DFC.
 
-# Alfresco
+# Deploying OC as an Alfresco AMP
 
 Create this file: ```ALFRESCO_HOME/tomcat/shared/classes/alfresco/module/com.tsgrp.opencontent/opencontent-override-placeholders.properties```
 
