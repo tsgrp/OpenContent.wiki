@@ -28,7 +28,7 @@ For Documentum specifically, you'll need to create a copy of `dfc.properties` in
 
 # Alfresco
 
-Create this file: ```ALFRESCO_HOME/tomcat/shared/classes/alfresco/extension/module/com.tsgrp.opencontent/opencontent-override-placeholders.properties```
+Create this file: ```ALFRESCO_HOME/tomcat/shared/classes/alfresco/module/com.tsgrp.opencontent/opencontent-override-placeholders.properties```
 
 The directory matters here as we load OpenContent as a submodule of Alfresco and we want to treat the configuration files the same way.
 
@@ -54,3 +54,4 @@ To enable external properties, include `opencontent-override-placeholders.proper
     </bean>
 ```
 
+Note - The `externalPropBase` property determines the exact location of the external properties file in the classpath.  If external properties aren't being picked up, this is the first thing to double check.
