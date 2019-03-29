@@ -19,7 +19,7 @@ Apache Solr | 4.0 and above
 Hadoop / HBase | 2.4.x / 0.98.x 
 
 ### Java
-OpenContent requires Java 1.7 or above with Java 1.8 recommended. Consult your repository of choice for more detailed requirements.  For example ALfresco 4.2 supports Java 1.7, Alfresco 5.1 supports Java 1.7 or 1.8, etc.
+OpenContent requires Java 1.7 or above with Java 1.8 recommended. Consult your repository of choice for more detailed requirements.  For example Alfresco 4.2 supports Java 1.7, Alfresco 5.1 supports Java 1.7 or 1.8, etc.
 
 ## Understand Configuration Files
 Before installing OpenContent, it's important that you understand how OC is configured.  Please see the [OpenContent Configuration Guide](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files) for more information.
@@ -84,6 +84,8 @@ When deploying to weblogic, there may be conflicts with the XML parsing jar file
 OpenContent must be able to locate either a floating or a text-based license file in order to start up properly.  For client deployments, the license files are typically provided as part of the deployment process.
 
 License files can be deployed as part of the OpenContent WAR or AMP (for Alfresco), or can be placed manually on the server in a shared classpath folder.  For Alfresco, the location is: `${alfresco.home}/tomcat/shared/classes/alfresco/module/com.tsgrp.opencontent/license`.  For all other implementations, the location is a `license` folder in the classpath.  For example: `${tomcat.home}/shared/classes/license`
+
+Note that with Tomcat's default settings, if license files are included in both the `WEB-INF/classes` as well as the `shared/classes` folders, the `WEB-INF` license file will win.  For clarity, we recommending only including one or the other.
 
 ## Documentum Install
 Before installing OpenContent, you must [build OpenContent](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent) based the target environment.  TSG typically performs this task for our clients.  The build will generate the necesary deployment files (a WAR file, or an AMP file for Alfresco).  
