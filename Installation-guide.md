@@ -83,9 +83,19 @@ When deploying to weblogic, there may be conflicts with the XML parsing jar file
 ## License File
 OpenContent must be able to locate either a floating or a text-based license file in order to start up properly.  For client deployments, the license files are typically provided as part of the deployment process.
 
-License files can be deployed as part of the OpenContent WAR or AMP (for Alfresco), or can be placed manually on the server in a shared classpath folder.  For Alfresco, the location is: `${alfresco.home}/tomcat/shared/classes/alfresco/module/com.tsgrp.opencontent/license`.  For all other implementations, the location is a `license` folder in the classpath.  For example: `${tomcat.home}/shared/classes/license`
+License files can be deployed as part of the OpenContent WAR or AMP (for Alfresco), or can be placed manually on the server in a shared classpath folder.  
 
-Note that with Tomcat's default settings, if license files are included in both the `WEB-INF/classes` as well as the `shared/classes` folders, the `WEB-INF` license file will win.  For clarity, we recommending only including one or the other.
+License file location - outside the webapp:
+
+- Alfresco: `${alfresco.home}/tomcat/shared/classes/alfresco/module/com.tsgrp.opencontent/license`
+- Everything else: `${tomcat.home}/shared/classes/license` 
+
+License file location - inside the webapp:
+
+- Alfresco: `${alf.webapp.home}/WEB-INF/classes/alfresco/module/com.tsgrp.opencontent/license`
+- Everything else: `${oc.webapp.home}/WEB-INF/classes/license` 
+
+Note that with Tomcat's default settings, if license files are included in both locations, the `WEB-INF` license file inside the webapp will win.  For clarity, we recommending only including one or the other.
 
 ## Documentum Install
 Before installing OpenContent, you must [build OpenContent](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent) based the target environment.  TSG typically performs this task for our clients.  The build will generate the necesary deployment files (a WAR file, or an AMP file for Alfresco).  
