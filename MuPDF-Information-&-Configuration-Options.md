@@ -18,7 +18,7 @@ Additions/changes:
 
 ## Configuration Instructions
 1) If applicable, update your project's build.gradle- replacing the ghostscript line with ":4.transformMuPdf" 
-2) Install muPDF: \\\TSGSNAPSERVER\install\MuPDF
+2) Install the windows or linux version of muPDF from \\\TSGSNAPSERVER\install\MuPDF
 3) Add the path of your environment-specific MuPDF installation to opencontent-override-placeholders.properties. Ex: mu.path=C:/mupdf-1.14.0
 4) Optional: change default properties/inject any additional transformation configuration options into transformation-mupdf-defaults.properties (see below)
 
