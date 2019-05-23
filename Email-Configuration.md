@@ -1,7 +1,7 @@
 OpenContent can send email via the `IEmail` interface, commonly accessed via `RESTEmail`
 
 ## Email Configuration
-Email properties are defaulted in `core-defaults.properties`.  Projects should override these properties in a `project-placeholders.properties` or `override-placeholders.properties` file appropriately.  See [[OC Configuration Files]] for more information on how these properties files work.  
+Email properties are defaulted in `core-defaults.properties`.  Projects should override these properties in an `opencontent-override-placeholders.properties` **outside the war/amp**.  See [[External Properties]] and [[OC Configuration Files]] for more information on how these properties files work.  
 
 Email properties available to set are as follows:
 
