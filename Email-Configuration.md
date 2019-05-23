@@ -3,6 +3,8 @@ OpenContent can send email via the `IEmail` interface, commonly accessed via `RE
 ## Email Configuration
 Email properties are defaulted in `core-defaults.properties`.  Projects should override these properties in an `opencontent-override-placeholders.properties` **outside the war/amp**.  See [[External Properties]] and [[OC Configuration Files]] for more information on how these properties files work.  
 
+Development environment properties utilizing the TSG SMTP server should _not_ make their way into a client deployment.
+
 Email properties available to set are as follows:
 
 ```properties
