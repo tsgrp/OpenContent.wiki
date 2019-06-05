@@ -137,7 +137,7 @@ To limit the amount of time allowed for ImageMagick to complete an image transfo
 ### MuPDF Installation and Configuration Options
 
 #### MuPDF Installation
-Install MuPDF from the snap server: \\TSGSNAPSERVER\install\MuPDF and unzip to your C drive. The default path of installation is "C:/mupdf-1.14.0" but the mu.path attribute can be overrided in opencontent-override-placeholders.properties.
+Install MuPDF from the snap server: \\TSGSNAPSERVER\install\MuPDF and unzip to your C drive. The default path of installation is "C:/mupdf-1.14.0" but the `mu.path` attribute can be overrided in `opencontent-override-placeholders.properties`.
 
 ### MuPDF Configuration Options
 In transformation-mupdf-defaults.properties the following can be edited: mu.path, mu.options, mu.debugMode, mu.maxThreadCount, mu.maxQueueSize, mu.threadKeepAliveTime, mu.threadTimeout, mu.threadKillAfter. For more information on these injectable properties, see https://github.com/tsgrp/OpenContent/wiki/MuPDF-Information-&-Configuration-Options.
