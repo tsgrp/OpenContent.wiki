@@ -72,13 +72,15 @@ For Alfresco on Windows, you cannot edit the `CATALINA_OPTS` directly.  You must
 1. Click OK
 
 ## Weblogic Deployments
-When deploying to weblogic, there may be conflicts with the XML parsing jar files included in in OpenContent.  To fix these, simply remove the following jar files from OpenContent prior to deployment:
+When deploying to weblogic, there may be conflicts with the XML parsing jar files included in in OpenContent.  To fix these, remove the following jar files from OpenContent prior to deployment:
 
 - `slf4j-api-*.jar`
 - `xalan-*.jar`
 - `xercesImpl-*.jar`
 - `xml-apis-*.jar`
 - `xmlbeans-*.jar`
+
+Additional testing will be needed to account for changes made in WebLogic versions.
 
 ## License File
 OpenContent must be able to locate either a floating or a text-based license file in order to start up properly.  For client deployments, the license files are typically provided as part of the deployment process.
