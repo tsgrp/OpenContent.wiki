@@ -7,7 +7,7 @@ ECM Platform | Minimum Version
 OpenText Documentum | 6.7 and above
 Alfresco | 5.1.2
 Solr | 7.x 
-Hadoop / HBase | 2.8 / 1.2 
+Hadoop / HBase | 2.8 / 1.2
 Elasticsearch | 6.5
 DynamoDB | N/A
 
@@ -18,7 +18,7 @@ Platform | Minimum Version
 OpenText Documentum | 5.3 SP6.5 and above
 Alfresco | 4.1.1.3 and above
 Apache Solr | 4.0 and above
-Hadoop / HBase | 2.4.x / 0.98.x 
+Hadoop / HBase | 2.6.0 / 1.1
 
 ### Java
 OpenContent requires Java 1.8 or above. Consult your repository of choice for more detailed requirements.
