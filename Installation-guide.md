@@ -4,16 +4,18 @@ OpenContent is supported on the following ECM platforms:
 
 ECM Platform | Minimum Version
 --- | ---
-EMC Documentum | 6.7 and above
+OpenText Documentum | 6.7 and above
 Alfresco | 5.1.2
-Solr | 5.x
+Solr | 7.x 
 Hadoop / HBase | 2.6.0 / 1.1 
+Elasticsearch | 6.5
+DynamoDB | N/A
 
 However, TSG can build OpenContent for our clients running:
 
 Platform | Minimum Version
 --- | ---
-EMC Documentum | 5.3 SP6.5 and above
+OpenText Documentum | 5.3 SP6.5 and above
 Alfresco | 4.1.1.3 and above
 Apache Solr | 4.0 and above
 Hadoop / HBase | 2.4.x / 0.98.x 
