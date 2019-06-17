@@ -19,7 +19,9 @@ Apache Solr | 4.0 and above
 Hadoop / HBase | 2.4.x / 0.98.x 
 
 ### Java
-OpenContent requires Java 1.7 or above with Java 1.8 recommended. Consult your repository of choice for more detailed requirements.  For example Alfresco 4.2 supports Java 1.7, Alfresco 5.1 supports Java 1.7 or 1.8, etc.
+OpenContent requires Java 1.8 or above. Consult your repository of choice for more detailed requirements.
+
+Java 8 became a requirement as part of the development of the 3.2 version of OCMS.  If Java 7 is required, the last OC rev to allow support for Java 7 is 22362 committed on May 27, 2019.  In the subsequent commit, we upgraded the Spring version of OC to Spring 5 to enable support for Alfresco 6.
 
 ## Understand Configuration Files
 Before installing OpenContent, it's important that you understand how OC is configured.  Please see the [OpenContent Configuration Guide](https://github.com/tsgrp/OpenContent/wiki/OC-Configuration-Files) for more information.
@@ -50,8 +52,8 @@ Linux:
 ```console
 export CATALINA_OPTS="$CATALINA_OPTS -Xms256m -Xmx4096m"
 ```
-### Java 7 Memory Requirements
-One thing to keep in mind when tuning OpenContent's JVM on Java 1.7 or lower is that OC typically needs a higher PermGen space in the JVM due to the number of loaded classes.  We typically recommend that 256 MB are set aside for PermGen space when running Java 7 or lower.
+### Java 7 Memory Requirements (Older versions of OC)
+One thing to keep in mind when tuning OpenContent's JVM on older versions utilizing Java 1.7 or lower is that OC typically needs a higher PermGen space in the JVM due to the number of loaded classes.  We typically recommend that 256 MB are set aside for PermGen space when running Java 7 or lower.
 
 On both Windows and Linux the parameter to add is:
 
