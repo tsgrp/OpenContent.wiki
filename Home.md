@@ -15,8 +15,8 @@ Welcome to the OpenContent Services wiki!
 ### Rest Apidoc
 OpenContent's Rest API utilizes Apidoc for documentation.  See http://apidocjs.com/ for more documentation and installation instructions. 
 
-#### Latest Release (3.1)
-[OpenContent Apidoc](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/3.1/)
+#### Latest Release (3.2)
+[OpenContent Apidoc](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/3.2/)
 
 #### Edge (built nightly)
 [OpenContent Apidoc](http://www.tsgrp.com/OpenSource/apidoc/oc-rest/edge/)
@@ -24,8 +24,8 @@ OpenContent's Rest API utilizes Apidoc for documentation.  See http://apidocjs.c
 ### Javadoc
 Note - the Full API includes all OpenContent APIs, including the client API.  The Client API is contained in the `oc-*-client` jar files.
 
-#### Latest Release (3.1)
-[OpenContent API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/3.1/)
+#### Latest Release (3.2)
+[OpenContent API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/3.2/)
 
 #### Edge (built nightly)
 [OpenContent API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/edge/)
