@@ -7,7 +7,7 @@ ECM Platform | Minimum Version
 OpenText Documentum | 6.7 and above
 Alfresco | 5.1.2
 Solr | 7.x 
-Hadoop / HBase | 2.6.0 / 1.1 
+Hadoop / HBase | 2.8 / 1.2 
 Elasticsearch | 6.5
 DynamoDB | N/A
 
