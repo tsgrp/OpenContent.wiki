@@ -55,3 +55,39 @@ To enable external properties, include `opencontent-override-placeholders.proper
 ```
 
 Note - The `externalPropBase` property determines the exact location of the external properties file in the classpath.  If external properties aren't being picked up, this is the first thing to double check.
+
+# Deploying OC on JBoss Wildfly
+
+To use OC external properties, create a TSG configuration JBoss module. Create this folder structure in the `WILDFLY_HOME/modules` directory: `com/tsgrp/configuration/main`
+
+In the main directory, create a `module.xml` file that looks like this: 
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:jboss:module:1.1" name="com.tsgrp.configuration">
+    <resources>
+        <resource-root path="./"/>
+    </resources>
+</module>
+```
+
+Note that the name of the module corresponds to the TSG configuration module structure. The `resource-root` tag `path` attribute will add any files in the `com/tsgrp/configuration/main` directory.
+
+Copy a `opencontent-override-placeholders.properties` file into the `com/tsgrp/configuration/main` directory.
+
+The `OpenContent.war/WEB-INF` directory needs to include a `jboss-deployment-structure.xml` file. This can be placed in a client project's branch in the `OPENCONTENT_HOME/war` directory. This file should look like this: 
+
+```
+<?xml version="1.0" encoding="UTF-8"?> 
+<jboss-deployment-structure>
+   <deployment>
+       <dependencies>
+           <module name="com.tsgrp.configuration" />
+       </dependencies>
+   </deployment>
+</jboss-deployment-structure>
+```
+
+Note that the `module` tag name is set to the same package structure that was created in the wildfly `modules` directory.
+
+
