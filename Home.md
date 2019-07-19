@@ -90,6 +90,8 @@ Note - the Full API includes all OpenContent APIs, including the client API.  Th
 
 [[Email Configuration]]
 
+[[OpenContent Jobs Configuration]]
+
 [Enhanced Logging](https://github.com/tsgrp/OpenContent/wiki/Enhanced-Logging)
 
 ## Activiti Notes
