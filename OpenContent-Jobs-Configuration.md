@@ -85,4 +85,4 @@ These endpoints will control the jobs that you have configured for manual use ru
             * True, if successfully paused
 
 # Jobs:
-* [Purge Workflows Job](https://github.com/tsgrp/OpenContent/wiki/purge-workflows-job)
+* [[Purge Workflows Job]]
