@@ -1,5 +1,4 @@
 # Purge Workflows Job
-***
 ## Description
 This action deals with deleting active and historical workflows. O.O.B this action is configured for Activiti databases and the Quartz Scheduler. When configuring this action, use the following files to edit how the action queries for workflows and deletes them.
 ***
