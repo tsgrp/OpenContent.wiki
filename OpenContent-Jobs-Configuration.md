@@ -1,4 +1,3 @@
-# OpenContent Jobs
 ## What is a Job
 A job is an action with an added layer to run that functionality. Whereas bulkupload needs to be selected to run, a job is configured to run. Certain properties are pased into a action that are preset and configured in a specific jobs configuration file. 
 ### More on Actions
