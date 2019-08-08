@@ -4,6 +4,8 @@ Ambari is the tool provided by the Hadoop community to ease the installation/con
 
 Run the following commands to download Ambari and install it onto your machine:
 
+
+#### Ubuntu
 ```shell
 cd /etc/apt/sources.list.d
 sudo wget http://public-repo-1.hortonworks.com/ambari/ubuntu14/2.x/updates/2.2.2.0/ambari.list
@@ -13,6 +15,36 @@ sudo apt-get install ambari-server
 sudo ambari-server setup
 sudo ambari-server start
 ```
+#### Redhat
+
+```
+#install java (if it isn't already installed)
+yum -y install java-1.8.0-openjdk-devel.x86_64
+
+#redhat needs some extra repos exposed for the dependencies to be installed (libtirpc-devel)
+subscription-manager repos --enable=rhel-7-server-optional-rpms
+subscription-manager repos --enable=rhel-7-server-eus-optional-rpms
+
+#pull down the ambari repository (can be a local repo if necessary)
+wget -nv http://public-repo-1.hortonworks.com/ambari/centos7/2.x/updates/2.7.3.0/ambari.repo -O /etc/yum.repos.d/ambari.repo
+
+#install the ambari server (only needs to be done on the master server)
+yum -y install ambari-server
+
+#install the ambari-agent (on all servers)
+yum -y install ambari-agent
+
+#setup the ambari server pointing to our java
+ambari-server setup -s -j /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.212.b04-0.el7_6.x86_64
+
+#start the ambari server
+ambari-server start
+
+#stop and disable the firewall if the software firewall is in use
+systemctl stop firewalld
+systemctl disable firewalld
+```
+
 This will complete the installation of Ambari onto your Ambari server. The remainder of this install guide uses the Ambari GUI to install the individual Hadoop/HDFS/HBase components onto the individual servers in your cluster.
 
 #### Setting up your Hadoop/HBase Cluster
