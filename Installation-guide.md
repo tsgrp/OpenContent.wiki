@@ -86,6 +86,10 @@ When deploying to weblogic, there may be conflicts with the XML parsing jar file
 
 Additional testing will be needed to account for changes made in WebLogic versions.
 
+## JBOSS Deployments
+
+When deploying to JBOSS, check out the [external properties page.](https://github.com/tsgrp/OpenContent/wiki/External-Properties#deploying-oc-on-jboss-wildfly)
+
 ## License File
 OpenContent must be able to locate either a floating or a text-based license file in order to start up properly.  For client deployments, the license files are typically provided as part of the deployment process.
 
