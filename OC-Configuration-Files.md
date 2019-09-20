@@ -23,9 +23,10 @@ For instance:
 
 ### Encrypting property values
 If any of your property values contain sensitive information you have the option to [encrypt them](https://github.com/tsgrp/OpenContent/wiki/Encrypting-a-Password).
-Once you've received the encrypted property value, set it in the properties file between '@{' and '}'
+Once you've retrieved the encrypted property value, set it in the properties file between '@{' and '}'
 
 Example: 
+
 If the property you want to encrypt is `password=sensitive` you would encrypt your value `sensitive` and set password to `@{password=<encrypted_value>}` This pattern allows the decrypter to recognize that the property value is encrypted.
 
 
