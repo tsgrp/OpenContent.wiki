@@ -16,7 +16,7 @@ Use this file  to define the job. OpenContent Job Manager takes in a scheduler b
 * ref com.tsgrp.opencontent.core.job.scheduler.QuartzJobSchedulerImpl
 
 Within this file you will create a job similar to the example listed below:
-```
+```xml
    <bean id="job-purgeWorkflows" class="com.tsgrp.opencontent.core.job.OpenContentQuartzJobImpl">
         <property name="actionParameters" ref="PurgeWorkflowsParams" /> 
         <property name="actionExecuter" ref="action-purgeWorkflows" />
@@ -24,7 +24,7 @@ Within this file you will create a job similar to the example listed below:
 ```
 The naming convention for the bean id is the **job-{name of the job}**. The properties for the job will be defined in the **core-job-parameter-config.xml**. The configuration will be referenced in the list of jobs at the bottom of the file: 
 
-```
+```xml
 <bean id="OCJobManager" class="com.tsgrp.opencontent.core.job.OpenContentJobManager" init-method="init" scope="singleton">
 		<property name="scheduler" ref="OCJobScheduler" />
 		<property name="configuredJobs">
