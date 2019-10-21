@@ -150,36 +150,30 @@ ldap.usersInGroupSearchFilter=(&(objectClass=person)(memberof=CN={0},OU=company,
 You will also need to edit the `hbase-site.xml` file to allow HBase to talk to the Zookeeper ensemble (which communicates with HBase to get/put data). Ensure that the following two properties are set correctly:
 
 ```xml
-  <property>
-    <name>hbase.rootdir</name>
-    <!--IP/hostname of the Hadoop NameNode-->
-    <value>hdfs://ip-172-31-5-193.ec2.internal:8020/hbase</value>
-  </property>
+<configuration>
   <property>
     <name>hbase.zookeeper.quorum</name>
-    <!--IPs/hostnames of the Zookeeper servers -->
-    <value>ip-172-31-5-193.ec2.internal:2181,ip-172-31-5-192.ec2.internal:2181,ip-172-31-5-195.ec2.internal:2181</value>
+    <!--must be the IPaddress of the Zookeeper servers with the port 2181 -->
+    <value>tsgdevhbase3.tsg.office:2181</value>
   </property>
   <property>
-    <name>hbase.client.keyvalue.maxsize</name>
-    <value>50000000</value>
+    <name>zookeeper.znode.parent</name>
+    <value>/hbase-unsecure</value>
   </property>
+</configuration>
 ```
 
 ### Initialize HBase Tables/ACLs
 The metadata and content stored in Hadoop needs to be stored in tables in HBase. There are three tables that are used to store this information that need to be created.
 
-### To initialize your OpenContent instance, run the following command to initialize the repository:
+### To initialize your OpenContent instance, hit the following URL to initialize the repository:
 
-```shell
-curl -X POST "http://tomcatServer:8080/OpenContent/rest/hbase/initHBaseEnvironment?username=admin&password=admin&createGroups=true&createUsers=true"
-```
+```http://tomcatServer:8080/OpenContent/rest/hbase/initHBaseEnvironment?username=admin&password=admin&createGroups=true```
 
 where:
 ```
-username/password = (valid user if using LDAP for authentication OR admin/admin if using the HBase internal user authentication.)
+username/password = Username/password for the user to create in the repository as your admin user. Note: if you are using LDAP, this user will be created, but not used.
 createGroups=true  (if you are using a user/group impl that uses this table)
-createUsers=true  (if you are using a user impl that uses this table)
 ```
 Assuming a success message is returned, you are now ready to log into your HPI instance by going to the following URL:
 http://tomcatServer:8080/hpi
@@ -228,7 +222,7 @@ Upon running the environment setup script, the following folders will be created
 Note that all of the following endpoints require a valid ticket from a session linked to an HBase Administrator and a UTC timestamp key generated within 15 minutes of the current time.
 
 - Reset Environment
-    * Overview: Resets (via a table drop/solr index drop) all default and configured objects in HBase and. Sets up ACL table, groups table (conditionally), users table (conditionally), default folders.
+    * Overview: Resets (via a table drop/solr index drop) all default and configured objects in HBase and. Sets up ACL table, groups table (conditionally), users table, default folders.
    * URL: /hbase/setupHBaseEnvironment 
 
 
