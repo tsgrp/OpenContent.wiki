@@ -37,3 +37,18 @@ scan 'documents', {COLUMNS => 'P:modifiedDate_dt:c(com.tsgrp.opencontent.hbase.u
 ## Deleting Documents
 #### delete an entire row:
 ```deleteall 'documents', '50faaece-71db-42aa-9306-856be9884dee-0.1'```
+
+## Deleting Tables
+#### delete all tables
+```
+disable 'bsa_documents'
+disable 'bsa_acls'
+disable 'bsa_users'
+disable 'bsa_groups'
+disable 'bsa_shortLinks'
+drop 'bsa_documents'
+drop 'bsa_acls'
+drop 'bsa_users'
+drop 'bsa_groups'
+drop 'bsa_shortLinks'
+```
