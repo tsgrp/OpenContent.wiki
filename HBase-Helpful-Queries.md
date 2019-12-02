@@ -26,7 +26,7 @@ scan 'documents', {COLUMNS => 'P:modifiedDate_dt:c(com.tsgrp.opencontent.hbase.u
 
 ## Filters
 Bring back only the row keys one time
-scan 'bsa_documents', {FILTER=>"KeyOnlyFilter() AND FirstKeyOnlyFilter()"}
+```scan 'bsa_documents', {FILTER=>"KeyOnlyFilter() AND FirstKeyOnlyFilter()"}```
 
 Bring back only documents with a rel_parent_s equal to this value:
 ```scan 'documents', {FILTER => "SingleColumnValueFilter ('p', 'rel_parent_s', =, 'binary:60492522-25ff-4298-aa68-2120f5c44ff4-1.0')"}```
