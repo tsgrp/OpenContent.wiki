@@ -47,8 +47,8 @@ solr.zkHosts=zk1:2181, zk2:2181, zk3:2181
 solr.collection=hadoop
 
 #location of the HPI configurations noted in the above HPI section
-core.localConfigBase=/home/msu_cap/configs/
-restConfigService.rootpath=/home/msu_cap/configs/
+core.localConfigBase=/home/ubuntu/configs/
+restConfigService.rootpath=/home/ubuntu/configs/
 
 solr.solrUrl=http://localhost:8983/solr/hadoop
 ```
@@ -96,5 +96,77 @@ Also in your classes directory, you need to ensure that the correct beans are in
 </beans>
 
 ``` 
+
+### Configs directory
+HBase instances of OC/OCMS store the OCMS configs in the file system as apposed to the content repo. As mentioned briefly above, the path where you wish to store the configs should be specified in **override-placeholders.properties**.
+
+## Initialize HBase Tables/ACLs
+The metadata and content stored in Hadoop needs to be stored in tables in HBase. There are three tables that are used to store this information that need to be created.
+
+**To initialize your OpenContent instance, hit the following URL to initialize the repository:**
+
+```http://tomcatServer:8080/OpenContent/rest/hbase/initHBaseEnvironment?username=admin&password=admin&createGroups=true```
+
+where:
+```
+username/password = Username/password for the user to create in the repository as your admin user. Note: if you are using LDAP, this user will be created, but not used.
+createGroups=true  (if you are using a user/group impl that uses this table)
+```
+Assuming a success message is returned, you are now ready to log into your HPI instance by going to the following URL:
+http://tomcatServer:8080/hpi
+
+**Table Structure**
+
+ * 'documents'
+This table has the column families 'P', 'C', and 'A' which store properties, content, and the audit trail respectively.
+ * 'acls'
+This table has only the property table family, 'P'. It stores Access Control List objects, then defines list membership in through properties. For example:
+
+ACL ID | aclName | group_all | group_wizard_administrators 
+--- | --- | --- | --- | --- | ---
+de7f | formInReviewACL | 3 | 6 | 5 | ...
+3f50 | formDraftACL | 3 | 7 | 5 | ...
+
+ * 'users' (optional)
+If the HBaseUserImpl/HBaseAuthenticationImpl is used, this allows HBase to store users and perform authentication against a hashed/salted password.
+ * 'groups' (optional)
+If the HBaseUserImpl/LDAPHBaseUserImpl is used, allows storage of groups and user membership of those groups.
+
+
+
+
+**Folder Structure**
+
+Upon running the environment setup script, the following folders will be created in Hadoop:
+
+```
+/                           # Root folder, everything stored here
+├── Documents               # Controlled Docs 
+├── Annotations             # Annotations stored here
+├── Wizard                  # Wizard root (ActiveWizard folder structure created by default)
+├──── production            #            
+├──── admin                 # 
+├──── query                 #
+├──── wizard                #
+├──── workflow              #
+├── hpi                     # HPI root folder
+├──── user                  # HPI User preferences
+
+```
+
+**HBase Administrator  REST Tools**
+
+Note that all of the following endpoints require a valid ticket from a session linked to an HBase Administrator and a UTC timestamp key generated within 15 minutes of the current time.
+
+- Reset Environment
+    * Overview: Resets (via a table drop/solr index drop) all default and configured objects in HBase and. Sets up ACL table, groups table (conditionally), users table, default folders.
+   * URL: /hbase/setupHBaseEnvironment 
+
+
+- Reindex Solr
+    * Overview: Reindexes solr. Useful if solr table becomes out of sync with hbase, as this will read all objects in hbase and recreate them in solr. Optionally drops solr table first, otherwise overwrites as the process goes along. Drop is better if there is spare data that won't be touched if simply overriding, but will make solr unavailable for the duration of the reindex.
+    * URL: /hbase/reindexSolr
+    * Additional Parameters:
+        - dropSolrTable: boolean that determines whether to clear out solr first, or simply overwrite each object as it is encountered in HBase.
 
   
