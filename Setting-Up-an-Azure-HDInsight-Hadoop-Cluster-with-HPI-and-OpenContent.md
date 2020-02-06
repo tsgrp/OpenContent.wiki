@@ -53,6 +53,48 @@ restConfigService.rootpath=/home/msu_cap/configs/
 solr.solrUrl=http://localhost:8983/solr/hadoop
 ```
 ### project-bean-config.xml
-### project-placeholders.properties
+Also in your classes directory, you need to ensure that the correct beans are in use. **If not using the LDAP security** ensure that `HBaseUserImpl` and `HBaseAuthenticationImpl` are defined for `User` and `Authentication` respectively.  Here is an example of what the file might look like.
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:aop="http://www.springframework.org/schema/aop"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd">
+
+        <import resource="classpath:@configBase@core-action-bean-config.xml" />
+        <import resource="classpath:@configBase@core-job-bean-config.xml"/>
+        <import resource="classpath:@configBase@core-job-parameters-config.xml"/>
+        <import resource="classpath:@configBase@solr-bean-config.xml" />
+        <import resource="classpath:@configBase@ldap-bean-config.xml" />
+        <import resource="classpath:@configBase@hbase-bean-config.xml" />
+        <import resource="classpath:@configBase@universal-bean-config.xml" />
+        <import resource="classpath:@configBase@openannotate-bean-config.xml" />
+        <import resource="classpath:@configBase@transformation-adlib-bean-config.xml" />
+        <import resource="classpath:@configBase@transformation-mupdf-bean-config.xml" />
+        <import resource="classpath:@configBase@activiti-bean-config.xml" />
+        <import resource="classpath:@configBase@activiti-standalone-bean-config.xml" />
+        <import resource="classpath:@configBase@hpi-bean-config.xml" />
+        <import resource="classpath:@configBase@hpi-activiti-bean-config.xml" />
+        <import resource="classpath:@configBase@hbase-solr-bean-config.xml" />
+        <import resource="classpath:@configBase@wizard-bean-config.xml" />
+        <import resource="classpath:@configBase@hbase-action-bean-config.xml" />
+        <import resource="classpath:@configBase@wizardHbase-action-bean-config.xml" />
+        <import resource="classpath:@configBase@wizard-action-bean-config.xml" />
+        <import resource="classpath:@configBase@workshare-bean-config.xml" />
+        <import resource="classpath:@configBase@wizard-job-bean-config.xml"/>
+        <import resource="classpath:@configBase@wizard-job-parameters-config.xml"/>
+
+        <!-- Project picklists -->
+        <import resource="classpath:@configBase@project-oc-picklists.xml" />
+
+
+        <bean id="User" class="com.tsgrp.opencontent.hbase.user.HBaseUserImpl" >
+
+         </bean>
+        <bean id="Authentication" class="com.tsgrp.opencontent.hbase.authentication.HBaseAuthenticationImpl" >
+        </bean>
+</beans>
+
+``` 
 
   
