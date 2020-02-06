@@ -9,7 +9,7 @@ See the documentation for [Installing Solr](https://github.com/tsgrp/OpenContent
 ## Configure OpenContent
 The following is an example of OpenContent Configuration for HDInsight.
 ### hbase-site.xml
-This file should be in ***project home*/classes**. It is important to specify the hbase root directory, the distributed status, the zoo keeper addresses, the zoo keeper data directory, and the zoo keeper parent along with other properties relevant to your project's HBase configuration.  As an example:
+This file should be in ***project home*/classes**. It is important to specify the HBase root directory, the distributed status, the Zoo Keeper addresses, the Zoo Keeper data directory, and the Zoo Keeper parent along with other properties relevant to your project's HBase configuration.  As an example:
 ```
 <configuration>
   <property>
@@ -39,6 +39,19 @@ This file should be in ***project home*/classes**. It is important to specify th
 ```
 
 ### override-placeholders.properties
+Also found in your project's classes folder. Here specify the Solr Zoo Keeper hosts (same Zoo Keeper hosts as above) and their ports, the name of the Solr collection, the location of the hpi configs, the Solr url, and any other project properties needed. Here is an example:
+```
+solr.zkHosts=zk1:2181, zk2:2181, zk3:2181
+
+#name of the solr collection created above to use for your index
+solr.collection=hadoop
+
+#location of the HPI configurations noted in the above HPI section
+core.localConfigBase=/home/msu_cap/configs/
+restConfigService.rootpath=/home/msu_cap/configs/
+
+solr.solrUrl=http://localhost:8983/solr/hadoop
+```
 ### project-bean-config.xml
 ### project-placeholders.properties
 
