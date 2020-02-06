@@ -10,7 +10,8 @@ See the documentation for [Installing Solr](https://github.com/tsgrp/OpenContent
 The following is an example of OpenContent Configuration for HDInsight.
 ### hbase-site.xml
 This file should be in ***project home*/classes**. It is important to specify the hbase root directory, the distributed status, the zoo keeper addresses, the zoo keeper data directory, and the zoo keeper parent along with other properties relevant to your project's HBase configuration.  As an example:
-`<configuration>
+```
+<configuration>
   <property>
     <name>hbase.rootdir</name>
     <!--mustbetheIPaddressoftheHadoopserver-->
@@ -35,7 +36,7 @@ This file should be in ***project home*/classes**. It is important to specify th
     <value>/hbase-unsecure</value>
   </property>
 </configuration>
-`
+```
 
 ### override-placeholders.properties
 ### project-bean-config.xml
