@@ -60,7 +60,7 @@ Note - the Full API includes all OpenContent APIs, including the client API.  Th
 ## Hadoop/HBase
 
 [[Setting Up a Hadoop Cluster with HPI and OpenContent]]
-
+[[Setting Up an Azure HDInsight Hadoop Cluster with HPI and OpenContent]]
 [[Encryption in HBase]]
 
 ## Solr
