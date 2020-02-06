@@ -1,0 +1,4 @@
+## Set up storage account
+Inside the Azure console, navigate to Storage accounts and click **Add ** to create a new storage account. Name your account and modify the default settings as necessary.  Click **Review + create** to create storage account.
+## Set up cluster in Azure console
+Inside the Azure console, navigate to HDInsight Clusters and click **Add ** to create a new cluster. Name your cluster, **select HBase as the cluster type**, and create login password. In the storage section of the setup, select the storage  account created above.  Make any other necessary changes to the cluster, and click **Review + create**. 
