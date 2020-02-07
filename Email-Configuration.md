@@ -11,8 +11,7 @@ Email properties available to set are as follows:
 oc.email.smtp.host=
 oc.email.smtp.user=
 oc.email.smtp.password=
-#Whether or not the password above is encrypted with the TsgEncrypter.  Must be 'true' or 'false'
-oc.email.smtp.password.encrypted=false
+oc.email.smtp.default.from=
 oc.email.smtp.port=
 oc.email.smtp.protocol=
 oc.email.smtp.auth=
@@ -28,8 +27,7 @@ If you are attempting to use `smtp.gmail.com` to send emails, the following sett
 ```properties
 oc.email.smtp.host=smtp.gmail.com
 oc.email.smtp.user=gmail-user-here
-oc.email.smtp.password=tsg-encrypted-pwd-here
-oc.email.smtp.password.encrypted=true
+oc.email.smtp.password=@{tsg-encrypted-pwd-here}
 oc.email.smtp.port=465
 oc.email.smtp.protocol=smtps
 oc.email.smtp.auth=true
