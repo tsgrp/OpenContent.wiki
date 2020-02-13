@@ -43,13 +43,30 @@ Individual beans that are maps of predefined properties for particular jobs
 ### core-job-defaults.properties
 Contains any properties that are used in the core-job-parameters-config.xml
 
-Ex - oc.jobs.purgeworkflows.notificationWorkflow.historical.filterAfterDays=90
+Ex:
+```properties
+oc.jobs.purgeworkflows.notificationWorkflow.historical.filterAfterDays=90
+```
 
 #### oc-job-failed-purge-results-email.ftl / oc-job-successful-purge-results-email.ftl
 These two templates are used when sending an email for the purge job. If there are any errors that occur during the purge it will use the failed template, if everything works appropriately it will use the successful template (the email is sent to a configured list of emails, or none at all, at the project level or the external properties level
 
 ## Module Specific Jobs
 Other modules can add similar files for jobs specific to that module.  For example, see `wizard-job-bean-config.xml` and `wizard-job-parameters-config.xml` for OC jobs specific to the `3.wizard` module.
+
+## Load Balanced Environments
+If OpenContent is load balanced across multiple servers, it is advised to only have jobs running on a single node to avoid collisions.  To do this, manipulated the following property in the external override properties file:
+
+```properties
+# The isInstancePrimaryNode flag is used to determine whether or not we should allow for an instance of OpenContent to schedule
+# configured jobs. We don't want to schedule jobs on secondary nodes in a clustered environment. By overriding the default value of
+# the isInstancePrimaryNode to false in the external properties of a secondary node, the OpenContentJobManager will not schedule any
+# configured jobs for that instance.
+oc.isInstancePrimaryNode=true
+```
+
+The value should be set to `true` for the 'primary' OpenContent node that will run the jobs, and `false` for all other load balanced nodes in the cluster.
+
 
 ## Rest Endpoints
 These endpoints will control the jobs that you have configured for manual use running and canceling of jobs.  API Documentation [can be found here.](https://www.tsgrp.com/OpenSource/apidoc/oc-rest/edge/#api-OpenContentJob).
