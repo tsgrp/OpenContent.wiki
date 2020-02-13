@@ -55,7 +55,7 @@ These two templates are used when sending an email for the purge job. If there a
 Other modules can add similar files for jobs specific to that module.  For example, see `wizard-job-bean-config.xml` and `wizard-job-parameters-config.xml` for OC jobs specific to the `3.wizard` module.
 
 ## Load Balanced Environments
-If OpenContent is load balanced across multiple servers, it is advised to only have jobs running on a single node to avoid collisions.  To do this, manipulated the following property in the external override properties file:
+If OpenContent is load balanced across multiple servers, it is advised to only have jobs running on a single node to avoid collisions.  To do this, manipulated the following property in the [[External Properties]] override file:
 
 ```properties
 # The isInstancePrimaryNode flag is used to determine whether or not we should allow for an instance of OpenContent to schedule
