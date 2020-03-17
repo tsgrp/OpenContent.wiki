@@ -6,11 +6,11 @@ This page serves as a guide on configuring the 3.AlfrescoEmbS3 project in OpenCo
 The following beans need to be wired up:
 
     <bean id="content" parent="ContentWrapper" class="com.tsgrp.opencontent.alfresco.content.AlfrescoEmbS3ContentImpl">
-        <property name="s3KeyAttr" value="${s3.keyAttrName}" />
+        <property name="s3KeyAttr" value="${aws.keyAttrName}" />
     </bean>
 
     <bean id="extendedContent" class="com.tsgrp.opencontent.alfresco.extendedcontent.AlfrescoEmbS3ExtendedContentImpl"  >
-        <property name="s3KeyAttr" value="${s3.keyAttrName}" />
+        <property name="s3KeyAttr" value="${aws.keyAttrName}" />
     </bean>
 
 	<bean id="S3Config"
@@ -23,15 +23,20 @@ The following beans need to be wired up:
 ### project-placeholders.proeprties
 The following properties are needed in the project:
 
-s3.accessKey= 
+aws.region=us-east-2
 
-s3.secretAccessKey= 
+aws.s3.bucket.name=allstate-video-content-link
 
-s3.region= 
+aws.s3.upload.maxSizeForSingleStream=2000000
 
-s3.bucketName= 
+These values should be TSG encrypted and placed within @{ }
+aws.accessKey=
 
-s3.keyAttrName=
+aws.secretAccessKey=
+
+aws.keyAttrName=insuranceDemo_externalContentKey
+
+content.presigned.url.max.age=900
 
 ### Model.xml
 
