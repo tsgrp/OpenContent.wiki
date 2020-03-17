@@ -19,6 +19,8 @@ Know how to [build OpenContent](https://github.com/tsgrp/OpenContent/wiki/Buildi
 
 * In the `2.elasticsearch` module, you will find `elasticsearch-defaults.properties`. These are the default configurations for an elasticsearch setup. You may have to override some of these in your `override-placeholders.properties`
 
+    * Note: OCMS sets document icons in the search results based on the what the mimetype is on the object. Use `elasticsearch.mimeTypeAttrName` to set a property as the mimetype. For example, if documents in your index have a `tsg:nativeMimetype` property that signifies the mimetype, then set this as the value for `elasticsearch.mimeTypeAttrName`
+
 One more thing to take note of is the `objectTypeFilter` bean in `alfresco-elasticsearch-bean-config.xml` in the `3.elasticsearchAlfresco` module. Due to the `invert` property being set, this is a blacklist for objectTypes that we don't want to be indexed. This is useful because other things (user preferences for example, which we don't want to be indexed) trigger our onCreate and onUpdate events that handle our elasticsearch indexing. Adding objectTypes to this list will filter them out. For reference, our event listeners can be found in `ExternalIndexEvent.java`
 
 After making these changes you should be good to go. Build OpenContent with the `hpi-demo-alf` project and get OCMS up and running.
