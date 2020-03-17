@@ -6,11 +6,11 @@ This page serves as a guide on configuring the 3.AlfrescoEmbS3 project in OpenCo
 The following beans need to be wired up:
 
     <bean id="content" parent="ContentWrapper" class="com.tsgrp.opencontent.alfresco.content.AlfrescoEmbS3ContentImpl">
-        <property name="s3KeyAttr" value="${aws.keyAttrName}" />
+        <property name="s3KeyAttr" value="${s3.keyAttrName}" />
     </bean>
 
     <bean id="extendedContent" class="com.tsgrp.opencontent.alfresco.extendedcontent.AlfrescoEmbS3ExtendedContentImpl"  >
-        <property name="s3KeyAttr" value="${aws.keyAttrName}" />
+        <property name="s3KeyAttr" value="${s3.keyAttrName}" />
     </bean>
 
 	<bean id="S3Config"
