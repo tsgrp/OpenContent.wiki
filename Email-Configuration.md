@@ -28,6 +28,7 @@ If you are attempting to use `smtp.gmail.com` to send emails, the following sett
 oc.email.smtp.host=smtp.gmail.com
 oc.email.smtp.user=gmail-user-here
 oc.email.smtp.password=@{tsg-encrypted-pwd-here}
+oc.email.smtp.default.from=from-user-here
 oc.email.smtp.port=465
 oc.email.smtp.protocol=smtps
 oc.email.smtp.auth=true
