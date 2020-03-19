@@ -35,6 +35,8 @@ oc.email.smtp.starttls.enable=true
 oc.email.smtp.starttls.required=true
 ```
 
+Note that depending on your GMail setup, you may need to "Less secure app access" in the security settings of the google account used for the `oc.email.smtp.user`.
+
 The above properties should be placed in a `project-placeholders.properties` or `override-placeholders.properties` file as appropriate.
 
 To obtain an encrypted password see [[Encrypting a Password]].
