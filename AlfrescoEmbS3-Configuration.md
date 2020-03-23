@@ -6,12 +6,21 @@ This page serves as a guide on configuring the 3.AlfrescoEmbS3 project in OpenCo
 The following beans need to be wired up:
 
     <bean id="content" parent="ContentWrapper" class="com.tsgrp.opencontent.alfresco.content.AlfrescoEmbS3ContentImpl">
-        <property name="s3KeyAttr" value="${aws.keyAttrName}" />
+        <property name="s3KeyAttr" value="${s3.keyAttrName}" />
     </bean>
 
     <bean id="extendedContent" class="com.tsgrp.opencontent.alfresco.extendedcontent.AlfrescoEmbS3ExtendedContentImpl"  >
-        <property name="s3KeyAttr" value="${aws.keyAttrName}" />
+        <property name="s3KeyAttr" value="${s3.keyAttrName}" />
     </bean>
+
+    <!-- wire up to get video screenshot annotations to work when streaming content -->
+    <bean id="XFDFAnnotationImpl" parent="AbstractAnnotation"
+		class="com.tsgrp.opencontent.universal.annotation.XFDFAnnotationImpl" />
+		
+	<bean id="Annotation" parent="XFDFAnnotationImpl"
+		class="com.tsgrp.opencontent.annotation.AlfrescoEmbS3XFDFAnnotationImpl">
+		        <property name="s3KeyAttr" value="${s3.keyAttrName}" />
+	</bean>
 
 	<bean id="S3Config"
 		class="com.tsgrp.opencontent.s3.spring.S3Config" scope="singleton"
@@ -34,10 +43,16 @@ aws.accessKey=
 
 aws.secretAccessKey=
 
-aws.keyAttrName=insuranceDemo_externalContentKey
+s3.keyAttrName=insuranceDemo_externalContentKey
 
 content.presigned.url.max.age=900
 
+// path to ffmpeg on local computer can also forego this and set ffmpeg on system path
+
+FFMPEG.path=C:/Program Files/FFmpeg/bin/
+
+FFPROBE.path =C:/Program Files/FFmpeg/bin/ffprobe
+
 ### Model.xml
 
-The aws.keyAttrName utilized above will need to be added as a property or as a non mandatory aspect in the object's model.xml
+The s3.keyAttrName utilized above will need to be added as a property or as a non mandatory aspect in the object's model.xml
