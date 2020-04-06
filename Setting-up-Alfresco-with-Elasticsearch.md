@@ -23,4 +23,19 @@ Know how to [build OpenContent](https://github.com/tsgrp/OpenContent/wiki/Buildi
 
 One more thing to take note of is the `objectTypeFilter` bean in `alfresco-elasticsearch-bean-config.xml` in the `3.elasticsearchAlfresco` module. Due to the `invert` property being set, this is a blacklist for objectTypes that we don't want to be indexed. This is useful because other things (user preferences for example, which we don't want to be indexed) trigger our onCreate and onUpdate events that handle our elasticsearch indexing. Adding objectTypes to this list will filter them out. For reference, our event listeners can be found in `ExternalIndexEvent.java`
 
-After making these changes you should be good to go. Build OpenContent with the `hpi-demo-alf` project and get OCMS up and running.
+After making these changes you should be good to go. Build OpenContent with the `hpi-demo-alf` project.
+
+### Deploying OCMS
+* Make sure `enableIndexing` in the `config-project.js` that exists in the `hpi-demo-alf` project is set to true. This ensures that the configuration of external indexing will be available when you build OCMS.
+
+### Configuring object type indexing
+Once you've got OCMS up and running, in order to get your documents indexing with elasticsearch you will have to do some simple configuration in the OCMS Admin.
+
+* Navigate to the admin page, then click on object types. Navigate to the object type(s) that you would like to be indexed with elasticsearch. Open that object type via the dropdown arrow and select the checkbox next to `Index`. Scroll to the bottom and save the config. Now your object type is all set up for external indexing!
+
+### Querying for multiple object types
+In the less common scenario where you will be querying on multiple object types, the following behavior can be expected when set up for external indexing. 
+* If all object types in the query are set up for external indexing, then the query will search on those external indices.
+* If all object types in the query are NOT set up for external indexing, then the query will fallback to searching via Alfresco.
+* If some object types in the query are set up for indexing, and others are not, an error will occur.
+
