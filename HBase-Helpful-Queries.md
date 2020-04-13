@@ -62,3 +62,20 @@ drop 'bsa_users'
 drop 'bsa_groups'
 drop 'bsa_shortLinks'
 ```
+
+## Compaction via Block Encoding and Compression
+
+Block Encoding/Compression make a HUGE difference for storing data in HBase as we duplicate a bunch of information when properties are stored as separate columns in the P properties family. The below can be used to encode/compress:
+
+```
+major_compact 'bsa_documents'
+
+alter 'bsa_documents', { NAME => 'P', DATA_BLOCK_ENCODING => 'FAST_DIFF' }
+alter 'bsa_documents', { NAME => 'C', DATA_BLOCK_ENCODING => 'PREFIX' }
+alter 'bsa_documents', { NAME => 'P', COMPRESSION => 'snappy' }
+
+major_compact 'bsa_documents'
+
+
+hadoop fs -ls -R /apps/hbase/data/data/default/bsa_documents
+```
