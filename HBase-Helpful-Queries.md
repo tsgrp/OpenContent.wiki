@@ -71,7 +71,6 @@ Block Encoding/Compression make a HUGE difference for storing data in HBase as w
 major_compact 'bsa_documents'
 
 alter 'bsa_documents', { NAME => 'P', DATA_BLOCK_ENCODING => 'FAST_DIFF' }
-alter 'bsa_documents', { NAME => 'C', DATA_BLOCK_ENCODING => 'PREFIX' }
 alter 'bsa_documents', { NAME => 'P', COMPRESSION => 'snappy' }
 
 major_compact 'bsa_documents'
