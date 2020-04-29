@@ -26,7 +26,7 @@
 * Create a  new env folder with your <COMPUTERNAME> by copying the existing env in the folder and renaming it.
 * Inside the env folder, rename the JSON to be `<COMPUTERNAME>.json` and edit it with the properties for your environment.
 * Navigate back to <OCMS_Location>/code
-* Open a command prompt from the project and run "npm install"
+* Open a command prompt from the project and run `npm install`
 * To build and deploy ocms run `grunt clean tomcat --project=ocms-demo-dynamo --env=<COMPUTERNAME>`
 
 To startup your local environment, go to `<APACHE_TOMCAT_HOME>/bin` and kick off the `startup.bat`. 
