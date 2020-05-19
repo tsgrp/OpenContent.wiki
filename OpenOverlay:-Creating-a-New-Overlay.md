@@ -20,6 +20,9 @@ This wiki is meant to provide a developer with the tools to build a custom OpenO
 </bean>	  
 ```
 ## The Overlay Configuration XML
+### Text Templates
+##### `<text-templates/>`
+##### `<text>` 
 ### Block container
 Used as a container for the overlay. Allows you to set it's position on the page, styling, and rotation.
 Example:
