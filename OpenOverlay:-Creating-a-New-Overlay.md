@@ -20,6 +20,22 @@ This wiki is meant to provide a developer with the tools to build a custom OpenO
 </bean>	  
 ```
 ## The Overlay Configuration XML
+### Block container
+Used as a container for the overlay. Allows you to set it's position on the page, styling, and rotation.
+Example:
+```
+<!-- Bottom Line -->
+<block id="1" x="30" y="720" alignment="left" rotation="0" opacity="1">
+    <rectangle x-offset="550" y-offset="0.5" background-color="black" border-width="0"/>
+</block>
+```
+properties:
+* id: unique id for the overlay
+* x: x position 
+* y: y position
+* alignment: defaults to left (right, left, center)
+* rotation: degrees, defaults to 0 (0, 90, 180, 270)
+* opacity: float between 0-1.0 (defaults to 1.0)
 ### Overlays
 #### Text
 ##### `<text template="default" font-size="10" font-weight="bold">Example Text</text>`
