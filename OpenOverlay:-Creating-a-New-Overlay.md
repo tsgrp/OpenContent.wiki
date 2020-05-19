@@ -58,7 +58,7 @@ properties:
 * background-color: color of rectangle as a hex (i.e. #FFFFFF) or string (i.e. "red")
 * border-width: line width of rectangle (must be defined, if set to 0 will defaulted to 0.1)
 * x-offset: offset to add to the x position of the block coordinate to determine the upper right x position of the rectangle
-*y-offset offset to add to the y position of the block coordinate to determine the upper right y position of the rectangle
+* y-offset offset to add to the y position of the block coordinate to determine the upper right y position of the rectangle
 ##### `<overlay/>`
 properties: `id` 
 ##### `<restrictions/>`  
