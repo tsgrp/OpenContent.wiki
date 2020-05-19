@@ -21,20 +21,20 @@ This wiki is meant to provide a developer with the tools to build a custom OpenO
 ```
 ## The Overlay Configuration XML
 ### Text Templates
-**<text-templates/>**   
-**<text>**   
+##### `<text-templates/>`
+##### `<text>` 
 ### Overlays
-**<overlay/>**  
+##### `<overlay/>`
 properties: `id`  
-**<restrictions/>**  
-**<restriction/>**  
-**<actions/>**  
-**<block/>**  
-**<text/>**  
+##### `<restrictions/>`  
+##### `<restriction/>`  
+##### `<actions/>`
+##### `<block/>`
+##### `<text/>`
 properties: `template`  
-**<image/>**  
+##### `<image/>`
 properties: `id`, `file`, `scale`  
-**<rectangle/>**  
+##### `<rectangle/>`
 
 ### Built-In Variables
 ### Useful Examples
