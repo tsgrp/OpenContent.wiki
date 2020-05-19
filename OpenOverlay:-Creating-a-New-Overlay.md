@@ -20,10 +20,17 @@ This wiki is meant to provide a developer with the tools to build a custom OpenO
 </bean>	  
 ```
 ## The Overlay Configuration XML
-### Text Templates
-##### `<text-templates/>`
-##### `<text>` 
 ### Overlays
+#### Text Overlay
+##### `<text template="default" font-size="10" font-weight="bold">Example Text</text>`
+#### properties:
+* template: template to use for the overlay. If not specified the default text template will be used
+* font-size: the size of the font in points
+* font-family: the font/font-family to use
+* font-weight: bold is the currently the only supported option
+* font-style: italic is the currently the only supported option
+* color: color of font as a hex (i.e. #FFFFFF) or string (i.e. "red")
+* embed-font: true if the font should be embedded (defaults to false if not specified)
 ##### `<overlay/>`
 properties: `id`  
 ##### `<restrictions/>`  
