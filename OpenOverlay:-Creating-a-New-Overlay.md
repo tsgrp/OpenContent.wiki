@@ -5,7 +5,7 @@ This wiki is meant to provide a developer with the tools to build a custom OpenO
 - [What is an Overlay?](#what-is-an-overlay)  
 - [Adding a New Overlay Configuration to a Project](#adding-a-new-overlay-configuration-to-a-project)  
 - [The Overlay Configuration XML](#the-overlay-configuration-xml)  
-- [Text Templates](#text-templates)  
+   - [Text Templates](#text-templates)  
    - [Overlays](#overlays)  
    - [Built-In Variables](#built-in-variables)  
    - [Useful Examples](#useful-examples)  
