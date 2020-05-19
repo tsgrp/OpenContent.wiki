@@ -21,7 +21,7 @@ This wiki is meant to provide a developer with the tools to build a custom OpenO
 ```
 ## The Overlay Configuration XML
 ### Overlays
-#### Text Overlay
+#### Text
 ##### `<text template="default" font-size="10" font-weight="bold">Example Text</text>`
 #### properties:
 * template: template to use for the overlay. If not specified the default text template will be used
@@ -31,13 +31,20 @@ This wiki is meant to provide a developer with the tools to build a custom OpenO
 * font-style: italic is the currently the only supported option
 * color: color of font as a hex (i.e. #FFFFFF) or string (i.e. "red")
 * embed-font: true if the font should be embedded (defaults to false if not specified)
-#### Image Overlay
+#### Image
 ##### `<image file="classpath:@imagesBase@ocforms-header-logo.png" scale="23%"/>`
 #### properties:
 * file: Path to image to use for overlay as either a absolute path or classpath.
 * scale: percentage to scale the image by
+#### Rectangle
+##### `<rectangle x-offset="550" y-offset="0.5" background-color="black" border-width="0"/>`
+#### properties:
+* background-color: color of rectangle as a hex (i.e. #FFFFFF) or string (i.e. "red")
+* border-width: line width of rectangle (must be defined, if set to 0 will defaulted to 0.1)
+* x-offset: offset to add to the x position of the block coordinate to determine the upper right x position of the rectangle
+*y-offset offset to add to the y position of the block coordinate to determine the upper right y position of the rectangle
 ##### `<overlay/>`
-properties: `id`  
+properties: `id` 
 ##### `<restrictions/>`  
 ##### `<restriction/>`  
 ##### `<actions/>`
