@@ -31,6 +31,11 @@ This wiki is meant to provide a developer with the tools to build a custom OpenO
 * font-style: italic is the currently the only supported option
 * color: color of font as a hex (i.e. #FFFFFF) or string (i.e. "red")
 * embed-font: true if the font should be embedded (defaults to false if not specified)
+#### Image Overlay
+##### `<image file="classpath:@imagesBase@ocforms-header-logo.png" scale="23%"/>`
+#### properties:
+* file: Path to image to use for overlay as either a absolute path or classpath.
+* scale: percentage to scale the image by
 ##### `<overlay/>`
 properties: `id`  
 ##### `<restrictions/>`  
