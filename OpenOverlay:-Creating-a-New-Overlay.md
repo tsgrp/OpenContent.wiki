@@ -164,15 +164,15 @@ There are also built in variables that do not need to relate to the specific obj
 ```
 ```
 <overlay id="engPortraitDraft">
-		<restrictions>
-			<restriction key="objectType" value="engDemo_document|engDemo_drawing|engDemo_procedure|engDemo_instructional"/>
-			<restriction key="engDemo_status" value="Draft" />
-		</restrictions>
+	<restrictions>
+		<restriction key="objectType" value="engDemo_document|engDemo_drawing|engDemo_procedure|engDemo_instructional"/>
+		<restriction key="engDemo_status" value="Draft" />
+	</restrictions>
 
-		<block x="195" y="275" rotation="45" opacity="0.25">
-			<text template="draft" />
-		</block>
-	</overlay>
+	<block x="195" y="275" rotation="45" opacity="0.25">
+		<text template="draft" />
+	</block>
+</overlay>
 ```
 ```
 <overlay-config>
