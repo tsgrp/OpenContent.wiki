@@ -111,4 +111,4 @@ In order to configure OpenOverlay from an external path - just place the followi
     </bean> 
 </beans>
 ```
-Then, create an **oc-overlay-config-override.xml** which consists of the beans with the actual overlay configurations. You can find detailed instructions about how to create this file [here](https://github.com/tsgrp/OpenContent/wiki/OpenOverlay:-Creating-a-New-Overlay)
+Then, create an **oc-overlay-config-override.xml** which consists of the beans with the actual overlay configurations. You can find detailed instructions about how to create this file [here](https://github.com/tsgrp/OpenContent/wiki/OpenOverlay:-Creating-a-New-Overlay).
