@@ -92,4 +92,23 @@ The `OpenContent.war/WEB-INF` directory needs to include a `jboss-deployment-str
 
 Note that the `module` tag name is set to the same package structure that was created in the wildfly `modules` directory.
 
+# External OpenOverlay configurations
 
+In order to configure OpenOverlay from an external path - just place the following files in the tomcat/shared/classes folder 
+
+**opencontent-override-overlay-spring-config.xml**
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.0.xsd">
+
+    <!-- OverlayConfig object, created through the XmlConfigFactory -->
+    <bean id="overlayConfigBean" class="com.tsgrp.openoverlay.core.XmlConfigFactory" factory-method="createInstance">
+        <!-- Spring note - even though these elements are 'constructor-arg' elements, they are really params for the createInstance factory method -->
+        <constructor-arg value="oc-overlay-config-override.xml" />
+        <constructor-arg value="default" />
+    </bean> 
+</beans>
+```
+Then, create an **oc-overlay-config-override.xml** which consists of the beans with the actual overlay configurations. You can find detailed instructions about how to create this file [here] (https://github.com/tsgrp/OpenContent/wiki/OpenOverlay:-Creating-a-New-Overlay)
