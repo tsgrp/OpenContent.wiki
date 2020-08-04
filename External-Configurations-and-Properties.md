@@ -94,7 +94,9 @@ Note that the `module` tag name is set to the same package structure that was cr
 
 # External OpenOverlay configurations
 
-In order to configure OpenOverlay from an external path - just place the following files in the tomcat/shared/classes folder 
+In order to configure OpenOverlay from an external path - just place the following two files in the tomcat/shared/classes folder. 
+
+However, if you building this for **Alfresco** then the `oc-overlay-config-override.xml` goes under the path `/shared/classes` and the `opencontent-override-overlay-spring-config.xml` goes under the path `/shared/classes/alfresco/module/com.tsgrp.opencontent`.
 
 **opencontent-override-overlay-spring-config.xml**
 ```
