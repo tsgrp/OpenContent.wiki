@@ -84,7 +84,7 @@ Note - the Full API includes all OpenContent APIs, including the client API.  Th
 
 ## Configuration
 
-[[External Properties]]
+[[External Configurations and Properties]]
 
 [[Transformation Services]]
 
