@@ -14,6 +14,7 @@ Therefore, if you you want to override a property in one of the defaults, you sh
 - use `project-placeholders.properties` for values that do not change between project builds.
 - use `override-placeholders.properties` for values that will change between builds using an overlay.
 - use `opencontent-override-placeholders.properties` for environment specific values (ex: paths, server names, etc.)
+- use `opencontent-extension-override-placeholders.properties` for customer specific overrides to a generic AMP build
 
 Since all OC properties are available to the entire OC application by default, follow the naming convention for any new property keys: {ocModule}.{package}.{moreSpecificPackage}....{propertyName}
 
