@@ -1,6 +1,6 @@
 OpenContent utilizes a web-fragment.xml to configure the OpenContent servlet, which allows us to set this up without modifying the internal Alfresco web.xml. However if your application server does not use Servlet 3.0+, or cannot register the web-fragment, you will need to add the OpenContent servlet definition to Alfresco's web.xml.
 
-The following should be added at the end of Alfresco's web.xml
+The following should be added at the end of the Alfresco web application's web.xml
 
 ```xml
 <servlet>
