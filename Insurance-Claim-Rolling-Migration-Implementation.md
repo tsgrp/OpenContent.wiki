@@ -12,7 +12,7 @@
 * Add InsuranceClaimImpl#migrateClaimDocuments implementation
 * Import the 5.insurance module into the OC project
 * Add insurance-bean-config to the project-bean-config: `<import resource="classpath:@configBase@insurance-bean-config.xml" />`
-* Enable rolling migrations in the VAD configuration in OCMS admin
+* Enable rolling migrations through VAD configuration in OCMS admin
 
 ## Testing
 See [wiki](https://github.com/tsgrp/HPI/wiki/Demo-Servers#rolling-migration-from-external-system)
@@ -39,10 +39,10 @@ stored in 1 big file all squished together and each doc has a pointer to where t
 * Doc ids from cmod are usually a really big string that's a combination of various metadata values
 
 * Cmod has 3 levels
-* * Application - used to index and load a particular file
-* * Application group - what sets up the tables within the DB
-* * Folder - what an end user uses to enter a query string etc - and that maps to the DB field
-* You could create a folder called “account info” that spans multiple things like checks, statements, letters etc. that allows you to send a query to pull data from all of these categories rather than getting account number for just checks for example you would get it for all 3 of these categories
+ * Application - used to index and load a particular file
+ * Application group - what sets up the tables within the DB
+ * Folder - what an end user uses to enter a query string etc - and that maps to the DB field
+ * You could create a folder called “account info” that spans multiple things like checks, statements, letters etc. that allows you to send a query to pull data from all of these categories rather than getting account number for just checks for example you would get it for all 3 of these categories
 
 ### CMOD Web Clients
 OnDemand Client: 
@@ -88,42 +88,39 @@ Rolling Migration Demo Project setup:
 * Project: hpi-demo-alf
 * Import the 5.cmodAlfresco module via build.gradle, settings.gradle
 * Add activemq dependencies to the build.gradle:
-`	compile 'org.apache.activemq:activemq-client:5.15.9'
-	compile 'org.apache.activemq:activemq-broker:5.15.9'
-	compile 'org.apache.activemq:activemq-pool:5.15.9'
-	compile 'org.apache.activemq:activemq-kahadb-store:5.15.9'
-	compile 'org.apache.activemq:activemq-spring:5.15.9'
-	compile 'org.apache.activemq:activemq-http:5.15.9'
-	compile 'org.eclipse.jetty:jetty-server:11.0.0-alpha0'
+> 	compile 'org.apache.activemq:activemq-client:5.15.9'
+> 	compile 'org.apache.activemq:activemq-broker:5.15.9'
+> 	compile 'org.apache.activemq:activemq-pool:5.15.9'
+> 	compile 'org.apache.activemq:activemq-kahadb-store:5.15.9'
+> 	compile 'org.apache.activemq:activemq-spring:5.15.9'
+> 	compile 'org.apache.activemq:activemq-http:5.15.9'
+> 	compile 'org.eclipse.jetty:jetty-server:11.0.0-alpha0'
 
-	// Any jars that are required during RUNTIME (NOT compile) of an Alfresco project should be
-	// included here. These jars will be copied into the final AMP lib folder.
-	// MAKE SURE YOU USE THE SAME VERSION JARS AS LISTED ABOVE IN 'compile'
-	ampLibAdditionalOC (
-        'org.apache.activemq:activemq-client:5.15.9',
-        'org.apache.activemq:activemq-broker:5.15.9',
-        'org.apache.activemq:activemq-pool:5.15.9',
-        'org.apache.activemq:activemq-kahadb-store:5.15.9',
-        'org.apache.activemq:activemq-spring:5.15.9',
-        'org.apache.activemq:activemq-http:5.15.9',
-        'org.eclipse.jetty:jetty-server:11.0.0-alpha0'
-	)`
+> 	// Any jars that are required during RUNTIME (NOT compile) of an Alfresco project should be
+> 	// included here. These jars will be copied into the final AMP lib folder.
+> 	// MAKE SURE YOU USE THE SAME VERSION JARS AS LISTED ABOVE IN 'compile'
+> 	ampLibAdditionalOC (
+>         'org.apache.activemq:activemq-client:5.15.9',
+>         'org.apache.activemq:activemq-broker:5.15.9',
+>         'org.apache.activemq:activemq-pool:5.15.9',
+>         'org.apache.activemq:activemq-kahadb-store:5.15.9',
+>         'org.apache.activemq:activemq-spring:5.15.9',
+>         'org.apache.activemq:activemq-http:5.15.9',
+>         'org.eclipse.jetty:jetty-server:11.0.0-alpha0'
+> 	)
 * Add the following properties to an override-placeholders.properties:
-`jms.brokerUrl=tcp://EC2AMAZ-MIRLOQ4:61616
-jms.destination.queue=messageQueue1
-jms.reply.queue=DEV.QUEUE.1
-
-cmod.server=ec2amaz-mirloq4
-cmod.username=TSG
-cmod.password=cTi$TSG01&
-cmod.folder.names=Insurance Claims
-
-oc.document.query.attribute=insuranceDemo_policyNumber
-cmod.document.query.attribute=id
-
-claims.lock.duration=7200`
+> jms.brokerUrl=tcp://EC2AMAZ-MIRLOQ4:61616
+> jms.destination.queue=messageQueue1
+> jms.reply.queue=DEV.QUEUE.1
+> cmod.server=ec2amaz-mirloq4
+> cmod.username=TSG
+> cmod.password=cTi$TSG01&
+> cmod.folder.names=Insurance Claims
+> oc.document.query.attribute=insuranceDemo_policyNumber
+> cmod.document.query.attribute=id
+> claims.lock.duration=7200
 * Add insurance-cmod-bean-config to the project-bean-config: `<import resource="classpath:@configBase@insurance-cmod-bean-config.xml" />`
-* Enable rolling migrations in the VAD configuration in OCMS admin
+* Enable rolling migrations through VAD configuration in OCMS admin
 * Build: gradle clean build amp
 * Install the OC amp as well as required amps to Alfresco
 
