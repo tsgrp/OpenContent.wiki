@@ -12,6 +12,8 @@ Alfresco has three built-in audit data producers:
 
 This post will show you how to configure the Alfresco-access audits and send them to the ocAudit application so they will be accessible by HPI and the Alfresco Share dashlet
 
+In order for these configuration to take effect you must ensure that audits are enabled in alfresco. You can enable audit by adding `audit.enabled = true` to the alfresco-global.properties file. 
+
 ## Configuring Alfresco-Access Audits
 ### Configuring the oc-audit.xml
 The first step is to configure the ocAudit application to accept alfresco-access audits. If you have installed the OpenContent amp, the oc-audit.xml should already be configured and installed. It can be found at `${alfrescoHome}/tomcat/webapps/alfresco/WEB-INF/classes/alfresco/extension/audit`. The oc-audit.xml is configured with all possible alfresco-access audit pathmappings, so all data for an enabled event will be stored in the audit.
