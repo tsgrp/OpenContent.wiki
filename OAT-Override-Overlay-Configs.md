@@ -5,7 +5,7 @@ The way OAT will get these overlay config override files will be to utilize the 
 
 The two ways that the overlay config override files can be gotten and used within OAT:
 1. On startup of OAT, there is a scheduled job to only run on startup.
-2. Calling an OAT rest endpoint called `optimus/refreshOverlayConfigOverrides` (more information in 
+2. Calling an OAT rest endpoint called `optimus/refreshOverlayConfigOverrides` (https://github.com/tsgrp/OpenContent/wiki/OAT-Override-Overlay-Configs/_edit#updateversion-overlay-config-override-file) 
 
 # Turn on to Override
 In order to let OAT know that you want to override the overlay configuration files, simply switch the property `optimus.enableOverlayConfigOverride` to `true`, within the `application.properties`. To override the `application.properties`, place a file called `application.properties` (that will contain all the properties you want to override) in the `tomcatHome/shared/classes`.
@@ -29,7 +29,7 @@ optimus.overlayConfigOverrideZipName=oc-overlay-override-files
 
 ## 3. Upload Overlay Config Override Zip File
 - Under the `Assets` folder, upload the overlay config override file by moving or copying it to the `Assets` folder locally. Then, you can use the Config Archiver within the Admin section of ACA to upload these updated configs. 
-- A second option would be Alfresco specific. You can navigate in share to find the ACA config `Asset` folder (if not there see Step 1). Then you can simply upload the overlay config override zip file here.
+- A second option would be Alfresco specific. You can navigate in share to find the ACA config `Asset` folder (https://github.com/tsgrp/OpenContent/wiki/OAT-Override-Overlay-Configs/_edit#1-find-or-create-the-assets-folder). Then you can simply upload the overlay config override zip file here.
 
 ## 4. Check Other Notable Configuration Properties
 - There are a couple other notable configuration properties that I will highlight here that need to be set. 
@@ -47,7 +47,7 @@ optimus.overlayConfigOverrideZipName=oc-overlay-override-files
 The overlay config override file has been set and at this point you want to make changes to it. Follow the steps below. 
 
 ## 1. Update Overlay Config Override Zip File
-- To make changes, simply follow step above () to re-upload the configs or re-upload the overlay config override file within Share, if you are in Alfresco. 
+- To make changes, simply follow step above (https://github.com/tsgrp/OpenContent/wiki/OAT-Override-Overlay-Configs#3-upload-overlay-config-override-zip-file) to re-upload the configs or re-upload the overlay config override file within Share, if you are in Alfresco. 
 
 ## 2. Run the OAT Refresh Endpoint
 - Once the following update was made to the overlay config override zip file within the `Assets` folder of the ACA configs, you can run the OAT GET endpoint `optimus/refreshOverlayConfigOverrides` to refresh the overlay config override files. If successful, this will delete out any existing overlay config override files within the temp directory and put these updated ones in the temp directory. 
