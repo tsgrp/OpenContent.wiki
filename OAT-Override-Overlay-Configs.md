@@ -44,5 +44,11 @@ optimus.overlayConfigOverrideZipName=oc-overlay-override-files
 ```
 
 # Update/Version Overlay Config Override File
-The overlay config override file has been set and at this point you want to make changes to it. 
-To make changes, simply follow step above () to re-upload the configs or re-upload the overlay config override file within Share, if you are in Alfresco. 
+The overlay config override file has been set and at this point you want to make changes to it. Follow the steps below. 
+
+## 1. Update Overlay Config Override Zip File
+- To make changes, simply follow step above () to re-upload the configs or re-upload the overlay config override file within Share, if you are in Alfresco. 
+
+## 2. Run the OAT Refresh Endpoint
+- Once the following update was made to the overlay config override zip file within the `Assets` folder of the ACA configs, you can run the OAT GET endpoint `optimus/refreshOverlayConfigOverrides` to refresh the overlay config override files. If successful, this will delete out any existing overlay config override files within the temp directory and put these updated ones in the temp directory. 
+- The GET endpoint has no parameters. Here is an example of the endpoint: `http://localhost:7080/oat/optimus/refreshOverlayConfigOverrides`.
