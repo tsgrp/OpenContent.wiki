@@ -1,26 +1,9 @@
-## Information
-Ghostscript was originally the primary PDF->PNG transformer of choice for OCMS. In commits 21162-21173, an enhancement was made to default MuPDF, a faster and better command line transformer. See: https://github.com/tsgrp/HPI/issues/1832
-
-Additions/changes:
-
-**1.core-client**
-* renamed GhostscriptTransformationOptions to ArtifexTransformationOptions because it is used by both Ghostscript and MuPDF
-* Added MuTransformationRequestContext, which contains the injected variables from transformation-mupdf-bean-config.xml
-
-**1.transformation-utils**
-* TransformationUtils#processAndValidateTransformationOptionsForMuPDF validates options inputted via rest endpoint
-* MuPDFTransformThread.java allows for multi-threading
-* MuPdfTransformer.java wraps injectables together, calls the TransformationUtils function to prepare other options, makes the call to the MuPdfTransformer.java in the '4.' module, and cleans up temp files after the process completes
-
-**4.transformMuPdf**
-* new module that replaces 4.transformGhostscript in build files
-* MuPdfTransformer.java builds up command line arguments, executes the command via Process Builder, and writes the transformed png's content to the output stream
-
+MuPdf is not the current default transformer for OpenContent. Follow the instructions below to update your OpenContent to use MuPdf
 ## Configuration Instructions
-1) If applicable, update your project's build.gradle- replacing the ghostscript line with ":4.transformMuPdf" 
-2) Install the windows or linux version of muPDF from \\\TSGSNAPSERVER\install\MuPDF
-3) Add the path of your environment-specific MuPDF installation to opencontent-override-placeholders.properties. Ex: mu.path=C:/mupdf-1.14.0
-4) Change the bean in your project-bean-config.xml to include the "transformation-mupdf-bean-config.xml" instead of the ghostscript bean
+1) Open your OpenContent.war (or alfresco.war) and navigate to the project-bean-config.xml file. The OpenContent.war path will look similar to: _WEB-INF\classes\project-bean-config.xml_. The alfresco.war path will look similar to : _WEB-INF\classes\alfresco\module\com.tsgrp.opencontent\config\project-bean-config.xml_
+2) In the project-bean-config.xml update it so the **transformation-mupdf-bean-config.xml** resource being imported is the first **transformation-** resource.
+3) Install the latest windows or linux version of muPDF
+4) Add the path of your environment-specific MuPDF installation to opencontent-override-placeholders.properties. Ex: mu.path=C:/mupdf-1.14.0
 5) Optional: change default properties/inject any additional transformation configuration options into transformation-mupdf-defaults.properties (see below)
 
 ## Configuration Options
