@@ -88,7 +88,7 @@ Note - the Full API includes all OpenContent APIs, including the client API.  Th
 
 [[Transformation Services]]
 
-[[MuPDF Information & Configuration Options]]
+[[MuPDF Information and Configuration Options]]
 
 [[Grouped Condition Evaluator]]
 
