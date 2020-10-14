@@ -51,8 +51,7 @@ This picklist will query for the entire partition, in this case an entire claim,
 # **Building OC For A Dynamo Project**
 1. Navigate to <OpenContent_Location>/SourceCode/OpenContent/projects/tsg folder.
 1. Select the ocms-demo-dynamo-es project and create a build file and an overlay inside the overlay folder.
-   * In order to create your own dynamoDB tables for development, update the following `dynamo.table....` property values in your `override-placeholders.properties` file to be prefixed with your initials:
-* ```
+   * In order to create your own dynamoDB tables for development, update the following `dynamo.table....` property values in your `override-placeholders.properties` file to be prefixed with your initials: ```
 dynamo.table.documentProperties={initials}_documentProperties
 dynamo.table.documentAudits={initials}_documentAudits
 dynamo.table.acls={initials}_acls
