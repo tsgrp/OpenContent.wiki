@@ -50,8 +50,9 @@ This picklist will query for the entire partition, in this case an entire claim,
 
 # **Building OC For A Dynamo Project**
 1. Navigate to <OpenContent_Location>/SourceCode/OpenContent/projects/tsg folder.
-1. Select the ocms-demo-dynamo-es project and create a build file and an overlay inside the overlay folder.
-   * In order to create your own dynamoDB tables for development, update the following `dynamo.table....` property values in your `override-placeholders.properties` file to be prefixed with your initials: ```
+2. Select the ocms-demo-dynamo-es project and create a build file and an overlay inside the overlay folder.
+   * In order to create your own dynamoDB tables for development, update the following `dynamo.table....` property values in your `override-placeholders.properties` file to be prefixed with your initials: 
+```
 dynamo.table.documentProperties={initials}_documentProperties
 dynamo.table.documentAudits={initials}_documentAudits
 dynamo.table.acls={initials}_acls
@@ -59,7 +60,7 @@ dynamo.table.users={initials}_users
 dynamo.table.groups={initials}_groups
 dynamo.table.shortLinks={initials}_shortLinks
 ```
-1. Open a command prompt from the project and run `gradle clean war`. Take the built war from the build/libs folder inside the project and place it in the "webapps" folder on your tomcat. 
+3. Open a command prompt from the project and run `gradle clean war`. Take the built war from the build/libs folder inside the project and place it in the "webapps" folder on your tomcat. 
    * Optionally: if a ocWarDeployDir is specified, you can use the `gradle clean build war deploy` command to auto deploy to the configured folder path. 
 
 # **Building OCMS For A Dynamo Project**
