@@ -123,7 +123,7 @@ Below are examples of variables that can be used throughout the configuration fi
 ```
 #### Built-In Variables
 There are also built in variables that do not need to relate to the specific object. Below are examples of these:  
-`${currentDate}` resolves to the datetime that the overlay was created for the user. Ex: May 20th, 2020 11:10AM CST  
+`${currentDate}` resolves to the datetime that the overlay was created for the user. Ex: May 20th, 2020 11:10AM CST. It can also accept a formatting along with other datetime properties. ${currentDate~dd-MMM-yyyy}  
 ```
 <block id="0" x="30" y="30" alignment="left" rotation="0">
     <text template="default" font-size="10">Created On: ${currentDate}</text>
@@ -187,7 +187,7 @@ There are also built in variables that do not need to relate to the specific obj
         </restrictions>
         <actions/>
         <block id="0" x="50" y="760" alignment="left" rotation="0" opacity="0.25">
-            <text template="default" font-size="17" font-family="arial" font-weight="bold" color="red">Viewed by: ${displayName} on ${currentTime}</text>
+            <text template="default" font-size="17" font-family="arial" font-weight="bold" color="red">Viewed by: ${displayName} on ${currentDate~dd-MMM-yyyy}</text>
         </block>
     </overlay>
 </overlay-configs>
