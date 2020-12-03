@@ -22,7 +22,7 @@ The `openoverlay-spring-config.xml` contains the following bean. The `constructo
 ```
 If your project does not use overlays by default, you'll need to turn it on in the properties file `opencontent-override-placeholders.properties`. AEV On-Prem is one of those projects. If the properties file does not exist add one at `{alfresco-home}\tomcat\shared\classes\alfresco\module\com.tsgrp.opencontent\opencontent-override-placeholders.properties`. Within this file add the property to turn on overlays. A restart of the alfresco tomcat is needed after this change.
 ```
-## True if we want to apply overlays to our documents when loading them in OpenAnnoate, false otherwise.
+## True if we want to apply overlays to our documents when loading them in Alfresco Enterprise Viewer, false otherwise.
 annotation.shouldUseOverlays=true
 ```
 ## The Overlay Configuration XML
