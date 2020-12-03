@@ -12,13 +12,18 @@ This wiki is meant to provide a developer with the tools to build a custom OpenO
 ## What is an Overlay?
 An overlay, also known as a watermark, is applied to the surface of the image and bonded to it preventing the user from moving or modifying the overlay. The overlay is applied using OpenOverlay and requires a few files to get it functioning. Below will detail how to wire up a new overlay configuration file and how to assemble it.  
 ## Adding a New Overlay Configuration to a Project
-The `openoverlay-spring-config.xml` contains the following bean. The `constructor-arg` tag sets the reference to the overlay config file. Here it is named `oc-overlay-config.xml`. Replace the name of the overlay config file with the new file or modify the file already listed.  
+The `openoverlay-spring-config.xml` contains the following bean. The `constructor-arg` tag sets the reference to the overlay config file. Here it is named `oc-overlay-config.xml`. Replace the name of the overlay config file with the new file or modify the file already listed. @configBase@ will be replaced with the path to the config folder within the exploded alfresco directory.
 ```
 <bean id="overlayConfigBean" class="com.tsgrp.openoverlay.core.XmlConfigFactory" factory-method="createInstance">  
     <!-- Spring note - even though these elements are 'constructor-arg' elements, they are really params for the createInstance factory method -->   
-    <constructor-arg value="oc-overlay-config.xml" />   
+    <constructor-arg value="@configBase@oc-overlay-config.xml" />   
     <constructor-arg value="default" />   
 </bean>	  
+```
+If your project does not use overlays by default, you'll need to turn it on in the properties file `opencontent-override-placeholders.properties`. AEV On-Prem is one of those projects. If the properties file does not exist add one at `{alfresco-home}\tomcat\shared\classes\alfresco\module\com.tsgrp.opencontent\opencontent-override-placeholders.properties`. Within this file add the property to turn on overlays. A restart of the alfresco tomcat is needed after this change.
+```
+## True if we want to apply overlays to our documents when loading them in OpenAnnoate, false otherwise.
+annotation.shouldUseOverlays=true
 ```
 ## The Overlay Configuration XML
 ### Text Templates
