@@ -11,7 +11,10 @@ Email properties available to set are as follows:
 oc.email.smtp.host=
 oc.email.smtp.user=
 oc.email.smtp.password=
+# the address emails are sent from if one is not provided
 oc.email.smtp.default.from=
+# if true all emails are sent from the `oc.email.smtp.default.from` address above, if it is not blank
+oc.email.smtp.default.from.overrideWithDefault=false
 oc.email.smtp.port=
 oc.email.smtp.protocol=
 oc.email.smtp.auth=
@@ -28,7 +31,10 @@ If you are attempting to use `smtp.gmail.com` to send emails, the following sett
 oc.email.smtp.host=smtp.gmail.com
 oc.email.smtp.user=gmail-user-here
 oc.email.smtp.password=@{tsg-encrypted-pwd-here}
+# the address emails are sent from if one is not provided
 oc.email.smtp.default.from=from-user-here
+# if true all emails are sent from the `oc.email.smtp.default.from` address above, if it is not blank
+oc.email.smtp.default.from.overrideWithDefault=false
 oc.email.smtp.port=465
 oc.email.smtp.protocol=smtps
 oc.email.smtp.auth=true
