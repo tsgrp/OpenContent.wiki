@@ -1,13 +1,13 @@
 Welcome to the OpenContent Services wiki!
 
 ## Official Documentation
-[[Installation Guide]]
+D [[Installation Guide]]
 
-[[OC Configuration Files]]
+D / C-E (sections on code should be C-E) [[OC Configuration Files]]
 
-[[Encrypting a Password]]
+D [[Encrypting a Password]]
 
-[[OpenContent Issue and Enhancement Management]]
+x [[OpenContent Issue and Enhancement Management]]
 
 
 ## API Documentation
@@ -31,81 +31,81 @@ Note - the Full API includes all OpenContent APIs, including the client API.  Th
 [OpenContent API](http://www.tsgrp.com/OpenSource/javadocs/opencontent/edge/)
 
 ## TSG Development Practices
-[README before starting development](https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
+C-E [README before starting development](https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
 
 ## Development Tools
-[[Importing an OC Project to Eclipse]]
+C-E [[Importing an OC Project to Eclipse]]
 
-[[Configuring Debug for OpenContent]]
+C-E [[Configuring Debug for OpenContent]]
 
-[[Installing JRebel for OpenContent]]
+C-E [[Installing JRebel for OpenContent]]
 
-[[Configuring JRebel for OpenContent]]
+C-E [[Configuring JRebel for OpenContent]]
 
-[[Troubleshooting JRebel for OpenContent]]
+C-E [[Troubleshooting JRebel for OpenContent]]
 
-[[FindBugs Installation and Usage Guide]]
+C-E [[FindBugs Installation and Usage Guide]]
 
 ## Alfresco
-[[js-console]]
+C-E [[js-console]]
 
-[[Alfresco Behaviors]]
+C-E [[Alfresco Behaviors]]
 
-[[Alfresco Audit Configuration]]
+D [[Alfresco Audit Configuration]]
 
-[[Logging Database Calls in Alfresco]]
+C-E [[Logging Database Calls in Alfresco]]
 
-[[Alfresco Services Have Disappeared]]
+C-E [[Alfresco Services Have Disappeared]]
 
 ## Hadoop/HBase
 
-[[Setting Up a Hadoop Cluster with HPI and OpenContent]]
+C-E [[Setting Up a Hadoop Cluster with HPI and OpenContent]]
 
-[[Setting Up an Azure HDInsight Hadoop Cluster with HPI and OpenContent]]
+C-E [[Setting Up an Azure HDInsight Hadoop Cluster with HPI and OpenContent]]
 
-[[Encryption in HBase]]
+C-E [[Encryption in HBase]]
 
 ## Solr
-[[Solr Installation]]
+C-E [[Solr Installation]]
 
-[[Solr Authentication]]
+C-E [[Solr Authentication]]
 
 
 ## Basics
-[[OpenContent Source Folder Structure]]
+C-E [[OpenContent Source Folder Structure]]
 
-[[Building OpenContent]]
+C-E [[Building OpenContent]]
 
-[[Building OpenContent for a Client Environment]]
+C-E [[Building OpenContent for a Client Environment]]
 
-[[Building OpenContent as an Alfresco Subsystem]]
+C-E [[Building OpenContent as an Alfresco Subsystem]]
 
-[[Creating a new OC Project]]
+C-E [[Creating a new OC Project]]
 
 ## Configuration
 
-[[External Configurations and Properties]]
+C-E [[External Configurations and Properties]]
 
-[[Transformation Services]]
+C-E [[Transformation Services]]
 
-[[MuPDF Information and Configuration Options]]
+C-E [[MuPDF Information and Configuration Options]]
 
-[[Grouped Condition Evaluator]]
+C-E [[Grouped Condition Evaluator]]
 
-[[Email Configuration]]
+D [[Email Configuration]]
 
-[[OpenContent Jobs Configuration]]
+C-E [[OpenContent Jobs Configuration]]
 
-[Enhanced Logging](https://github.com/tsgrp/OpenContent/wiki/Enhanced-Logging)
+C-E [[Enhanced Logging]]
 
 ## Activiti Notes
 
-[[Configuring Task Emails]]
+C-E [[Configuring Task Emails]]
 
-[[Configuring Workflow Completed or Aborted Emails]]
+C-E [[Configuring Workflow Completed or Aborted Emails]]
 
 ## Developer Documentation
 
-[[Actions]]
+C-E [[Actions]]
 
-[[Upgrading Builds to Gradle 4.x]]
+C-E [[Upgrading Builds to Gradle 4.x]]
