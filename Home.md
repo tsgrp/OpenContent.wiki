@@ -1,7 +1,7 @@
 Welcome to the OpenContent Services wiki!
 
 ## Official Documentation
-D [[Installation Guide]]
+x [[Installation Guide]]
 
 D / C-E (sections on code should be C-E) [[OC Configuration Files]]
 
