@@ -44,6 +44,14 @@ oc.email.smtp.starttls.required=true
 
 Note that depending on your GMail setup, you may need to "Less secure app access" in the security settings of the google account used for the `oc.email.smtp.user`.
 
+** Update as of September 2022 - the above "Less secure app access" setting is no longer available. To enable Gmail access, follow these steps:
+
+1. Enable 2 step verification on your Gmail account
+1. Generate an App specific password (https://support.google.com/accounts/answer/185833#:~:text=to%2520your%2520data.-,sign%2520in%2520with%2520app%2520passwords,-Tip%253A%2520App%2520Passwords) 
+1. Use the app specific password
+
+** End update
+
 The above properties should be placed in a `project-placeholders.properties` or `override-placeholders.properties` file as appropriate.
 
 To obtain an encrypted password see [[Encrypting a Password]].
