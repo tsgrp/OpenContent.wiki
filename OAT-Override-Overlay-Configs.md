@@ -13,6 +13,12 @@ In order to let OAT know that you want to override the overlay configuration fil
 ```
 optimus.enableOverlayConfigOverride=true
 ```
+
+In order for OAT to use your overrides you will also need to set useOverrideOverlayConfigs to `true` in the application.properties. 
+
+```
+optimus.useOverrideOverlayConfigs=true
+```
 # Where to Put Overlay Config Override File
 Once you enable the overlay config override, you have to add the overlay override zip file in the correct place within the Alfresco Content Accelerator (ACA) configs by following these steps.
 
