@@ -3,7 +3,7 @@ Welcome to the OpenContent Services wiki!
 ## Official Documentation
 x [[Installation Guide]]
 
-D / C-E (sections on code should be C-E) [[OC Configuration Files]]
+D [[OC Configuration Files]] (Note - sections that mention the code or adding properties should _not_ be migrated over
 
 D [[Encrypting a Password]]
 
