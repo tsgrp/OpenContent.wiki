@@ -1,3 +1,5 @@
+# This page is being moved to the alfresco documentation
+
 # Overview
 This section will explain how to override the overlay configuration files within our OAT application. If you are unfamiliar the overlay file, please visit this page for more information (https://github.com/tsgrp/OpenContent/wiki/OpenOverlay:-Creating-a-New-Overlay).
 
