@@ -1,3 +1,5 @@
+# This page is being moved to the alfresco documentation
+
 ## Obtaining a TSG Encrypted Password
 Some TSG configurations require a password encrypted with the TsgEncrypter.  Follow these steps to obtain an encrypted password:
 
