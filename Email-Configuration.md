@@ -1,3 +1,5 @@
+# This page is being moved to the alfresco documentation
+
 OpenContent can send email via the `IEmail` interface, commonly accessed via `RESTEmail`
 
 ## Email Configuration
