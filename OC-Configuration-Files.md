@@ -1,3 +1,5 @@
+# This page is being moved to the alfresco documentation
+
 When installing and setting up OpenContent, it's important to understand how configuration settings work.
 
 ### Spring Properties Files
