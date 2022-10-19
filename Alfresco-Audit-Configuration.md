@@ -1,3 +1,5 @@
+# This page is being moved to the alfresco documentation
+
 Alfresco has three built-in audit data producers:
 * Alfresco-api - Low level summary of services and methods. Used for auditing workflow instantions, CRUD operations on users, listing search parameters, etc.
 * Alfresco-node - used only to track data from the beforeDeleteNode policy
