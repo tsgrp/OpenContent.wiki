@@ -15,7 +15,7 @@ Encrypted values can be placed in properties files like the following:
 my.property=@{the-tsg-encrypted-value}
 ```
 
-Note that when utilizing this token with a custom property in an extension AMP, the property must be injected via Spring for this to work properly.
+Note that when utilizing this token strategy with a custom property in an extension AMP, the property must be injected via Spring for the value to be read properly by the extension code.
 
 ## DON'T MOVE - Obtaining a Documentum Encrypted Password
 Some Documentum configurations (ex: dfc.properties) require a password encrypted with the DFC.  Follow these steps to obtain an encrypted password:
