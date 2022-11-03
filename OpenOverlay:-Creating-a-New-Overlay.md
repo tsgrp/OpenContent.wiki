@@ -1,3 +1,5 @@
+# Moving this page to the alfresco docs
+
 This wiki is meant to provide a developer with the tools to build a custom OpenOverlay configuration for a user. This assumes that the environment is already configured to use OpenOverlay.
 
 ### Table Of Contents  
